@@ -18,8 +18,8 @@ import logging
 
 from copy import deepcopy
 
-from helm_drydock.orchestrator.enum import SiteStatus
-from helm_drydock.orchestrator.enum import NodeStatus
+from helm_drydock.enum import SiteStatus
+from helm_drydock.enum import NodeStatus
 
 class Site(object):
 
@@ -60,6 +60,9 @@ class Site(object):
                 (self.api_version, self.__class__))
             raise ValueError('Unknown API version of object')
 
+    def get_name(self):
+        return self.name
+        
     def start_build(self):
         if self.build.get('status', '') == '':
             self.build['status'] = SiteStatus.Unknown

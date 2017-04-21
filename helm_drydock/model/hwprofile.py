@@ -18,8 +18,8 @@ import logging
 
 from copy import deepcopy
 
-from helm_drydock.orchestrator.enum import SiteStatus
-from helm_drydock.orchestrator.enum import NodeStatus
+from helm_drydock.enum import SiteStatus
+from helm_drydock.enum import NodeStatus
 
 class HardwareProfile(object):
 
@@ -67,6 +67,9 @@ class HardwareProfile(object):
 
         return
 
+    def get_name(self):
+        return self.name
+        
     def resolve_alias(self, alias_type, alias):
         selector = {}
         for d in self.devices:
