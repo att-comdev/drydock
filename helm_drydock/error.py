@@ -14,3 +14,12 @@
 
 class DesignError(Exception):
     pass
+
+class StateError(Exception):
+    pass
+
+class OrchestratorError(Exception):
+    pass
+
+class DriverError(Exception):
+    pass
