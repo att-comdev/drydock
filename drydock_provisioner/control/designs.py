@@ -25,18 +25,34 @@ class DesignsResource(StatefulResource):
 
     def __init__(self, **kwargs):
         super(DesignsResource, self).__init__(**kwargs)
-        self.authorized_roles = ['user']
 
     def on_get(self, req, resp):
+        policy_action = 'physical_provisioner:read_data'
+        ctx = req.context
         state = self.state_manager
 
-        designs = list(state.designs.keys())
-
-        resp.body = json.dumps(designs)
-        resp.status = falcon.HTTP_200
+        try:
+            if self.check_policy(policy_action, ctx):
+                designs = list(state.designs.keys())
+    
+                resp.body = json.dumps(designs)
+                resp.status = falcon.HTTP_200
+            else:
+                self.access_denied(req, resp, policy_action)
+                return
+        except Exception as ex:
+            self.error(req.context, "Exception raised: %s" % str(ex))
+            self.return_error(resp, falcon.HTTP_500, message="Error accessing design list", retry=True)
 
     def on_post(self, req, resp):
+        policy_action = 'physical_provisioner:ingest_data'
+        ctx = req.context
+
         try:
+            if not self.check_policy(policy_action, ctx):
+                self.access_denied(req, resp, policy_action)
+                return
+
             json_data = self.req_json(req)
             design = None
             if json_data is not None:
@@ -68,9 +84,15 @@ class DesignResource(StatefulResource):
         self.orchestrator = orchestrator
 
     def on_get(self, req, resp, design_id):
+        policy_action = 'physical_provisioner:read_data'
         source = req.params.get('source', 'designed')
+        ctx = req.context
 
         try:
+            if not self.check_policy(policy_action, ctx):
+                self.access_denied(req, resp, policy_action)
+                return
+
             design = None
             if source == 'compiled':
                 design = self.orchestrator.get_effective_site(design_id)
@@ -94,7 +116,12 @@ class DesignsPartsResource(StatefulResource):
             raise ValueError("DesignsPartsResource requires a configured Ingester instance")
 
     def on_post(self, req, resp, design_id):
+        policy_action = 'physical_provisioner:ingest_data'
         ingester_name = req.params.get('ingester', None)
+
+        if not self.check_policy(policy_action, ctx):
+            self.access_denied(req, resp, policy_action)
+            return
 
         if ingester_name is None:
             self.error(None, "DesignsPartsResource POST requires parameter 'ingester'")
@@ -115,6 +142,12 @@ class DesignsPartsResource(StatefulResource):
                 self.return_error(resp, falcon.HTTP_400, message="Ingester %s not registered" % ingester_name, retry=False)
 
     def on_get(self, req, resp, design_id):
+        policy_action = 'physical_provisioner:ingest_data'
+
+        if not self.check_policy(policy_action, ctx):
+            self.access_denied(req, resp, policy_action)
+            return
+
         try:
             design = self.state_manager.get_design(design_id)
         except DesignError:
@@ -142,12 +175,21 @@ class DesignsPartsResource(StatefulResource):
 
 
 class DesignsPartsKindsResource(StatefulResource):
+
     def __init__(self, **kwargs):
         super(DesignsPartsKindsResource, self).__init__(**kwargs)
         self.authorized_roles = ['user']
 
     def on_get(self, req, resp, design_id, kind):
-        pass
+        policy_action = 'physical_provisioner:read_data'
+        ctx = req.context
+
+        if self.check_policy(policy_action, ctx):
+            resp.status = falcon.HTTP_200
+            return
+        else:
+            self.access_denied(req, resp, policy_action)
+            return
 
 class DesignsPartResource(StatefulResource):
 
@@ -157,9 +199,15 @@ class DesignsPartResource(StatefulResource):
         self.orchestrator = orchestrator
 
     def on_get(self, req , resp, design_id, kind, name):
+        policy_action = 'physical_provisioner:read_data'
+        ctx = req.context
         source = req.params.get('source', 'designed')
 
         try:
+            if not self.check_policy(policy_action, ctx):
+                self.access_denied(req, resp, policy_action)
+                return
+
             design = None
             if source == 'compiled':
                 design = self.orchestrator.get_effective_site(design_id)
@@ -188,3 +236,6 @@ class DesignsPartResource(StatefulResource):
         except errors.DesignError as dex:
             self.error(req.context, str(dex))
             self.return_error(resp, falcon.HTTP_404, message=str(dex), retry=False)
+        except Exception as exc:
+            self.error(req.context, str(exc))
+            self.return_error(resp. falcon.HTTP_500, message=str(exc), retry=False)
