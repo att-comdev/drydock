@@ -28,6 +28,7 @@ def start_api(state_manager=None, ingester=None, orchestrator=None):
                             state persistence
     :param ingester:        Instance of drydock_provisioner.ingester.ingester.Ingester for handling design
                             part input
+    :param orchestrator:    Instance of drydock_provisioner.orchestrator.Orchestrator for managing tasks
     """
     control_api = falcon.API(request_type=DrydockRequest,
                              middleware=[AuthMiddleware(), ContextMiddleware(), LoggingMiddleware()])
@@ -41,7 +42,8 @@ def start_api(state_manager=None, ingester=None, orchestrator=None):
     # API for managing site design data
         ('/designs', DesignsResource(state_manager=state_manager)),
         ('/designs/{design_id}', DesignResource(state_manager=state_manager, orchestrator=orchestrator)),
-        ('/designs/{design_id}/parts', DesignsPartsResource(state_manager=state_manager, ingester=ingester)),
+        ('/designs/{design_id}/parts', DesignsPartsResource(state_manager=state_manager, ingester=ingester,
+                                                            policy_engine=policy_engine)),
         ('/designs/{design_id}/parts/{kind}', DesignsPartsKindsResource(state_manager=state_manager)),
         ('/designs/{design_id}/parts/{kind}/{name}', DesignsPartResource(state_manager=state_manager, orchestrator=orchestrator)),
 

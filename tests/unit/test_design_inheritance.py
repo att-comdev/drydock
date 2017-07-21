@@ -81,3 +81,4 @@ class TestClass(object):
             shutil.copyfile(src_file, dst_file)
 
         return tmpdir
+
