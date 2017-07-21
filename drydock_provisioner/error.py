@@ -49,7 +49,7 @@ class ApiError(Exception):
 
 class InvalidFormat(ApiError):
     def __init__(self, msg, code=400):
-        super(InvalidFormat, self).__init__(msg, code=code) 
+        super(InvalidFormat, self).__init__(msg, code=code)
 
 class ClientError(Exception):
     def __init__(self, msg, code=500):
@@ -57,3 +57,10 @@ class ClientError(Exception):
         self.message = msg
         self.status_code = code
 
+class ClientUnauthorizedError(ClientError):
+    def __init__(self, msg):
+        super().__init__(msg, code=401)
+
+class ClientForbiddenError(ClientError):
+    def __init__(self, msg):
+        super().__init__(msg, code=403)
