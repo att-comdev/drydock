@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb0b3942_76441dc5",
+        "filename": "drydock_provisioner/policy.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T18:52:50Z",
+      "side": 1,
+      "message": "It\u0027d be better to make all these lines sub-80 spaces long. Once we add linting checks to Jenkins all the projects will have a bad day resolving all the issues, but stuff like this will only compound that.",
+      "range": {
+        "startLine": 34,
+        "startChar": 91,
+        "endLine": 34,
+        "endChar": 121
+      },
+      "revId": "5da93426f6021624a1c28d958f39deda0c1dd64d",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
