@@ -1,0 +1,745 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c5dcd6e_6430344b",
+        "filename": "docs/configuration.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra space.",
+      "range": {
+        "startLine": 36,
+        "startChar": 23,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1433f0c_758f87ff",
+        "filename": "docs/getting_started.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 21
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c49be82c_81edb09c",
+        "filename": "docs/getting_started.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "range": {
+        "startLine": 41,
+        "startChar": 58,
+        "endLine": 41,
+        "endChar": 59
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d553bc40_805cdbfc",
+        "filename": "docs/getting_started.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "range": {
+        "startLine": 49,
+        "startChar": 85,
+        "endLine": 49,
+        "endChar": 87
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "972659d6_b8fa8fd1",
+        "filename": "drydock_provisioner/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Better to put this at the top of the file to make it easier to find.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 39
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99a78651_adec1f83",
+        "filename": "drydock_provisioner/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "I don\u0027t think this is being used in this file. Is this being used externally? If so, why not instantiate DrydockConfig() externally rather than using ``config_mgr``?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 28
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a53aab5_6849f6ab",
+        "filename": "drydock_provisioner/control/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "range": {
+        "startLine": 19,
+        "startChar": 21,
+        "endLine": 19,
+        "endChar": 22
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1bce5229_d9388ada",
+        "filename": "drydock_provisioner/control/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0623373c_ef53b447",
+        "filename": "drydock_provisioner/control/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "range": {
+        "startLine": 132,
+        "startChar": 33,
+        "endLine": 132,
+        "endChar": 34
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ab7556a_a7474a10",
+        "filename": "drydock_provisioner/control/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Could more succinctly do:\n\n    for attr in (\u0027user_id\u0027, \u0027user_domain_id\u0027, ...):\n        policy_dict[attr] \u003d getattr(self, attr, None)",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 63
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5e53f6e_db2c666b",
+        "filename": "drydock_provisioner/control/designs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "I think this could block could be written to the following instead to make it consistent elsewhere:\n\n    if not self.check_policy(policy_action, ctx):\n        return self.access_denied(req, resp, policy_action)\n\n    try:\n        designs \u003d list(state.design.keys())\n        ...\n    except Exception as ex:\n        ...\n\nI think it\u0027d be cleaner to make the policy check always the first thing at the top of every API. That way we always expect the same type of pattern everywhere.",
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a542a63_84d12c13",
+        "filename": "drydock_provisioner/control/designs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 4
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14f35f7a_38cc9ff1",
+        "filename": "drydock_provisioner/control/designs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "range": {
+        "startLine": 138,
+        "startChar": 109,
+        "endLine": 138,
+        "endChar": 113
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c26d6740_d13ec3cc",
+        "filename": "drydock_provisioner/control/designs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "See above. I think it\u0027s better to do:\n\n    if not self.check_policy():\n        # return error\n    \n    # do stuff",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 18
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a9d8b2b_91d837bf",
+        "filename": "drydock_provisioner/control/designs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "nit: Should be able to do this outside try block",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 22
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f748fc5f_4a0eff2d",
+        "filename": "drydock_provisioner/control/middleware.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "range": {
+        "startLine": 33,
+        "startChar": 65,
+        "endLine": 33,
+        "endChar": 66
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7269e2e9_1f6130bb",
+        "filename": "drydock_provisioner/control/middleware.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "range": {
+        "startLine": 34,
+        "startChar": 22,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "146d0e3c_8156eba4",
+        "filename": "drydock_provisioner/control/middleware.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 8
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c7a26a0_a33af913",
+        "filename": "drydock_provisioner/control/middleware.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 12
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d7a89fa_9ba62875",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "See previous comments about this.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "080fe5dd_0a55d156",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b95968e_1d00e68f",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 12
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9245a326_35c31019",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "nit: Should be able to put outside try block",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 22
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd9a3241_d5e5cc2c",
+        "filename": "drydock_provisioner/drydock.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra newline here",
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02ecdfbc_17badc8a",
+        "filename": "drydock_provisioner/drydock_client/client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 8
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "239bfcb2_f383bbe8",
+        "filename": "drydock_provisioner/drydock_client/client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Unnecessary",
+      "range": {
+        "startLine": 179,
+        "startChar": 8,
+        "endLine": 179,
+        "endChar": 14
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e43d14d1_5a229c87",
+        "filename": "drydock_provisioner/error.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "range": {
+        "startLine": 52,
+        "startChar": 59,
+        "endLine": 52,
+        "endChar": 60
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b835182_211cfdc5",
+        "filename": "tests/unit/test_auth_middleware.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 8
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "047546da_ce51d63f",
+        "filename": "tests/unit/test_policy_engine.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "range": {
+        "startLine": 25,
+        "startChar": 24,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a532305_69a42433",
+        "filename": "tests/unit/test_policy_engine.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7cd64bb_e8c8ca13",
+        "filename": "tests/unit/test_policy_engine.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 2
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "240ee4ce_92739740",
+        "filename": "tests/unit/test_policy_engine.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 3
+      },
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2784cbd1_0e68e5b1",
+        "filename": "tests/unit/test_policy_engine.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T19:16:07Z",
+      "side": 1,
+      "message": "Extra newline",
+      "revId": "1897a8c02ccc32c0eaf28473e91a80a8efbb7bbe",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
