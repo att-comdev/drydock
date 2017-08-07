@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25b98677_e7281f81",
+        "filename": "tests/unit/test_auth_middleware.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T18:58:29Z",
+      "side": 1,
+      "message": "If you don\u0027t mind using oslo_utils, this is preferable because it\u0027s easier to read [0]:\n\n    project_id \u003d uuidutils.generated_uuid() # dashed \u003d True by default so returns string\n\n[0] https://github.com/openstack/oslo.utils/blob/d856fa44dc06dd2ae49809cc987de2a68c99d7e3/oslo_utils/uuidutils.py#L33",
+      "range": {
+        "startLine": 83,
+        "startChar": 21,
+        "endLine": 83,
+        "endChar": 42
+      },
+      "revId": "8b468fe437ce0cca05748eb126f4711532a72097",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33fc36c6_b54c57a8",
+        "filename": "tests/unit/test_auth_middleware.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-07T18:58:29Z",
+      "side": 1,
+      "message": "Remove this.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 8
+      },
+      "revId": "8b468fe437ce0cca05748eb126f4711532a72097",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
