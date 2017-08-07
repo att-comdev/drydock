@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0e564191_f4b13dd7",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-08-07T17:57:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27504350_373263d6",
+      "range": {
+        "startLine": 11,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 26
+      },
+      "revId": "6bbccbf6da0ac50047ca8194614fe534003fbc18",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "281022dc_ccdd96b7",
         "filename": "docs/getting_started.rst",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-07T17:16:15Z",
       "side": 1,
       "message": "Remove extra spaces.",
+      "range": {
+        "startLine": 14,
+        "startChar": 109,
+        "endLine": 14,
+        "endChar": 110
+      },
+      "revId": "6bbccbf6da0ac50047ca8194614fe534003fbc18",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1e0c07b_e4c53f57",
+        "filename": "docs/getting_started.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-08-07T17:57:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "281022dc_ccdd96b7",
       "range": {
         "startLine": 14,
         "startChar": 109,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "514822af_391d0a1e",
+        "filename": "docs/getting_started.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-08-07T17:57:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f31ba3e_1d91dee9",
+      "range": {
+        "startLine": 15,
+        "startChar": 68,
+        "endLine": 15,
+        "endChar": 69
+      },
+      "revId": "6bbccbf6da0ac50047ca8194614fe534003fbc18",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa34de2b_8574125f",
         "filename": "docs/getting_started.rst",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "832b1594_11ed7005",
+        "filename": "docs/getting_started.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-08-07T17:57:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa34de2b_8574125f",
+      "range": {
+        "startLine": 41,
+        "startChar": 58,
+        "endLine": 41,
+        "endChar": 59
+      },
+      "revId": "6bbccbf6da0ac50047ca8194614fe534003fbc18",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ba727a2_54c3ac1e",
         "filename": "docs/getting_started.rst",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2017-08-07T17:16:15Z",
       "side": 1,
       "message": "Remove extra spaces.",
+      "range": {
+        "startLine": 49,
+        "startChar": 85,
+        "endLine": 49,
+        "endChar": 87
+      },
+      "revId": "6bbccbf6da0ac50047ca8194614fe534003fbc18",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "097df434_bcfd0955",
+        "filename": "docs/getting_started.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-08-07T17:57:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ba727a2_54c3ac1e",
       "range": {
         "startLine": 49,
         "startChar": 85,
