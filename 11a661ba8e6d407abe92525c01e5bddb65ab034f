@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "7256a097_3f8fcc67",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-08-10T22:05:30Z",
+      "side": 1,
+      "message": "is this context used?",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9e1ca7f_2e249b00",
         "filename": "drydock_provisioner/control/tasks.py",
         "patchSetId": 2
@@ -41,6 +64,138 @@
         "startChar": 21,
         "endLine": 62,
         "endChar": 28
+      },
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6c35cad_7aa1b9cc",
+        "filename": "drydock_provisioner/error.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-08-10T22:05:30Z",
+      "side": 1,
+      "message": "This is just ApiError without a to_json(self)",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93930877_adb2a033",
+        "filename": "drydock_provisioner/error.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-08-10T22:05:30Z",
+      "side": 1,
+      "message": "you can do self.message \u003d \u0027xxxx\u0027 and self.status_code\u003d401.  You inherited the __init__ already from the parent.",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 39
+      },
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9add9ed4_c95c1306",
+        "filename": "drydock_provisioner/error.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-08-10T22:05:30Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4d9ed2c_867e1ac4",
+        "filename": "requirements-direct.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-08-10T22:05:30Z",
+      "side": 1,
+      "message": "do we really need to pin these requirements that tightly?",
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c727111_cc39086c",
+        "filename": "setup.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-08-10T22:05:30Z",
+      "side": 1,
+      "message": "should be moved to setup.cfg.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 51
+      },
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf24266_bd602f2d",
+        "filename": "setup.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-08-10T22:05:30Z",
+      "side": 1,
+      "message": "this should be moved to the setup.cfg",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 79
       },
       "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
@@ -99,6 +254,75 @@
       "writtenOn": "2017-08-10T16:09:46Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1bcab772_575ddb58",
+        "filename": "tox.ini",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-08-10T22:05:30Z",
+      "side": 1,
+      "message": "eww. tab",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6953665_a1904c3c",
+        "filename": "tox.ini",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-08-10T22:05:30Z",
+      "side": 1,
+      "message": "This is not needed.  We just borrow it from the other target.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e355bb7_068158f0",
+        "filename": "tox.ini",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-08-10T22:05:30Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 31
+      },
       "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
