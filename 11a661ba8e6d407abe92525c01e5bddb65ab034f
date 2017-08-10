@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7efe32d_dacae885",
+        "filename": "drydock_provisioner/control/designs.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-10T16:09:46Z",
+      "side": 1,
+      "message": "This is superfluous.",
+      "range": {
+        "startLine": 167,
+        "startChar": 8,
+        "endLine": 167,
+        "endChar": 14
+      },
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9e1ca7f_2e249b00",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-10T16:09:46Z",
+      "side": 1,
+      "message": "Maybe \"error\" is better here?",
+      "range": {
+        "startLine": 62,
+        "startChar": 21,
+        "endLine": 62,
+        "endChar": 28
+      },
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7362645_b9249550",
+        "filename": "tests/unit/test_api_tasks.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-10T16:09:46Z",
+      "side": 1,
+      "message": "Extra space.",
+      "range": {
+        "startLine": 66,
+        "startChar": 46,
+        "endLine": 66,
+        "endChar": 47
+      },
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf5eba6a_aff989c2",
+        "filename": "tests/unit/test_design_inheritance.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-10T16:09:46Z",
+      "side": 1,
+      "message": "Extra newline.",
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "125ba147_a6a554b1",
+        "filename": "tests/unit/test_ingester.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-10T16:09:46Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
