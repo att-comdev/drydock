@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eb9c6035_05215a2e",
+        "filename": "tests/unit/test_api_tasks.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-08-11T21:50:57Z",
+      "side": 1,
+      "message": "Probably not, but I hope to actually mock less out in the future. Just trying to get something place to test the method calls.",
+      "parentUuid": "a5124766_e4c72b9d",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 44
+      },
+      "revId": "7c4abdb3625e726fa3912155afe6b7dd7fdd2deb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "065b8113_398f2abe",
         "filename": "tests/unit/test_apienforcer.py",
         "patchSetId": 4
@@ -36,6 +60,24 @@
       "writtenOn": "2017-08-11T19:44:22Z",
       "side": 1,
       "message": "Here I think it\u0027s fine to mock out the policy enforcement engine because this is just the decorator around it.",
+      "revId": "7c4abdb3625e726fa3912155afe6b7dd7fdd2deb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f018a3c_26adab4f",
+        "filename": "tests/unit/test_apienforcer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-08-11T21:50:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "065b8113_398f2abe",
       "revId": "7c4abdb3625e726fa3912155afe6b7dd7fdd2deb",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
@@ -111,6 +153,30 @@
     },
     {
       "key": {
+        "uuid": "77e4acb3_5345fe54",
+        "filename": "tests/unit/test_design_inheritance.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-08-11T21:50:57Z",
+      "side": 1,
+      "message": "I think pytest only prints out the file it is running. If you have multiple tests inside the file, you only get names if they fail. But this was from my first attempt at unit testing and I can probably remove it now.",
+      "parentUuid": "f06af94d_f46d9c37",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 57
+      },
+      "revId": "7c4abdb3625e726fa3912155afe6b7dd7fdd2deb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c4da65d_e46cf542",
         "filename": "tests/unit/test_design_inheritance.py",
         "patchSetId": 4
@@ -122,6 +188,30 @@
       "writtenOn": "2017-08-11T19:44:22Z",
       "side": 1,
       "message": "Looks like a relic left over from testing.",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 57
+      },
+      "revId": "7c4abdb3625e726fa3912155afe6b7dd7fdd2deb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2c0c431_16acc699",
+        "filename": "tests/unit/test_design_inheritance.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-08-11T21:50:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c4da65d_e46cf542",
       "range": {
         "startLine": 49,
         "startChar": 8,
@@ -168,6 +258,24 @@
     },
     {
       "key": {
+        "uuid": "fff81f73_385af1e5",
+        "filename": "tests/unit/test_policy_engine.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-08-11T21:50:57Z",
+      "side": 1,
+      "message": "I like this, just need to get something in place for now to get through the 1710 gaps.",
+      "parentUuid": "c499b221_8ab7e74f",
+      "revId": "7c4abdb3625e726fa3912155afe6b7dd7fdd2deb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f91a6e0_14346a00",
         "filename": "tests/unit/test_policy_engine.py",
         "patchSetId": 4
@@ -179,6 +287,30 @@
       "writtenOn": "2017-08-10T22:05:30Z",
       "side": 1,
       "message": "should this be .hex?",
+      "range": {
+        "startLine": 48,
+        "startChar": 25,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "7c4abdb3625e726fa3912155afe6b7dd7fdd2deb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "288ddf86_0c8de833",
+        "filename": "tests/unit/test_policy_engine.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-08-11T21:50:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f91a6e0_14346a00",
       "range": {
         "startLine": 48,
         "startChar": 25,
