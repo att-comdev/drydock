@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "e025680a_151a9736",
+        "filename": "drydock_provisioner/error.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-08-11T21:50:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6c35cad_7aa1b9cc",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93930877_adb2a033",
         "filename": "drydock_provisioner/error.py",
         "patchSetId": 2
@@ -105,6 +129,29 @@
       "writtenOn": "2017-08-10T22:05:30Z",
       "side": 1,
       "message": "you can do self.message \u003d \u0027xxxx\u0027 and self.status_code\u003d401.  You inherited the __init__ already from the parent.",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 39
+      },
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcc6ee02_6eca222c",
+        "filename": "drydock_provisioner/error.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-08-11T21:50:57Z",
+      "side": 1,
+      "message": "I think I prefer this method, it is clearer to me",
       "range": {
         "startLine": 61,
         "startChar": 4,
@@ -140,6 +187,30 @@
     },
     {
       "key": {
+        "uuid": "65f24137_22a8ba00",
+        "filename": "drydock_provisioner/error.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-08-11T21:50:57Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "9add9ed4_c95c1306",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4d9ed2c_867e1ac4",
         "filename": "requirements-direct.txt",
         "patchSetId": 2
@@ -151,6 +222,24 @@
       "writtenOn": "2017-08-10T22:05:30Z",
       "side": 1,
       "message": "do we really need to pin these requirements that tightly?",
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02f82fda_91b837c4",
+        "filename": "requirements-direct.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-08-11T21:50:57Z",
+      "side": 1,
+      "message": "Yes, how else do you guarantee consistent builds?",
+      "parentUuid": "a4d9ed2c_867e1ac4",
       "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
@@ -180,6 +269,30 @@
     },
     {
       "key": {
+        "uuid": "36e7d150_80cf0c96",
+        "filename": "setup.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-08-11T21:50:57Z",
+      "side": 1,
+      "message": "Effectively the same thing correct?",
+      "parentUuid": "1c727111_cc39086c",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 51
+      },
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebf24266_bd602f2d",
         "filename": "setup.py",
         "patchSetId": 2
@@ -191,6 +304,30 @@
       "writtenOn": "2017-08-10T22:05:30Z",
       "side": 1,
       "message": "this should be moved to the setup.cfg",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 79
+      },
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ffed745_513c49e5",
+        "filename": "setup.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-08-11T21:50:57Z",
+      "side": 1,
+      "message": "Effectively the same thing correct?",
+      "parentUuid": "ebf24266_bd602f2d",
       "range": {
         "startLine": 50,
         "startChar": 0,
@@ -283,6 +420,30 @@
     },
     {
       "key": {
+        "uuid": "fa9684cb_01379c30",
+        "filename": "tox.ini",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-08-11T21:50:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bcab772_575ddb58",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6953665_a1904c3c",
         "filename": "tox.ini",
         "patchSetId": 2
@@ -306,6 +467,30 @@
     },
     {
       "key": {
+        "uuid": "feb922f6_0b85feaa",
+        "filename": "tox.ini",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-08-11T21:50:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6953665_a1904c3c",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e355bb7_068158f0",
         "filename": "tox.ini",
         "patchSetId": 2
@@ -317,6 +502,30 @@
       "writtenOn": "2017-08-10T22:05:30Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 31
+      },
+      "revId": "11a661ba8e6d407abe92525c01e5bddb65ab034f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c502974_7eec791f",
+        "filename": "tox.ini",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-08-11T21:50:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e355bb7_068158f0",
       "range": {
         "startLine": 20,
         "startChar": 0,
