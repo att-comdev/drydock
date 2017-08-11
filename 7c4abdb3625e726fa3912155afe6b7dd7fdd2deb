@@ -2,6 +2,172 @@
   "comments": [
     {
       "key": {
+        "uuid": "a5124766_e4c72b9d",
+        "filename": "tests/unit/test_api_tasks.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-11T19:44:22Z",
+      "side": 1,
+      "message": "Maybe I\u0027m wrong, but does all this stuff need to be set since you\u0027re mocking out the enforcement engine itself?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 44
+      },
+      "revId": "7c4abdb3625e726fa3912155afe6b7dd7fdd2deb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "065b8113_398f2abe",
+        "filename": "tests/unit/test_apienforcer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-11T19:44:22Z",
+      "side": 1,
+      "message": "Here I think it\u0027s fine to mock out the policy enforcement engine because this is just the decorator around it.",
+      "revId": "7c4abdb3625e726fa3912155afe6b7dd7fdd2deb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67bdae7b_d4b63011",
+        "filename": "tests/unit/test_apienforcer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-11T19:44:22Z",
+      "side": 1,
+      "message": "Indentation and line length should be corrected. Linting will throw red flags for this later.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 68
+      },
+      "revId": "7c4abdb3625e726fa3912155afe6b7dd7fdd2deb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84a95393_9dadfdb1",
+        "filename": "tests/unit/test_apienforcer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-11T19:44:22Z",
+      "side": 1,
+      "message": "Perhaps a better name for this is: _test_apienforcer_decorator? (Assuming pytest only identifies tests that being with \"test_\" and not \"_test\").",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "7c4abdb3625e726fa3912155afe6b7dd7fdd2deb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f06af94d_f46d9c37",
+        "filename": "tests/unit/test_design_inheritance.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-11T19:44:22Z",
+      "side": 1,
+      "message": "Is this really needed? I\u0027m not opposed to it... but wouldn\u0027t testr or ostestr or whatever report the test under execution? Would be strange otherwise if pytest requires this.",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 57
+      },
+      "revId": "7c4abdb3625e726fa3912155afe6b7dd7fdd2deb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c4da65d_e46cf542",
+        "filename": "tests/unit/test_design_inheritance.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-11T19:44:22Z",
+      "side": 1,
+      "message": "Looks like a relic left over from testing.",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 57
+      },
+      "revId": "7c4abdb3625e726fa3912155afe6b7dd7fdd2deb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31e2dd9e_fe977fd4",
+        "filename": "tests/unit/test_policy_engine.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-11T19:44:22Z",
+      "side": 1,
+      "message": "Extra newline.",
+      "revId": "7c4abdb3625e726fa3912155afe6b7dd7fdd2deb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c499b221_8ab7e74f",
+        "filename": "tests/unit/test_policy_engine.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-11T19:44:22Z",
+      "side": 1,
+      "message": "I would explore not mocking this out in a future commit and testing policy enforcement directly. It is something that is critical to security.\n\nIt would be ideal to include positive test cases using authorized roles to confirm that all actions can be performed as expected. And vice versa: negative tests to confirm that an unauthorized role (whatever you want to call it, since role names are arbitrary) cannot perform the same actions.",
+      "revId": "7c4abdb3625e726fa3912155afe6b7dd7fdd2deb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f91a6e0_14346a00",
         "filename": "tests/unit/test_policy_engine.py",
         "patchSetId": 4
@@ -41,6 +207,29 @@
         "startChar": 22,
         "endLine": 50,
         "endChar": 34
+      },
+      "revId": "7c4abdb3625e726fa3912155afe6b7dd7fdd2deb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b8ed723_b9fe2c2b",
+        "filename": "tests/unit/test_policy_engine.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-11T19:44:22Z",
+      "side": 1,
+      "message": "Strange indentation here.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 68
       },
       "revId": "7c4abdb3625e726fa3912155afe6b7dd7fdd2deb",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
