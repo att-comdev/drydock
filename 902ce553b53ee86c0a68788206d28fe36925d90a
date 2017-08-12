@@ -1,0 +1,389 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe293f72_74db1d35",
+        "filename": "drydock_provisioner/control/middleware.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-12T05:18:39Z",
+      "side": 1,
+      "message": "For future reference, I believe you can use:\n\n    from oslo_utils import uuidutils\n    uuidutils.is_uuid_like(resource_id)\n\nAssuming this is meant to check whether a string conforms to UUID format.",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 57
+      },
+      "revId": "902ce553b53ee86c0a68788206d28fe36925d90a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ecccbcd_09be870f",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-12T05:18:39Z",
+      "side": 1,
+      "message": "No need to make it all line up, will violate flake8 checks later, I think.",
+      "range": {
+        "startLine": 45,
+        "startChar": 34,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "902ce553b53ee86c0a68788206d28fe36925d90a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f74fa657_fbc3f234",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-12T05:18:39Z",
+      "side": 1,
+      "message": "action not in supported_actions:",
+      "range": {
+        "startLine": 59,
+        "startChar": 15,
+        "endLine": 59,
+        "endChar": 59
+      },
+      "revId": "902ce553b53ee86c0a68788206d28fe36925d90a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5cf2076_1bf951de",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-12T05:18:39Z",
+      "side": 1,
+      "message": "Superfluous.",
+      "range": {
+        "startLine": 64,
+        "startChar": 16,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "902ce553b53ee86c0a68788206d28fe36925d90a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1869735c_136a52cb",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-12T05:18:39Z",
+      "side": 1,
+      "message": "Probably want to pass the more detailed error message on L75 here too?",
+      "range": {
+        "startLine": 76,
+        "startChar": 62,
+        "endLine": 76,
+        "endChar": 67
+      },
+      "revId": "902ce553b53ee86c0a68788206d28fe36925d90a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c0fcd8e_04daf811",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-12T05:18:39Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 94,
+        "startChar": 62,
+        "endLine": 94,
+        "endChar": 67
+      },
+      "revId": "902ce553b53ee86c0a68788206d28fe36925d90a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "283e53bb_7be224e1",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-12T05:18:39Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 112,
+        "startChar": 62,
+        "endLine": 112,
+        "endChar": 67
+      },
+      "revId": "902ce553b53ee86c0a68788206d28fe36925d90a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33062843_f537965e",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-12T05:18:39Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 130,
+        "startChar": 62,
+        "endLine": 130,
+        "endChar": 67
+      },
+      "revId": "902ce553b53ee86c0a68788206d28fe36925d90a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d82af3fc_86c122f0",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-12T05:18:39Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 148,
+        "startChar": 62,
+        "endLine": 148,
+        "endChar": 67
+      },
+      "revId": "902ce553b53ee86c0a68788206d28fe36925d90a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b16ffa85_31a9393f",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-12T05:18:39Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 166,
+        "startChar": 62,
+        "endLine": 166,
+        "endChar": 67
+      },
+      "revId": "902ce553b53ee86c0a68788206d28fe36925d90a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8104871_8f0fe5a0",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-12T05:18:39Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 184,
+        "startChar": 62,
+        "endLine": 184,
+        "endChar": 67
+      },
+      "revId": "902ce553b53ee86c0a68788206d28fe36925d90a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e39f57d8_81fefedf",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-12T05:18:39Z",
+      "side": 1,
+      "message": "an",
+      "range": {
+        "startLine": 203,
+        "startChar": 93,
+        "endLine": 203,
+        "endChar": 94
+      },
+      "revId": "902ce553b53ee86c0a68788206d28fe36925d90a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46d7ab08_ec2543ce",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-12T05:18:39Z",
+      "side": 1,
+      "message": "Is this sort of thing even needed? oslo.policy allows users to declare to specify roles allowed by each policy action.",
+      "range": {
+        "startLine": 230,
+        "startChar": 8,
+        "endLine": 230,
+        "endChar": 40
+      },
+      "revId": "902ce553b53ee86c0a68788206d28fe36925d90a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "726d2c26_8ef4ec31",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-12T05:18:39Z",
+      "side": 1,
+      "message": "I think you forgot to use the decorator pattern here?",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 22
+      },
+      "revId": "902ce553b53ee86c0a68788206d28fe36925d90a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6ebb743_2a405e11",
+        "filename": "drydock_provisioner/drydock.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-12T05:18:39Z",
+      "side": 1,
+      "message": "I might be wrong here, but I believe this\u0027ll result in an error because drydock is only defined below on L90. This function will have to be moved beneath L90.",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 18
+      },
+      "revId": "902ce553b53ee86c0a68788206d28fe36925d90a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19d80fe5_254d90fe",
+        "filename": "drydock_provisioner/error.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-12T05:18:39Z",
+      "side": 1,
+      "message": "This can be removed.",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 31
+      },
+      "revId": "902ce553b53ee86c0a68788206d28fe36925d90a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "088fced3_56d5d750",
+        "filename": "drydock_provisioner/error.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-12T05:18:39Z",
+      "side": 1,
+      "message": "Need another newline here.",
+      "revId": "902ce553b53ee86c0a68788206d28fe36925d90a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
