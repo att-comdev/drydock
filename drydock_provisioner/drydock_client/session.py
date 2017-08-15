@@ -13,6 +13,7 @@
 # limitations under the License.
 import requests
 
+
 class DrydockSession(object):
     """
     A session to the Drydock API maintaining credentials and API options
@@ -23,15 +24,25 @@ class DrydockSession(object):
     :param string marker: (optional) external context marker
     """
 
-    def __init__(self, host, *, port=None, scheme='http', token=None, marker=None):
+    def __init__(self,
+                 host,
+                 *,
+                 port=None,
+                 scheme='http',
+                 token=None,
+                 marker=None):
         self.__session = requests.Session()
-        self.__session.headers.update({'X-Auth-Token': token, 'X-Context-Marker': marker})
+        self.__session.headers.update({
+            'X-Auth-Token': token,
+            'X-Context-Marker': marker
+        })
         self.host = host
         self.scheme = scheme
 
         if port:
             self.port = port
-            self.base_url = "%s://%s:%s/api/" % (self.scheme, self.host, self.port)
+            self.base_url = "%s://%s:%s/api/" % (self.scheme, self.host,
+                                                 self.port)
         else:
             #assume default port for scheme
             self.base_url = "%s://%s/api/" % (self.scheme, self.host)
@@ -48,7 +59,8 @@ class DrydockSession(object):
         :param dict query: A dict of k, v pairs to add to the query string
         :return: A requests.Response object
         """
-        resp = self.__session.get(self.base_url + endpoint, params=query, timeout=10)
+        resp = self.__session.get(
+            self.base_url + endpoint, params=query, timeout=10)
 
         return resp
 
@@ -65,9 +77,10 @@ class DrydockSession(object):
         """
 
         if body is not None:
-            resp = self.__session.post(self.base_url + endpoint, params=query, data=body, timeout=10)
+            resp = self.__session.post(
+                self.base_url + endpoint, params=query, data=body, timeout=10)
         else:
-            resp = self.__session.post(self.base_url + endpoint, params=query, json=data, timeout=10)
+            resp = self.__session.post(
+                self.base_url + endpoint, params=query, json=data, timeout=10)
 
         return resp
-
