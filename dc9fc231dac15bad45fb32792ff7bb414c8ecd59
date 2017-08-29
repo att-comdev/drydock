@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9ee7ee6_a4f5d296",
+        "filename": "drydock_provisioner/ingester/__init__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-29T16:09:55Z",
+      "side": 1,
+      "message": "Depending on what the use case is, the distinction mentioned here (https://stackoverflow.com/questions/1549801/differences-between-isinstance-and-type-in-python) is important:\n\n\"isinstance caters for inheritance (an instance of a derived class is an instance of a base class, too), while checking for equality of type does not (it demands identity of types and rejects instances of subtypes, AKA subclasses).\n\nNormally, in Python, you want your code to support inheritance, of course (since inheritance is so handy, it would be bad to stop code using yours from using it!), so isinstance is less bad than checking identity of types because it seamlessly supports inheritance.\"",
+      "revId": "dc9fc231dac15bad45fb32792ff7bb414c8ecd59",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e807e71b_58cc5931",
+        "filename": "drydock_provisioner/ingester/plugins/yaml.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-29T16:09:55Z",
+      "side": 1,
+      "message": ":returns:\n\nIs the sphinx syntax for documenting returns.",
+      "revId": "dc9fc231dac15bad45fb32792ff7bb414c8ecd59",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16c59254_ca5227d4",
+        "filename": "drydock_provisioner/ingester/plugins/yaml.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-29T16:09:55Z",
+      "side": 1,
+      "message": "Could probably just do:\n\n    model.location \u003d location.copy()\n\nor\n\n    model.location \u003d copy.deepcopy(location)\n\nif you want to do deep copying versus shallow copying.",
+      "revId": "dc9fc231dac15bad45fb32792ff7bb414c8ecd59",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf7baa1d_3db79220",
+        "filename": "drydock_provisioner/objects/rack.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-29T16:09:55Z",
+      "side": 1,
+      "message": "nit: This is superfluous.",
+      "revId": "dc9fc231dac15bad45fb32792ff7bb414c8ecd59",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
