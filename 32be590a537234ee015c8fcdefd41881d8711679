@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50941e5d_af98adaa",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/driver.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-08-29T15:59:15Z",
+      "side": 1,
+      "message": "This looks strange because the first line in this bool check is indented further than the other lines. Should all line up imo.",
+      "revId": "32be590a537234ee015c8fcdefd41881d8711679",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
