@@ -7,3 +7,6 @@ oslo.versionedobjects[fixtures]>=1.23.0
 oslo.config[fixtures]
 yapf
 flake8
+
+# Security scanning
+bandit>=1.1.0 # Apache-2.0
