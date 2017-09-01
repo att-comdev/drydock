@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b38f160a_43417771",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/models/machine.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1011672
+      },
+      "writtenOn": "2017-09-01T12:47:58Z",
+      "side": 1,
+      "message": "Accidental paste?",
+      "revId": "7b6b18247993ea1e22c4db9610086fb6d5cca6be",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
