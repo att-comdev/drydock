@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "234031b3_0d261222",
+        "filename": "drydock_provisioner/ingester/__init__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1011672
+      },
+      "writtenOn": "2017-09-05T14:50:48Z",
+      "side": 1,
+      "message": "Another alternative, though it might be more work, would be to implement the methods on the design item classes instead, so that this code could look more like:\n\n```\nfor m in design_items:\n  m.set_context(context)  # would handle None case\n  m.add_to_design(design_data)\n```\n\nThis would mean we have to move all the specific code on design_data to the individual classes under a common name.  That\u0027s a situation I usually prefer, but it\u0027s naturally up to Scott whether it\u0027s appropriate here.",
+      "parentUuid": "c9ee7ee6_a4f5d296",
+      "revId": "dc9fc231dac15bad45fb32792ff7bb414c8ecd59",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e807e71b_58cc5931",
         "filename": "drydock_provisioner/ingester/plugins/yaml.py",
         "patchSetId": 3
