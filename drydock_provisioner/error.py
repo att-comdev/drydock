@@ -45,6 +45,11 @@ class TransientDriverError(DriverError):
 class PersistentDriverError(DriverError):
     pass
 
+class NotEnoughStorage(DriverError):
+    pass
+
+class InvalidSizeFormat(DriverError):
+    pass
 
 class ApiError(Exception):
     def __init__(self, msg, code=500):

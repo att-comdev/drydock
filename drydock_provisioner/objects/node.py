@@ -96,6 +96,20 @@ class BaremetalNode(drydock_provisioner.objects.hostprofile.HostProfile):
 
         return None
 
+    def find_fs_block_device(self, fs_mount=None):
+        if not fs_mount:
+            return (None, None)
+
+        for vg in self.volume_groups:
+            for lv in vg.logical_volumes:
+                if lv.mountpoint is not None and lv.mountpoint == fs_mount:
+                    return (vg, lv)
+        for sd in self.storage_devices:
+            for p in sd.partitions:
+                if p.mountpoint is not None and p.mountpoint == fs_mount:
+                    return (sd, p)
+        return (None, None)
+
 
 @base.DrydockObjectRegistry.register
 class BaremetalNodeList(base.DrydockObjectListBase, base.DrydockObject):
