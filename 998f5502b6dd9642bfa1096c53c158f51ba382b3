@@ -16,6 +16,24 @@
       "revId": "998f5502b6dd9642bfa1096c53c158f51ba382b3",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5246d2a_ce359b03",
+        "filename": "tox.ini",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1011799
+      },
+      "writtenOn": "2017-09-12T18:46:01Z",
+      "side": 1,
+      "message": "you\u0027re right, my bad",
+      "parentUuid": "ac226148_3beef8f1",
+      "revId": "998f5502b6dd9642bfa1096c53c158f51ba382b3",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
