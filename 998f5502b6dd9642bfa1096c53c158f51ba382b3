@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac226148_3beef8f1",
+        "filename": "tox.ini",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-09-12T18:32:36Z",
+      "side": 1,
+      "message": "Is this needed? I thought tox pulled this in from the base [testenv] section.",
+      "revId": "998f5502b6dd9642bfa1096c53c158f51ba382b3",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
