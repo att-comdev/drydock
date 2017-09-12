@@ -12,6 +12,147 @@ metadata.
 The best source for a sample of the YAML schema for a topology is the unit
 test input source_ /tests/yaml_samples/fullsite.yaml in tests/yaml_samples/fullsite.yaml.
 
+Defining Networking
+===================
+
+Network definitions in the topology are described by two document types: NetworkLink and
+Network. NetworkLink describes a physical or logical link between a node and switch. It
+is concerned with attributes that must be agreed upon by both endpoints: bonding, media
+speed, trunking, etc. A Network describes the layer 2 and layer 3 networks accessible
+over a link.
+
+Network Links
+-------------
+
+The NetworkLink document defines layer 1 and layer 2 attributes that should be in-sync
+between the node and the switch. Each link can support a single untagged VLAN and 0 or more
+tagged VLANs.
+
+Example YAML schema of the NetworkLink spec::
+
+    spec:
+      bonding:
+        mode: 802.3ad
+        hash: layer3+4
+        peer_rate: slow
+      mtu: 9000
+      linkspeed: auto
+      trunking:
+        mode: 802.1q
+      allowed_networks:
+        - public
+        - mgmt
+
+`bonding` describes combining multiple physical links into a single logical link (aka LAG
+or link aggregation group).
+
+* `mode`: What bonding mode to configure
+    * `disabled`: Do not configure a bond
+    * `802.3ad`: Use 802.3ad dynamic aggregation (aka LACP)
+    * `active-backup`: Use static active/standby bonding
+    * `balanced-rr`: Use static round-robin bonding
+
+For a `mode` of `802.3ad` the below attributes are available, but optional.
+
+* `hash`: The link selection hash. Supported values are `layer3+4`, `layer2+3`, `layer2`. Default is `layer3+4`
+* `peer_rate`: How frequently to send LACP control frames. Supported values are `fast` and `slow`. Default is `fast`
+* `mon_rate`: Interval between checking link state in milliseconds. Default is `100`
+* `up_delay`: Delay in milliseconds between a link coming up and being marked up in the bond. Must
+              be greater than `mon_rate`. Default is `200`
+* `down_delay`: Delay in milliseconds between a link going down and being marked down in the bond.
+                Must be greater than `mon_rate`. Default is `200`
+
+`mtu` is the maximum transmission unit for the link. It must be equal or greater than the MTU of any VLAN interfaces
+using the link. Default is `1500`.
+
+`linkspeed` is the physical layer speed and duplex. Recommended to always be `auto`
+
+`trunking` describes how multiple layer 2 networks will be multiplexed on the link.
+    * `mode`: Can be `disabled` for no trunking or `802.1q` for standard VLAN tagging
+    * `default_network`: For `mode: disabled`, this is the single network on the link. For
+                         `mode: 802.1q` this is optionally the network accessed by untagged
+                         frames.
+
+`allowed_networks` is a sequence of network names listing all networks allowed on this link. Each Network can
+be listed on one and only one NetworkLink.
+
+Network
+-------
+
+The Network document defines the layer 2 and layer 3 networks nodes will access. Each Network is accessible over
+exactly one NetworkLink. However that NetworkLink can be attached to different interfaces on different nodes
+to support changing hardware configurations.
+
+Example YAML schema of the Network spec::
+
+    spec:
+      vlan: '102'
+      mtu: 1500
+      cidr: 172.16.3.0/24
+      ranges:
+        - type: static
+          start: 172.16.3.15
+          end: 172.16.3.200
+        - type: dhcp
+          start: 172.16.3.201
+          end: 172.16.3.254
+      routes:
+        - subnet: 0.0.0.0/0
+          gateway: 172.16.3.1
+          metric: 10
+      dns:
+        domain: sitename.example.com
+        servers: 8.8.8.8
+
+If a Network is accessible over a NetworkLink using 802.1q VLAN tagging, the `vlan` attribute
+specified the VLAN tag for this Network. It should be omitted for non-tagged Networks.
+
+`mtu` is the maximum transmission unit for this Network. Must be equal or less than the `mtu`
+defined for the hosting NetworkLink. Can be omitted to default to the NetworkLink `mtu`.
+
+`cidr` is the classless inter-domain routing address for the network.
+
+`ranges` defines a sequence of IP addresses within the defined `cidr`. Ranges cannot overlap.
+
+* `type`: The type of address range.
+    * `static`: A range used for static, explicit address assignments for nodes.
+    * `dhcp`: A range used for assigning DHCP addresses. Note that a network being used for PXE
+              booting must have a DHCP range defined.
+    * `reserved`: A range of addresses that will not be used by MaaS.
+* `start`: The starting IP of the range, inclusive.
+* `end`: The last IP of the range, inclusive
+
+*NOTE: Static routes is not currently implemented beyond specifying a route for 0.0.0.0/0 for default route*
+`routes` defines a list of static routes to be configured on nodes attached to this network.
+
+* `subnet`: Destination CIDR for the route
+* `gateway`: The gateway IP on this Network to use for accessing the destination
+* `metric`: The metric or weight for this route
+
+`dns` is used for specifying the list of DNS servers to use if this network
+is the priamry network for the node.
+
+* `servers`: A comma-separated list of IP addresses to use for DNS resolution
+* `domain`: A domain that can be used for automated registeration of IP addresses assigned from this Network
+
+DHCP Relay
+~~~~~~~~~~
+
+DHCP relaying is used when a DHCP server is not attached to the same layer 2 broadcast domain as nodes that
+are being PXE booted. The DHCP requests from the node are consumed by the relay (generally configured on a
+top-of-rack switch) which then enscapsulates the request in layer 3 routing and sends it to an upstream DHCP
+server. The Network spec supports a `dhcp_relay` key for Networks that should relay DHCP requests.
+
+* The Network must have a configured DHCP relay, this is *not* configured by Drydock or MaaS.
+* The `upstream_target` IP address must be a host IP address for a MaaS rack controller
+* The Network must have a defined DHCP address range.
+* The upstream target network must have a defined DHCP address range.
+
+The `dhcp_relay` stanza::
+
+    dhcp_relay:
+      upstream_target: 172.16.4.100
+
 Defining Node Storage
 =====================
 
@@ -20,7 +161,8 @@ document. The storage configuration can describe creation of partitions on physi
 the assignment of physical disks and/or partitions to volume groups, and the creation of
 logical volumes. Drydock will make a best effort to parse out system-level storage such
 as the root filesystem or boot filesystem and take appropriate steps to configure them in
-the active node provisioning driver.
+the active node provisioning driver. At a minimum the storage configuration *must* contain
+a root filesystem partition.
 
 Example YAML schema of the `storage` stanza::
 

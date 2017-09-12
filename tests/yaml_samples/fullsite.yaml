@@ -170,8 +170,6 @@ metadata:
   author: sh8121@att.com
   description: Describe layer 2/3 attributes. Primarily CIs used for configuring server interfaces
 spec:
-  # Layer 2 VLAN segment id, could support other segmentations. Optional
-  vlan_id: '99'
   # If this network utilizes a dhcp relay, where does it forward DHCPDISCOVER requests to?
   dhcp_relay:
     # Required if Drydock is configuring a switch with the relay
@@ -203,7 +201,7 @@ metadata:
   author: sh8121@att.com
   description: Describe layer 2/3 attributes. Primarily CIs used for configuring server interfaces
 spec:
-  vlan_id: '100'
+  vlan: '100'
     # Allow MTU to be inherited from link the network rides on
   mtu: 1500
     # Network address
@@ -236,7 +234,7 @@ metadata:
   author: sh8121@att.com
   description: Describe layer 2/3 attributes. Primarily CIs used for configuring server interfaces
 spec:
-  vlan_id: '101'
+  vlan: '101'
   mtu: 9000
   cidr: 172.16.2.0/24
     # Desribe IP address ranges
@@ -259,7 +257,7 @@ metadata:
   author: sh8121@att.com
   description: Describe layer 2/3 attributes. Primarily CIs used for configuring server interfaces
 spec:
-  vlan_id: '102'
+  vlan: '102'
     # MTU size for the VLAN interface
   mtu: 1500
   cidr: 172.16.3.0/24

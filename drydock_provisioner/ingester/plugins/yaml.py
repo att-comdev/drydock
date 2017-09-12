@@ -225,8 +225,6 @@ class YamlIngester(IngesterPlugin):
                                     model.metalabels.append(l)
 
                             model.cidr = spec.get('cidr', None)
-                            model.allocation_strategy = spec.get(
-                                'allocation', 'static')
                             model.vlan_id = spec.get('vlan', None)
                             model.mtu = spec.get('mtu', None)
 
