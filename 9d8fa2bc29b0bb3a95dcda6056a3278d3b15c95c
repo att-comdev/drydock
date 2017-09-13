@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f2974a9_baf9d413",
+        "filename": "docs/topology.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1011946
+      },
+      "writtenOn": "2017-09-13T16:43:59Z",
+      "side": 1,
+      "message": "This is excellent coverage of the size options and covers most major use cases. Thanks.",
+      "revId": "9d8fa2bc29b0bb3a95dcda6056a3278d3b15c95c",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8d6b0b5_6f88ce04",
+        "filename": "tests/yaml_samples/fullsite.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1011946
+      },
+      "writtenOn": "2017-09-13T16:43:59Z",
+      "side": 1,
+      "message": "This is future but given the disks get labels by maas such as \u0027rotary\u0027, \u0027ssd\u0027, and probably others (e.g. Raid1 SSD disk pair presented by an LSI controller - this isn\u0027t technically rotary or necessarily visible as SSD when presented to the kernel so not sure what this gets) is there value in an ability to use these labels to target the disks? This discounts the possibility that there would be more then one disk of any given type but I am throwing that out there.",
+      "revId": "9d8fa2bc29b0bb3a95dcda6056a3278d3b15c95c",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
