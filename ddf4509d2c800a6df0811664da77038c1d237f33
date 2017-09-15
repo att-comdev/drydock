@@ -22,6 +22,30 @@
       "revId": "ddf4509d2c800a6df0811664da77038c1d237f33",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "199a7a77_bfd5e911",
+        "filename": "tox.ini",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-09-15T13:25:54Z",
+      "side": 1,
+      "message": "tests don\u0027t reside under drydock_provisioner.",
+      "parentUuid": "d1d20d7d_d3ca1e13",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 8
+      },
+      "revId": "ddf4509d2c800a6df0811664da77038c1d237f33",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
