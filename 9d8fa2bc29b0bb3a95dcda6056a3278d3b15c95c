@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "1fd3ac11_29ce35c8",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/models/vlan.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1011383
+      },
+      "writtenOn": "2017-09-15T14:54:01Z",
+      "side": 1,
+      "message": "whitespace",
+      "revId": "9d8fa2bc29b0bb3a95dcda6056a3278d3b15c95c",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "166959da_03a3ae23",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/models/vlan.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1011383
+      },
+      "writtenOn": "2017-09-15T14:54:01Z",
+      "side": 1,
+      "message": "whitespace",
+      "revId": "9d8fa2bc29b0bb3a95dcda6056a3278d3b15c95c",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8d6b0b5_6f88ce04",
         "filename": "tests/yaml_samples/fullsite.yaml",
         "patchSetId": 5
