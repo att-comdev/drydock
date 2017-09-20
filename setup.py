@@ -42,7 +42,7 @@ setup(
         'drydock_provisioner.control', 'drydock_provisioner.cli',
         'drydock_provisioner.cli.design', 'drydock_provisioner.cli.part',
         'drydock_provisioner.cli.task', 'drydock_provisioner.cli.node',
-        'drydock_provisioner.drydock_client'
+        'drydock_provisioner.drydock_client', 'drydock_provisioner.statemgmt.db',
     ],
     entry_points={
         'oslo.config.opts':
