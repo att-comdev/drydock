@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3978d45a_000be1d5",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/driver.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-09-20T22:24:27Z",
+      "side": 1,
+      "message": "This\u0027ll most certainly fail because bonding_mon_rate is an arg and is preceded by a kwarg, which will cause Python to blow up.",
+      "range": {
+        "startLine": 1458,
+        "startChar": 44,
+        "endLine": 1460,
+        "endChar": 76
+      },
+      "revId": "c1c8b89081f271c2ee5d9a6a27527361cda63341",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4c3ead_a9627fe4",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/models/interface.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-09-20T22:24:27Z",
+      "side": 1,
+      "message": "This can more plainly just be tags (or if tags is not a list for whatever reason, list(tags))",
+      "range": {
+        "startLine": 423,
+        "startChar": 20,
+        "endLine": 423,
+        "endChar": 37
+      },
+      "revId": "c1c8b89081f271c2ee5d9a6a27527361cda63341",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f4e3ec4_eae030ef",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/models/interface.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-09-20T22:24:27Z",
+      "side": 1,
+      "message": "This might be a typo, can\u0027t tell what bond_miimon means.",
+      "revId": "c1c8b89081f271c2ee5d9a6a27527361cda63341",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc57f5f_d02105e4",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/models/interface.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-09-20T22:24:27Z",
+      "side": 1,
+      "message": "Should this be here? IMO it should go on L458 as it won\u0027t be reached if L460 is executed.",
+      "range": {
+        "startLine": 468,
+        "startChar": 8,
+        "endLine": 468,
+        "endChar": 22
+      },
+      "revId": "c1c8b89081f271c2ee5d9a6a27527361cda63341",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
