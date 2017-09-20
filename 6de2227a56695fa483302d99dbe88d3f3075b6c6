@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03c0b413_e7984020",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/driver.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-09-20T19:30:34Z",
+      "side": 1,
+      "message": "s/completetion/completion",
+      "range": {
+        "startLine": 582,
+        "startChar": 37,
+        "endLine": 582,
+        "endChar": 49
+      },
+      "revId": "6de2227a56695fa483302d99dbe88d3f3075b6c6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "224b54c9_c4140a20",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/driver.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-09-20T19:30:34Z",
+      "side": 1,
+      "message": "Just a nit, but there shouldn\u0027t be spaces around the \u0027\u003d\u0027 sign here.",
+      "range": {
+        "startLine": 972,
+        "startChar": 47,
+        "endLine": 972,
+        "endChar": 50
+      },
+      "revId": "6de2227a56695fa483302d99dbe88d3f3075b6c6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d98c60ce_a64b3931",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/driver.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-09-20T19:30:34Z",
+      "side": 1,
+      "message": "Looks like you\u0027re missing ```failed \u003d True``` here.",
+      "revId": "6de2227a56695fa483302d99dbe88d3f3075b6c6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d6a611c_19480f48",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/models/volumegroup.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-09-20T19:30:34Z",
+      "side": 1,
+      "message": "nit: This isn\u0027t needed.",
+      "revId": "6de2227a56695fa483302d99dbe88d3f3075b6c6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5c9c993_49237150",
+        "filename": "drydock_provisioner/objects/hostprofile.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-09-20T19:30:34Z",
+      "side": 1,
+      "message": "I take it the ID is just an alias for self.name?",
+      "revId": "6de2227a56695fa483302d99dbe88d3f3075b6c6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11f788f0_d21b0c26",
+        "filename": "drydock_provisioner/objects/hostprofile.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-09-20T19:30:34Z",
+      "side": 1,
+      "message": "See above.",
+      "revId": "6de2227a56695fa483302d99dbe88d3f3075b6c6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
