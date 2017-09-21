@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0774f411_abe1947f",
+        "filename": "tests/unit/test_maasdriver_calculate_bytes.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-09-21T15:23:16Z",
+      "side": 1,
+      "message": "Extra newline here",
+      "revId": "689445280ed27b9180aaaed71a2521a631e66a2a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
