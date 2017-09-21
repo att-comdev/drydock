@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "1df9d3eb_6c225240",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/models/interface.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-09-21T16:05:20Z",
+      "side": 1,
+      "message": "Oh ok, if you want to make shallow copy, makes sense.",
+      "parentUuid": "186b2eb0_d6ef5b4f",
+      "range": {
+        "startLine": 423,
+        "startChar": 20,
+        "endLine": 423,
+        "endChar": 37
+      },
+      "revId": "c1c8b89081f271c2ee5d9a6a27527361cda63341",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f4e3ec4_eae030ef",
         "filename": "drydock_provisioner/drivers/node/maasdriver/models/interface.py",
         "patchSetId": 5
