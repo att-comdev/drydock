@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a909c0b9_650c5caf",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/driver.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-09-21T15:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03c0b413_e7984020",
+      "range": {
+        "startLine": 582,
+        "startChar": 37,
+        "endLine": 582,
+        "endChar": 49
+      },
+      "revId": "6de2227a56695fa483302d99dbe88d3f3075b6c6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "224b54c9_c4140a20",
         "filename": "drydock_provisioner/drivers/node/maasdriver/driver.py",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-20T19:30:34Z",
       "side": 1,
       "message": "Just a nit, but there shouldn\u0027t be spaces around the \u0027\u003d\u0027 sign here.",
+      "range": {
+        "startLine": 972,
+        "startChar": 47,
+        "endLine": 972,
+        "endChar": 50
+      },
+      "revId": "6de2227a56695fa483302d99dbe88d3f3075b6c6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b27c4581_92d5c2b5",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/driver.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-09-21T15:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "224b54c9_c4140a20",
       "range": {
         "startLine": 972,
         "startChar": 47,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "549ca98d_e8c2732f",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/driver.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-09-21T15:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d98c60ce_a64b3931",
+      "revId": "6de2227a56695fa483302d99dbe88d3f3075b6c6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d6a611c_19480f48",
         "filename": "drydock_provisioner/drivers/node/maasdriver/models/volumegroup.py",
         "patchSetId": 7
@@ -76,6 +142,24 @@
       "writtenOn": "2017-09-20T19:30:34Z",
       "side": 1,
       "message": "nit: This isn\u0027t needed.",
+      "revId": "6de2227a56695fa483302d99dbe88d3f3075b6c6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "618292a0_3e378765",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/models/volumegroup.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-09-21T15:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d6a611c_19480f48",
       "revId": "6de2227a56695fa483302d99dbe88d3f3075b6c6",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "63dea1f0_85ba7306",
+        "filename": "drydock_provisioner/objects/hostprofile.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-09-21T15:12:43Z",
+      "side": 1,
+      "message": "Yes, just a standard interface to get the key identifier of this object type.",
+      "parentUuid": "a5c9c993_49237150",
+      "revId": "6de2227a56695fa483302d99dbe88d3f3075b6c6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11f788f0_d21b0c26",
         "filename": "drydock_provisioner/objects/hostprofile.py",
         "patchSetId": 7
@@ -110,6 +212,24 @@
       "writtenOn": "2017-09-20T19:30:34Z",
       "side": 1,
       "message": "See above.",
+      "revId": "6de2227a56695fa483302d99dbe88d3f3075b6c6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26baf41c_82027be1",
+        "filename": "drydock_provisioner/objects/hostprofile.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-09-21T15:12:43Z",
+      "side": 1,
+      "message": "Yes, just a standard interface to get the key identifier of this object type.",
+      "parentUuid": "11f788f0_d21b0c26",
       "revId": "6de2227a56695fa483302d99dbe88d3f3075b6c6",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
