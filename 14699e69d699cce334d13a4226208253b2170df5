@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc2aefef_5752e07e",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/driver.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1011940
+      },
+      "writtenOn": "2017-09-22T02:44:22Z",
+      "side": 1,
+      "message": "not part of this patchset, but this large elif task_action structure is just asking to become each their own action methods/classes. Without a deeper dive, I\u0027m not sure if there\u0027s too much variability in what\u0027s needed in these sections to do this nicely though.",
+      "revId": "14699e69d699cce334d13a4226208253b2170df5",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
