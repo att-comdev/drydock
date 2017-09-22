@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "af66f938_c629e11d",
+        "filename": "docs/topology.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1011940
+      },
+      "writtenOn": "2017-09-22T02:56:52Z",
+      "side": 1,
+      "message": "device",
+      "revId": "689445280ed27b9180aaaed71a2521a631e66a2a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e34192cc_094a8811",
+        "filename": "docs/topology.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1011940
+      },
+      "writtenOn": "2017-09-22T02:56:52Z",
+      "side": 1,
+      "message": "filesystem",
+      "revId": "689445280ed27b9180aaaed71a2521a631e66a2a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0774f411_abe1947f",
         "filename": "tests/unit/test_maasdriver_calculate_bytes.py",
         "patchSetId": 8
