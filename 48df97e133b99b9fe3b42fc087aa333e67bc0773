@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "132ed466_e1e8197d",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/models/blockdev.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1011940
+      },
+      "writtenOn": "2017-09-25T12:13:52Z",
+      "side": 1,
+      "message": "this might not be possible to get here with None in the values for these fields, but if they are, is the desired outcome that system and device ids are set to None?  I see this used to check for not None...",
+      "revId": "48df97e133b99b9fe3b42fc087aa333e67bc0773",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
