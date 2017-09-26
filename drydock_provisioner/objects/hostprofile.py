@@ -17,6 +17,8 @@ from copy import deepcopy
 
 import oslo_versionedobjects.fields as obj_fields
 
+from .. import Utils
+
 import drydock_provisioner.objects as objects
 import drydock_provisioner.objects.base as base
 import drydock_provisioner.objects.fields as hd_fields
@@ -252,30 +254,14 @@ class HostInterface(base.DrydockObject):
                                 getattr(j, 'network_link', None),
                                 getattr(i, 'network_link', None))
 
-                        s = [
-                            x for x in getattr(i, 'hardware_slaves', [])
-                            if ("!" + x
-                                ) not in getattr(j, 'hardware_slaves', [])
-                        ]
+                        m.hardware_slaves = Utils.merge_lists(
+                            getattr(j, 'hardware_slaves', []),
+                            getattr(i, 'hardware_slaves', []))
 
-                        s.extend([
-                            x for x in getattr(j, 'hardware_slaves', [])
-                            if not x.startswith("!")
-                        ])
+                        m.networks = Utils.merge_lists(
+                            getattr(j, 'networks', []),
+                            getattr(i, 'networks', []))
 
-                        m.hardware_slaves = s
-
-                        n = [
-                            x for x in getattr(i, 'networks', [])
-                            if ("!" + x) not in getattr(j, 'networks', [])
-                        ]
-
-                        n.extend([
-                            x for x in getattr(j, 'networks', [])
-                            if not x.startswith("!")
-                        ])
-
-                        m.networks = n
                         m.source = hd_fields.ModelSource.Compiled
 
                         effective_list.append(m)
@@ -332,7 +318,7 @@ class HostVolumeGroup(base.DrydockObject):
         self.physical_devices.append(pv)
 
     def is_sys(self):
-        """Is this the VG for root and/or boot?"""
+        """Check if this is the VG for root and/or boot."""
         for lv in getattr(self, 'logical_volumes', []):
             if lv.is_sys():
                 return True
@@ -577,7 +563,7 @@ class HostPartition(base.DrydockObject):
         return self.name
 
     def is_sys(self):
-        """Is this partition for root and/or boot?"""
+        """Check if this is the partition for root and/or boot."""
         if self.mountpoint is not None and self.mountpoint in ['/', '/boot']:
             return True
         return False
@@ -707,7 +693,7 @@ class HostVolume(base.DrydockObject):
         return self.name
 
     def is_sys(self):
-        """Is this LV for root and/or boot?"""
+        """Check if this is the LV for root and/or boot."""
         if self.mountpoint is not None and self.mountpoint in ['/', '/boot']:
             return True
         return False
