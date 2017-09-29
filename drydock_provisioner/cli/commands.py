@@ -20,8 +20,6 @@ from urllib.parse import urlparse
 import click
 from drydock_provisioner.drydock_client.session import DrydockSession
 from drydock_provisioner.drydock_client.client import DrydockClient
-from .design import commands as design
-from .part import commands as part
 from .task import commands as task
 
 
@@ -79,6 +77,4 @@ def drydock(ctx, debug, token, url):
             token=token))
 
 
-drydock.add_command(design.design)
-drydock.add_command(part.part)
 drydock.add_command(task.task)
