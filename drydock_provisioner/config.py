@@ -89,16 +89,16 @@ class DrydockConfig(object):
 
     # Enabled plugins
     plugin_options = [
-        cfg.MultiStrOpt(
+        cfg.StrOpt(
             'ingester',
-            default=['drydock_provisioner.ingester.plugins.yaml.YamlIngester'],
+            default='drydock_provisioner.ingester.plugins.yaml.YamlIngester',
             help='Module path string of a input ingester to enable'),
-        cfg.MultiStrOpt(
+        cfg.ListOpt(
             'oob_driver',
             default=[
                 'drydock_provisioner.drivers.oob.pyghmi_driver.PyghmiDriver'
             ],
-            help='Module path string of a OOB driver to enable'),
+            help='List of module path strings of OOB drivers to enable'),
         cfg.StrOpt(
             'node_driver',
             default=
