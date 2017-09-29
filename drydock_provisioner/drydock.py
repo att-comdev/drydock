@@ -66,10 +66,13 @@ def start_drydock():
     logger.addHandler(ch)
 
     state = statemgmt.DesignState()
+    state.connect_db()
 
-    orchestrator = orch.Orchestrator(cfg.CONF.plugins, state_manager=state)
     input_ingester = ingester.Ingester()
     input_ingester.enable_plugins(cfg.CONF.plugins.ingester)
+
+    orchestrator = orch.Orchestrator(
+        cfg.CONF.plugins, state_manager=state, ingester=input_ingester)
 
     # Check if we have an API key in the environment
     # Hack around until we move MaaS configs to the YAML schema
