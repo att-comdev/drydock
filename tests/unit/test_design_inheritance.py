@@ -20,35 +20,33 @@ import drydock_provisioner.ingester.plugins.yaml
 import yaml
 import logging
 
-from drydock_provisioner.ingester import Ingester
-from drydock_provisioner.statemgmt import DesignState
-from drydock_provisioner.orchestrator import Orchestrator
+from oslo_config import cfg
+
+import drydock_provisioner.config as config
+import drydock_provisioner.objects as objects
+
+from drydock_provisioner.ingester.ingester import Ingester
+from drydock_provisioner.statemgmt.state import DrydockState
+from drydock_provisioner.orchestrator.orchestrator import Orchestrator
 from drydock_provisioner.objects.site import SiteDesign
 
 logging.basicConfig(level=logging.DEBUG)
 
 
 class TestClass(object):
-    def test_design_inheritance(self, input_files):
+    def test_design_inheritance(self, input_files, setup):
         input_file = input_files.join("fullsite.yaml")
 
-        design_state = DesignState()
-        design_data = SiteDesign()
-        design_id = design_data.assign_id()
-        design_state.post_design(design_data)
+        design_state = DrydockState()
+        design_ref = "file://%s" % str(input_file)
 
         ingester = Ingester()
-        ingester.enable_plugins(
-            ['drydock_provisioner.ingester.plugins.yaml.YamlIngester'])
-        ingester.ingest_data(
-            plugin_name='yaml',
-            design_state=design_state,
-            design_id=str(design_id),
-            filenames=[str(input_file)])
+        ingester.enable_plugin(
+            'drydock_provisioner.ingester.plugins.yaml.YamlIngester')
 
-        orchestrator = Orchestrator(state_manager=design_state)
+        orchestrator = Orchestrator(state_manager=design_state,ingester=ingester)
 
-        design_data = orchestrator.get_effective_site(design_id)
+        design_status, design_data = orchestrator.get_effective_site(design_ref)
 
         assert len(design_data.baremetal_nodes) == 2
 
@@ -77,3 +75,30 @@ class TestClass(object):
             shutil.copyfile(src_file, dst_file)
 
         return tmpdir
+
+    @pytest.fixture(scope='module')
+    def setup(self):
+        objects.register_all()
+        logging.basicConfig()
+
+        req_opts = {
+            'default': [cfg.IntOpt('leader_grace_period')],
+            'database': [cfg.StrOpt('database_connect_string')],
+            'logging': [
+                cfg.StrOpt('global_logger_name', default='drydock'),
+            ]
+        }
+
+        for k, v in req_opts.items():
+            config.config_mgr.conf.register_opts(v, group=k)
+
+        config.config_mgr.conf([])
+        config.config_mgr.conf.set_override(
+            name="database_connect_string",
+            group="database",
+            override=
+            "postgresql+psycopg2://drydock:drydock@localhost:5432/drydock")
+        config.config_mgr.conf.set_override(
+            name="leader_grace_period", group="default", override=15)
+
+        return
