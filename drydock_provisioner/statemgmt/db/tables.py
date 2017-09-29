@@ -1,6 +1,6 @@
 """Definitions for Drydock database tables."""
 
-from sqlalchemy.schema import Table, Column, Sequence
+from sqlalchemy.schema import Table, Column
 from sqlalchemy.types import Boolean, DateTime, String, Integer
 from sqlalchemy.dialects import postgresql as pg
 
@@ -25,6 +25,9 @@ class Tasks(ExtendTable):
         Column('result_message', String(128)),
         Column('result_reason', String(128)),
         Column('result_error_count', Integer),
+        Column('result_successes', pg.ARRAY(String(32))),
+        Column('result_failures', pg.ARRAY(String(32))),
+        Column('retry', Integer),
         Column('status', String(32)),
         Column('created', DateTime),
         Column('created_by', String(16)),

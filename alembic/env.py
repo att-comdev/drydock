@@ -1,6 +1,5 @@
 """Alembic database creation and upgrades."""
 import os
-import sys
 
 from alembic import context
 from sqlalchemy import engine_from_config, pool

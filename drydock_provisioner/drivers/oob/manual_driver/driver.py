@@ -19,10 +19,8 @@ from oslo_config import cfg
 import drydock_provisioner.error as errors
 
 import drydock_provisioner.objects.fields as hd_fields
-import drydock_provisioner.objects.task as task_model
 
 import drydock_provisioner.drivers.oob as oob
-import drydock_provisioner.drivers as drivers
 
 
 class ManualDriver(oob.OobDriver):

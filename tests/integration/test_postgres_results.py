@@ -17,7 +17,6 @@ from drydock_provisioner.statemgmt.state import DrydockState
 
 
 class TestPostgres(object):
-
     def test_result_message_insert(self, populateddb, drydockstate):
         """Test that a result message for a task can be added."""
         msg1 = objects.TaskStatusMessage('Error 1', True, 'node', 'node1')
