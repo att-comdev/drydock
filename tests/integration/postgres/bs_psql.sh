@@ -6,6 +6,5 @@ sleep 15
 psql -h localhost -c "create user drydock with password 'drydock';" postgres postgres
 psql -h localhost -c "create database drydock;" postgres postgres
 
-export DRYDOCK_DB_URL="postgresql+psycopg2://drydock:drydock@localhost:5432/drydock"
-alembic upgrade head
+docker run -t --net=host -e DRYDOCK_DB_URL="postgresql+psycopg2://drydock:drydock@localhost:5432/drydock" --entrypoint /usr/local/bin/alembic drydock:latest upgrade head
 
