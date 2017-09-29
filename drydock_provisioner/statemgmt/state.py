@@ -20,8 +20,10 @@ from sqlalchemy import MetaData
 from sqlalchemy import sql
 
 import drydock_provisioner.objects as objects
+import drydock_provisioner.objects.fields as hd_fields
 
 from .db import tables
+from .design import resolver
 
 from drydock_provisioner import config
 
@@ -43,32 +45,11 @@ class DrydockState(object):
         self.active_instance_tbl = tables.ActiveInstance(self.db_metadata)
         self.build_data_tbl = tables.BuildData(self.db_metadata)
 
+        self.resolver = resolver.DesignResolver()
         return
 
-    # TODO(sh8121att) Need to lock a design base or change once implementation
-    # has started
-    def get_design(self, design_id):
-        if design_id not in self.designs.keys():
-
-            raise DesignError("Design ID %s not found" % (design_id))
-
-        return objects.SiteDesign.obj_from_primitive(self.designs[design_id])
-
-    def post_design(self, site_design):
-        if site_design is not None:
-            my_lock = self.designs_lock.acquire(blocking=True, timeout=10)
-            if my_lock:
-                design_id = site_design.id
-                if design_id not in self.designs.keys():
-                    self.designs[design_id] = site_design.obj_to_primitive()
-                else:
-                    self.designs_lock.release()
-                    raise StateError("Design ID %s already exists" % design_id)
-                self.designs_lock.release()
-                return True
-            raise StateError("Could not acquire lock")
-        else:
-            raise DesignError("Design change must be a SiteDesign instance")
+    def get_design_documents(self, design_ref):
+        return self.resolver.resolve_reference(design_ref)
 
     def put_design(self, site_design):
         if site_design is not None:
@@ -157,6 +138,98 @@ class DrydockState(object):
             self.logger.error("Error querying task list: %s" % str(ex))
             return []
 
+    def get_complete_subtasks(self, task_id):
+        """Query database for subtasks of the provided task that are complete.
+
+        Complete is defined as status of Terminated or Complete.
+
+        :param task_id: uuid.UUID ID of the parent task for subtasks
+        """
+        try:
+            conn = self.db_engine.connect()
+            query_text = sql.text("SELECT * FROM tasks WHERE "
+                                  "parent_task_id = :parent_task_id AND "
+                                  "status IN ['" +
+                                  hd_fields.TaskStatus.Terminated + "','" +
+                                  hd_fields.TaskStatus.Complete + "']")
+
+            rs = conn.execute(query_text, parent_task_id=task_id.bytes)
+            task_list = [objects.Task.from_db(dict(r)) for r in rs]
+            conn.close()
+
+            self._assemble_tasks(task_list=task_list)
+
+            return task_list
+        except Exception as ex:
+            self.logger.error("Error querying complete subtask: %s" % str(ex))
+            return []
+
+    def get_active_subtasks(self, task_id):
+        """Query database for subtasks of the provided task that are active.
+
+        Active is defined as status of not Terminated or Complete. Returns
+        list of objects.Task instances
+
+        :param task_id: uuid.UUID ID of the parent task for subtasks
+        """
+        try:
+            conn = self.db_engine.connect()
+            query_text = sql.text("SELECT * FROM tasks WHERE "
+                                  "parent_task_id = :parent_task_id AND "
+                                  "status NOT IN ['" +
+                                  hd_fields.TaskStatus.Terminated + "','" +
+                                  hd_fields.TaskStatus.Complete + "']")
+
+            rs = conn.execute(query_text, parent_task_id=task_id.bytes)
+
+            task_list = [objects.Task.from_db(dict(r)) for r in rs]
+            conn.close()
+
+            self._assemble_tasks(task_list=task_list)
+
+            return task_list
+        except Exception as ex:
+            self.logger.error("Error querying active subtask: %s" % str(ex))
+            return []
+
+    def get_next_queued_task(self, allowed_actions=None):
+        """Query the database for the next (by creation timestamp) queued task.
+
+        If specified, only select tasks for one of the actions in the allowed_actions
+        list.
+
+        :param allowed_actions: list of string action names
+        """
+        try:
+            conn = self.db_engine.connect()
+            if allowed_actions is None:
+                query = self.tasks_tbl.select().where(
+                    self.tasks_tbl.c.status == hd_fields.TaskStatus.Queued
+                ).order_by(self.tasks_tbl.c.created.asc())
+                rs = conn.execute(query)
+            else:
+                query = sql.text("SELECT * FROM tasks WHERE "
+                                 "status = :queued_status AND "
+                                 "action = ANY(:actions) "
+                                 "ORDER BY created ASC")
+                rs = conn.execute(
+                    query,
+                    queued_status=hd_fields.TaskStatus.Queued,
+                    actions=allowed_actions)
+
+            r = rs.first()
+            conn.close()
+
+            if r is not None:
+                task = objects.Task.from_db(dict(r))
+                return task
+            else:
+                return None
+        except Exception as ex:
+            self.logger.error(
+                "Error querying for next queued task: %s" % str(ex))
+            return None
+
     def get_task(self, task_id):
         """Query database for task matching task_id.
 
@@ -172,7 +245,8 @@ class DrydockState(object):
 
             task = objects.Task.from_db(dict(r))
 
-            self.logger.debug("Assembling result messages for task %s." % str(task.task_id))
+            self.logger.debug(
+                "Assembling result messages for task %s." % str(task.task_id))
             self._assemble_tasks(task_list=[task])
 
             conn.close()
@@ -180,8 +254,9 @@ class DrydockState(object):
             return task
 
         except Exception as ex:
-            self.logger.error("Error querying task %s: %s" % (str(task_id),
-                                                              str(ex)), exc_info=True)
+            self.logger.error(
+                "Error querying task %s: %s" % (str(task_id), str(ex)),
+                exc_info=True)
             return None
 
     def post_result_message(self, task_id, msg):
@@ -192,12 +267,15 @@ class DrydockState(object):
         """
         try:
             conn = self.db_engine.connect()
-            query = self.result_message_tbl.insert().values(task_id=task_id.bytes, **(msg.to_db()))
+            query = self.result_message_tbl.insert().values(
+                task_id=task_id.bytes, **(msg.to_db()))
             conn.execute(query)
             conn.close()
             return True
         except Exception as ex:
-            self.logger.error("Error inserting result message for task %s: %s" % (str(task_id), str(ex)))
+            self.logger.error(
+                "Error inserting result message for task %s: %s" %
+                (str(task_id), str(ex)))
             return False
 
     def _assemble_tasks(self, task_list=None):
@@ -235,7 +313,8 @@ class DrydockState(object):
         """
         try:
             conn = self.db_engine.connect()
-            query = self.tasks_tbl.insert().values(**(task.to_db(include_id=True)))
+            query = self.tasks_tbl.insert().values(
+                **(task.to_db(include_id=True)))
             conn.execute(query)
             conn.close()
             return True
@@ -272,13 +351,17 @@ class DrydockState(object):
         :param task_id: uuid.UUID parent task ID
         :param subtask_id: uuid.UUID new subtask ID
         """
-        query_string = sql.text("UPDATE tasks "
-                                "SET subtask_id_list = array_append(subtask_id_list, :new_subtask) "
-                                "WHERE task_id = :task_id").execution_options(autocommit=True)
+        query_string = sql.text(
+            "UPDATE tasks "
+            "SET subtask_id_list = array_append(subtask_id_list, :new_subtask) "
+            "WHERE task_id = :task_id").execution_options(autocommit=True)
 
         try:
             conn = self.db_engine.connect()
-            rs = conn.execute(query_string, new_subtask=subtask_id.bytes, task_id=task_id.bytes)
+            rs = conn.execute(
+                query_string,
+                new_subtask=subtask_id.bytes,
+                task_id=task_id.bytes)
             rc = rs.rowcount
             conn.close()
             if rc == 1:
@@ -286,9 +369,29 @@ class DrydockState(object):
             else:
                 return False
         except Exception as ex:
-            self.logger.error("Error appending subtask %s to task %s: %s"
-                              % (str(subtask_id), str(task_id), str(ex)))
+            self.logger.error("Error appending subtask %s to task %s: %s" %
+                              (str(subtask_id), str(task_id), str(ex)))
             return False
+
+    def maintain_leadership(self, leader_id):
+        """The active leader reaffirms its existence.
+
+        :param leader_id: uuid.UUID ID of the leader
+        """
+        try:
+            conn = self.db_engine.connect()
+            query = self.active_instance_tbl.update(
+                last_ping=datetime.utcnow()).where(identity == leader_id.bytes)
+            rs = conn.execute(query)
+            rc = rs.rowcount
+            conn.close()
+
+            if rc == 1:
+                return True
+            else:
+                return False
+        except Exception as ex:
+            self.logger.error("Error maintaining leadership: %s" % str(ex))
 
     def claim_leadership(self, leader_id):
         """Claim active instance status for leader_id.
@@ -303,12 +406,14 @@ class DrydockState(object):
 
         :param leader_id: a uuid.UUID instance identifying the instance to be considered active
         """
-        query_string = sql.text("INSERT INTO active_instance (dummy_key, identity, last_ping) "
-                                "VALUES (1, :instance_id, timezone('UTC', now())) "
-                                "ON CONFLICT (dummy_key) DO UPDATE SET "
-                                "identity = :instance_id "
-                                "WHERE active_instance.last_ping < (now() - interval '%d seconds')"
-                                % (config.config_mgr.conf.default.leader_grace_period)).execution_options(autocommit=True)
+        query_string = sql.text(
+            "INSERT INTO active_instance (dummy_key, identity, last_ping) "
+            "VALUES (1, :instance_id, timezone('UTC', now())) "
+            "ON CONFLICT (dummy_key) DO UPDATE SET "
+            "identity = :instance_id "
+            "WHERE active_instance.last_ping < (now() - interval '%d seconds')"
+            % (config.config_mgr.conf.default.leader_grace_period
+               )).execution_options(autocommit=True)
 
         try:
             conn = self.db_engine.connect()

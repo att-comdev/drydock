@@ -89,9 +89,9 @@ class DrydockConfig(object):
 
     # Enabled plugins
     plugin_options = [
-        cfg.MultiStrOpt(
+        cfg.StrOpt(
             'ingester',
-            default=['drydock_provisioner.ingester.plugins.yaml.YamlIngester'],
+            default='drydock_provisioner.ingester.plugins.yaml.YamlIngester',
             help='Module path string of a input ingester to enable'),
         cfg.MultiStrOpt(
             'oob_driver',

@@ -1462,7 +1462,8 @@ class MaasTaskRunner(drivers.DriverTaskRunner):
                                             lacp_rate=nl.bonding_peer_rate,
                                             hash_policy=nl.bonding_xmit_hash)
                                     else:
-                                        msg = "Network link %s indicates bonding, interface %s has less than 2 slaves." % \
+                                        msg = "Network link %s indicates bonding, " \
+                                              "interface %s has less than 2 slaves." % \
                                               (nl.name, i.device_name)
                                         self.logger.warning(msg)
                                         result_detail['detail'].append(msg)

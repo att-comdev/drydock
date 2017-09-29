@@ -35,8 +35,12 @@ class TestPostgres(object):
     def test_subtask_append(self, cleandb, drydockstate):
         """Test that the atomic subtask append method works."""
 
-        task = objects.Task(action='deploy_node', design_ref='http://foobar/design')
-        subtask = objects.Task(action='deploy_node', design_ref='http://foobar/design', parent_task_id=task.task_id)
+        task = objects.Task(
+            action='deploy_node', design_ref='http://foobar/design')
+        subtask = objects.Task(
+            action='deploy_node',
+            design_ref='http://foobar/design',
+            parent_task_id=task.task_id)
 
         drydockstate.post_task(task)
         drydockstate.post_task(subtask)
