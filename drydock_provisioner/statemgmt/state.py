@@ -243,23 +243,22 @@ class DrydockState(object):
         if task_list is None:
             return None
 
-        try:
-            with self.db_engine.connect() as conn:
-                query = sql.select([
-                    self.result_message_tbl
-                ]).where(self.result_message_tbl.c.task_id == sql.bindparam(
-                    'task_id')).order_by(self.result_message_tbl.c.sequence.asc())
-                query.compile(self.db_engine)
+        with self.db_engine.connect() as conn:
+            query = sql.select([
+                self.result_message_tbl
+            ]).where(self.result_message_tbl.c.task_id == sql.bindparam(
+                'task_id')).order_by(self.result_message_tbl.c.sequence.asc())
+            query.compile(self.db_engine)
 
-                for t in task_list:
-                    rs = conn.execute(query, task_id=t.task_id.bytes)
-                    error_count = 0
-                    for r in rs:
-                        msg = objects.TaskStatusMessage.from_db(dict(r))
-                        if msg.error:
-                            error_count = error_count + 1
-                        t.result.message_list.append(msg)
-                    t.result.error_count = error_count
+            for t in task_list:
+                rs = conn.execute(query, task_id=t.task_id.bytes)
+                error_count = 0
+                for r in rs:
+                    msg = objects.TaskStatusMessage.from_db(dict(r))
+                    if msg.error:
+                        error_count = error_count + 1
+                    t.result.message_list.append(msg)
+                t.result.error_count = error_count
 
     def post_task(self, task):
         """Insert a task into the database.
