@@ -27,8 +27,10 @@ def node():
     """ Drydock node commands
     """
 
+
 @node.command(name='list')
-@click.option('--output', '-o', help='Output format: table|json', default='table')
+@click.option(
+    '--output', '-o', help='Output format: table|json', default='table')
 @click.pass_context
 def node_list(ctx, output='table'):
     """List nodes."""
@@ -40,7 +42,10 @@ def node_list(ctx, output='table'):
         pt.field_names = ['Node Name', 'Status', 'CPUs', 'Memory', 'PXE MAC']
 
         for n in nodelist:
-            pt.add_row([n['hostname'], n['status_name'], n['cpu_count'], n['memory'], n['boot_mac']])
+            pt.add_row([
+                n['hostname'], n['status_name'], n['cpu_count'], n['memory'],
+                n['boot_mac']
+            ])
 
         click.echo(pt)
     elif output == 'json':
