@@ -77,26 +77,26 @@ class DrydockPolicy(object):
                                          'path': '/api/v1.0/tasks',
                                          'method': 'POST'
                                      }]),
-        policy.DocumentedRuleDefault('physical_provisioner:verify_node',
-                                     'role:admin', 'Create verify_node task',
+        policy.DocumentedRuleDefault('physical_provisioner:verify_nodes',
+                                     'role:admin', 'Create verify_nodes task',
                                      [{
                                          'path': '/api/v1.0/tasks',
                                          'method': 'POST'
                                      }]),
-        policy.DocumentedRuleDefault('physical_provisioner:prepare_node',
-                                     'role:admin', 'Create prepare_node task',
+        policy.DocumentedRuleDefault('physical_provisioner:prepare_nodes',
+                                     'role:admin', 'Create prepare_nodes task',
                                      [{
                                          'path': '/api/v1.0/tasks',
                                          'method': 'POST'
                                      }]),
-        policy.DocumentedRuleDefault('physical_provisioner:deploy_node',
-                                     'role:admin', 'Create deploy_node task',
+        policy.DocumentedRuleDefault('physical_provisioner:deploy_nodes',
+                                     'role:admin', 'Create deploy_nodes task',
                                      [{
                                          'path': '/api/v1.0/tasks',
                                          'method': 'POST'
                                      }]),
-        policy.DocumentedRuleDefault('physical_provisioner:destroy_node',
-                                     'role:admin', 'Create destroy_node task',
+        policy.DocumentedRuleDefault('physical_provisioner:destroy_nodes',
+                                     'role:admin', 'Create destroy_nodes task',
                                      [{
                                          'path': '/api/v1.0/tasks',
                                          'method': 'POST'

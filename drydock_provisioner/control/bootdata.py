@@ -1,4 +1,4 @@
-# Copyright 2017 AT&T Intellectual Property.  All other rights reserved.
+#uCopyright 2017 AT&T Intellectual Property.  All other rights reserved.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -11,9 +11,9 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""Handle resources for bootdata API endpoints."""
+
 import falcon
-import json
-import yaml
 import base64
 
 from oslo_config import cfg
@@ -56,34 +56,40 @@ class BootdataResource(StatefulResource):
             resp.content_type = 'text/plain'
             return
         elif data_key == 'promconfig':
-            bootdata = self.state_manager.get_bootdata_key(hostname)
+            # The next PS will be a complete rewrite of the bootdata system
+            # so not wasting time refactoring this
+            # TODO(sh8121att) rebuild bootdata API for BootAction framework
+            resp.content = 'text/plain'
+            return
 
-            if bootdata is None:
-                resp.status = falcon.HTTP_404
-                return
-            else:
-                resp.content_type = 'text/plain'
-
-                host_design_id = bootdata.get('design_id', None)
-                host_design = self.orchestrator.get_effective_site(
-                    host_design_id)
-
-                host_model = host_design.get_baremetal_node(hostname)
-
-                part_selectors = ['all', hostname]
-
-                if host_model.tags is not None:
-                    part_selectors.extend(host_model.tags)
-
-                all_configs = host_design.get_promenade_config(part_selectors)
-
-                part_list = [i.document for i in all_configs]
-
-                resp.body = "---\n" + "---\n".join([
-                    base64.b64decode(i.encode()).decode('utf-8')
-                    for i in part_list
-                ]) + "\n..."
-                return
+#            bootdata = self.state_manager.get_bootdata_key(hostname)
+#
+#            if bootdata is None:
+#                resp.status = falcon.HTTP_404
+#                return
+#            else:
+#                resp.content_type = 'text/plain'
+#
+#                host_design_id = bootdata.get('design_id', None)
+#                host_design = self.orchestrator.get_effective_site(
+#                    host_design_id)
+#
+#                host_model = host_design.get_baremetal_node(hostname)
+#
+#                part_selectors = ['all', hostname]
+#
+#                if host_model.tags is not None:
+#                    part_selectors.extend(host_model.tags)
+#
+#                all_configs = host_design.get_promenade_config(part_selectors)
+#
+#                part_list = [i.document for i in all_configs]
+#
+#                resp.body = "---\n" + "---\n".join([
+#                    base64.b64decode(i.encode()).decode('utf-8')
+#                    for i in part_list
+#                ]) + "\n..."
+#                return
 
 
     prom_init_service = \
