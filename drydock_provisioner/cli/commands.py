@@ -78,7 +78,7 @@ def drydock(ctx, debug, token, url):
             token=token))
 
 
-drydock.add_command(design.design)
-drydock.add_command(part.part)
+#drydock.add_command(design.design)
+#drydock.add_command(part.part)
 drydock.add_command(task.task)
 drydock.add_command(node.node)

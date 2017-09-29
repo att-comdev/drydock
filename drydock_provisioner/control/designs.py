@@ -10,10 +10,11 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""Handler resources for Design API endpoints."""
+
 import falcon
 import json
 import uuid
-import logging
 
 import drydock_provisioner.policy as policy
 import drydock_provisioner.objects as hd_objects
