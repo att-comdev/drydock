@@ -20,8 +20,6 @@ import click
 from drydock_provisioner.drydock_client.session import DrydockSession
 from drydock_provisioner.drydock_client.session import KeystoneClient
 from drydock_provisioner.drydock_client.client import DrydockClient
-from .design import commands as design
-from .part import commands as part
 from .task import commands as task
 from .node import commands as node
 
@@ -116,7 +114,5 @@ def drydock(ctx, debug, url, os_project_domain_name, os_user_domain_name, os_pro
             port=url_parse_result.port,
             token=token))
 
-drydock.add_command(design.design)
-drydock.add_command(part.part)
 drydock.add_command(task.task)
 drydock.add_command(node.node)
