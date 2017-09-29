@@ -15,6 +15,7 @@
 
 import uuid
 import json
+import time
 
 from datetime import datetime
 
@@ -55,6 +56,7 @@ class Task(object):
         self.result = TaskStatus()
         self.action = action or hd_fields.OrchestratorAction.Noop
         self.design_ref = design_ref
+        self.retry = 0
         self.parent_task_id = parent_task_id
         self.created = datetime.utcnow()
         self.node_filter = node_filter
@@ -63,6 +65,7 @@ class Task(object):
         self.terminated = None
         self.terminated_by = None
         self.request_context = context
+        self.terminate = False
 
         if context is not None:
             self.created_by = context.user
@@ -74,8 +77,46 @@ class Task(object):
     def get_id(self):
         return self.task_id
 
-    def terminate_task(self):
-        self.set_Status(hd_fields.TaskStatus.Terminating)
+    def retry(self, max_retries=None):
+        """Check if this task should be retried and update attributes if so."""
+        if (len(self.result.failures) > 0):
+            if not max_retries or (max_retries and self.retry < max_retries):
+                self.add_status_msg(
+                    msg="Retrying task for failed entities.",
+                    error=False,
+                    ctx='NA',
+                    ctx_type='NA')
+                self.retry = self.retry + 1
+                if len(self.results.successes) > 0:
+                    self.result.status = hd_fields.ActionResult.Success
+                else:
+                    self.result.status = hd_fields.ActionResult.Incomplete
+                self.save()
+                return True
+            else:
+                self.add_status_msg(
+                    msg="Retry requested, out of attempts.",
+                    error=False,
+                    ctx='NA',
+                    ctx_type='NA')
+                raise errors.MaxRetriesReached("Retries reached max attempts.")
+        else:
+            return False
+
+    def terminate_task(self, terminated_by=None):
+        """Terminate this task.
+
+        If the task is queued, just mark it terminated. Otherwise mark it as
+        terminating and let the orchestrator manage completing termination.
+        """
+        self.terminate = True
+        self.terminated = datetime.utcnow()
+        self.terminated_by = terminated_by
+        self.save()
+
+    def check_terminate(self):
+        """Check if execution of this task should terminate."""
+        return self.terminate
 
     def set_status(self, status):
         self.status = status
@@ -84,23 +125,42 @@ class Task(object):
         return self.status
 
     def get_result(self):
-        return self.result
+        return self.result.status
 
-    def success(self):
-        """Encounter a result that causes at least partial success."""
-        if self.result.status in [hd_fields.TaskResult.Failure,
-                                  hd_fields.TaskResult.PartialSuccess]:
-            self.result.status = hd_fields.TaskResult.PartialSuccess
-        else:
-            self.result.status = hd_fields.TaskResult.Success
+    def success(self, focus=None):
+        """Encounter a result that causes at least partial success.
 
-    def failure(self):
-        """Encounter a result that causes at least partial failure."""
-        if self.result.status in [hd_fields.TaskResult.Success,
-                                  hd_fields.TaskResult.PartialSuccess]:
-            self.result.status = hd_fields.TaskResult.PartialSuccess
+        If defined, focus will be added to the task successes list
+
+        :param focus: The entity successfully operated upon
+        """
+        if self.result.status in [
+                hd_fields.ActionResult.Failure,
+                hd_fields.ActionResult.PartialSuccess
+        ]:
+            self.result.status = hd_fields.ActionResult.PartialSuccess
         else:
-            self.result.status = hd_fields.TaskResult.Failure
+            self.result.status = hd_fields.ActionResult.Success
+        if focus:
+            self.result.successes.append(focus)
+        return
+
+    def failure(self, focus=None):
+        """Encounter a result that causes at least partial failure.
+
+        If defined, focus will be added to the task failures list
+
+        :param focus: The entity successfully operated upon
+        """
+        if self.result.status in [
+                hd_fields.ActionResult.Success,
+                hd_fields.ActionResult.PartialSuccess
+        ]:
+            self.result.status = hd_fields.ActionResult.PartialSuccess
+        else:
+            self.result.status = hd_fields.ActionResult.Failure
+        if focus:
+            self.result.failures.append(focus)
 
     def register_subtask(self, subtask):
         """Register a task as a subtask to this task.
@@ -111,6 +171,12 @@ class Task(object):
             raise errors.OrchestratorError("Cannot add subtask for parent"
                                            " marked for termination")
         if self.statemgr.add_subtask(self.task_id, subtask.task_id):
+            self.task.add_status_msg(
+                msg="Started subtask %s for action %s" %
+                (str(subtask.get_id()), subtask.action),
+                error=False,
+                ctx=str(subtask.get_id()),
+                ctx_type='task')
             self.subtask_id_list.append(subtask.task_id)
             subtask.parent_task_id = self.task_id
             subtask.save()
@@ -119,15 +185,112 @@ class Task(object):
 
     def save(self):
         """Save this task's current state to the database."""
+        chk_task = self.statemgr.get_task(self.get_id())
+
+        if chk_task in [hd_fields.TaskStatus.Terminating, hd_fields.TaskStatus.Terminated]:
+            self.logger.debug("Found task marked for terminating in database, not saving set status.")
+            self.set_status(chk_task.status)
+
+        self.updated = datetime.utcnow()
         if not self.statemgr.put_task(self):
             raise errors.OrchestratorError("Error saving task.")
 
     def get_subtasks(self):
+        """Get list of this task's subtasks."""
         return self.subtask_id_list
 
+    def collect_subtasks(self, action=None, poll_interval=15, timeout=300):
+        """Monitor subtasks waiting for completion.
+
+        If action is specified, only watch subtasks executing this action. poll_interval
+        and timeout are measured in seconds and used for controlling the monitoring behavior.
+
+        :param action: What subtask action to monitor
+        :param poll_interval: How often to load subtask status from the database
+        :param timeout: How long to continue monitoring before considering subtasks as hung
+        """
+        timeleft = timeout
+        while timeleft > 0:
+            st_list = self.statemgr.get_active_subtasks(self.task_id)
+            if len(st_list) == 0:
+                return True
+            else:
+                time.sleep(poll_interval)
+                timeleft = timeleft - poll_interval
+
+        raise errors.CollectTaskTimeout(
+            "Timed out collecting subtasks for task %s." % str(self.task_id))
+
+    def node_filter_from_successes(self):
+        """Create a node filter from successful entities in this task's results."""
+        nf = dict(filter_set_type='intersection', filter_set=[])
+        nf['filter_set'].append(
+            dict(node_names=self.result.successes, filter_type='union'))
+
+    def node_filter_from_failures(self):
+        """Create a node filter from failure entities in this task's result."""
+        nf = dict(filter_set_type='intersection', filter_set=[])
+        nf['filter_set'].append(
+            dict(node_names=self.result.failures, filter_type='union'))
+
+    def bubble_results(self, action_filter=None):
+        """Combine successes and failures of subtasks and update this task with the result.
+
+        Query all completed subtasks of this task and collect the success and failure entities
+        from the subtask result. If action_filter is specified, collect results only from
+        subtasks performing the given action. Replace this task's result failures and successes
+        with the results of the query.
+
+        :param action_filter: string action name to filter subtasks on
+        """
+        self.result.successes = []
+        self.result.failures = []
+        for st in self.statemgr.get_complete_subtasks(self.task_id):
+            if not action_filter or (action_filter
+                                     and st.action == action_filter):
+                self.result.successes.extend(st.result.successes)
+                self.result.failures.extend(st.result.failures)
+
+    def align_result(self):
+        """Align the result of this task with the combined results of all the subtasks."""
+        for st in self.statemgr.get_complete_subtasks(self.task_id):
+            if st.get_result() in [
+                    hd_fields.ActionResult.Success,
+                    hd_fields.ActionResult.PartialSuccess
+            ]:
+                self.success()
+            if st.get_result() in [
+                    hd_fields.ActionResult.Failure,
+                    hd_fields.ActionResult.PartialSuccess
+            ]:
+                self.failure()
+
     def add_status_msg(self, **kwargs):
+        """Add a status message to this task's result status."""
         msg = self.result.add_status_msg(**kwargs)
         self.statemgr.post_result_message(self.task_id, msg)
+
+    def merge_status_messages(self, task=None, task_result=None):
+        """Merge status messages into this task's result status.
+
+        Specify either task or task_result to source status messages from.
+
+        :param task: instance of objects.task.Task to consume result messages from
+        :param task_result: instance of objects.task.TaskStatus to consume result message from
+        """
+        if task:
+            msg_list = task.result.message_list
+        elif task_result:
+            msg_list = task_result.message_list
+
+        for m in msg_list:
+            self.add_status_msg(
+                msg=m.msg,
+                error=m.error,
+                ctx_type=m.ctx_type,
+                ctx=m.ctx,
+                ts=m.ts,
+                **m.extra)
 
     def to_db(self, include_id=True):
         """Convert this instance to a dictionary for use persisting to a db.
@@ -150,6 +313,10 @@ class Task(object):
             self.result.reason,
             'result_error_count':
             self.result.error_count,
+            'result_successes':
+            self.result.successes,
+            'result_failures':
+            self.result.failures,
             'status':
             self.status,
             'created':
@@ -169,6 +336,8 @@ class Task(object):
             self.terminated,
             'terminated_by':
             self.terminated_by,
+            'terminate':
+            self.terminate,
         }
 
         if include_id:
@@ -186,17 +355,18 @@ class Task(object):
             'apiVersion': 'v1',
             'task_id': str(self.task_id),
             'action': self.action,
-            'parent_task_id': str(self.parent_task_id),
+            'parent_task_id': None if self.parent_task_id is None else str(self.parent_task_id),
             'design_ref': self.design_ref,
             'status': self.status,
             'result': self.result.to_dict(),
-            'node_filter': self.node_filter.to_dict(),
+            'node_filter': None if self.node_filter is None else self.node_filter.to_dict(),
             'subtask_id_list': [str(x) for x in self.subtask_id_list],
-            'created': self.created,
+            'created': None if self.created is None else str(self.created),
             'created_by': self.created_by,
-            'updated': self.updated,
-            'terminated': self.terminated,
+            'updated': None if self.updated is None else str(self.updated),
+            'terminated': None if self.terminated is None else str(self.terminated),
             'terminated_by': self.terminated_by,
+            'terminate': self.terminate,
         }
 
     @classmethod
@@ -207,22 +377,31 @@ class Task(object):
         """
         i = Task()
 
-        i.task_id = uuid.UUID(bytes=d.get('task_id'))
+        i.task_id = uuid.UUID(bytes=bytes(d.get('task_id')))
 
         if d.get('parent_task_id', None) is not None:
-            i.parent_task_id = uuid.UUID(bytes=d.get('parent_task_id'))
+            i.parent_task_id = uuid.UUID(bytes=bytes(d.get('parent_task_id')))
 
         if d.get('subtask_id_list', None) is not None:
             for t in d.get('subtask_id_list'):
-                i.subtask_id_list.append(uuid.UUID(bytes=t))
+                i.subtask_id_list.append(uuid.UUID(bytes=bytes(t)))
 
         simple_fields = [
             'status', 'created', 'created_by', 'design_ref', 'action',
-            'terminated', 'terminated_by'
+            'terminated', 'terminated_by', 'terminate',
         ]
 
         for f in simple_fields:
             setattr(i, f, d.get(f, None))
+
+        # Recreate result
+        i.result = TaskStatus()
+        i.result.error_count = d.get('result_error_count')
+        i.result.message = d.get('result_message')
+        i.result.reason = d.get('result_reason')
+        i.result.status = d.get('result_status')
+        i.result.successes = d.get('successess', [])
+        i.result.failures = d.get('failures', [])
 
         # Deserialize the request context for this task
         if i.request_context is not None:
@@ -242,6 +421,11 @@ class TaskStatus(object):
         self.message = None
         self.reason = None
         self.status = hd_fields.ActionResult.Incomplete
+
+        # For tasks operating on multiple contexts (nodes, networks, etc...)
+        # track which contexts ended successfully and which failed
+        self.successes = []
+        self.failures = []
 
     @classmethod
     def obj_name(cls):
@@ -283,6 +467,8 @@ class TaskStatus(object):
             'message': self.message,
             'reason': self.reason,
             'status': self.status,
+            'successes': self.successes,
+            'failures': self.failures,
             'details': {
                 'errorCount': self.error_count,
                 'messageList': [x.to_dict() for x in self.message_list],
@@ -298,7 +484,10 @@ class TaskStatusMessage(object):
         self.error = error
         self.ctx_type = ctx_type
         self.ctx = ctx
-        self.ts = datetime.utcnow()
+        if 'ts' not in kwargs:
+            self.ts = datetime.utcnow()
+        else:
+            self.ts = kwargs.pop('ts')
         self.extra = kwargs
 
     @classmethod
@@ -306,12 +495,13 @@ class TaskStatusMessage(object):
         return cls.__name__
 
     def to_dict(self):
+        """Convert to a dictionary in prep for JSON/YAML serialization."""
         _dict = {
             'message': self.message,
             'error': self.error,
             'context_type': self.ctx_type,
             'context': self.ctx,
-            'ts': self.ts,
+            'ts': str(self.ts),
         }
 
         _dict.update(self.extra)
@@ -337,8 +527,7 @@ class TaskStatusMessage(object):
         """
         i = TaskStatusMessage(
             d.get('message', None),
-            d.get('error'),
-            d.get('context_type'), d.get('context'))
+            d.get('error'), d.get('context_type'), d.get('context'))
         if 'extra' in d:
             i.extra = d.get('extra')
         i.ts = d.get('ts', None)

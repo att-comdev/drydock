@@ -16,6 +16,7 @@ import shutil
 import os
 import uuid
 import logging
+import yaml
 
 from drydock_provisioner.ingester.plugins.yaml import YamlIngester
 
@@ -28,8 +29,12 @@ class TestClass(object):
 
         ingester = YamlIngester()
 
-        models = ingester.ingest_data(filenames=[str(input_file)])
+        f = open(str(input_file), 'rb')
+        yaml_string = f.read()
 
+        status, models = ingester.ingest_data(content=yaml_string)
+
+        assert status.status == 'success'
         assert len(models) == 1
 
     def test_ingest_multidoc(self, input_files):
@@ -37,8 +42,12 @@ class TestClass(object):
 
         ingester = YamlIngester()
 
-        models = ingester.ingest_data(filenames=[str(input_file)])
+        f = open(str(input_file), 'rb')
+        yaml_string = f.read()
 
+        status, models = ingester.ingest_data(content=yaml_string)
+
+        assert status.status == 'success'
         assert len(models) == 3
 
     @pytest.fixture(scope='module')

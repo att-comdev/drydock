@@ -40,7 +40,7 @@ class DrydockSession(object):
             self.base_url = "%s://%s:%s/api/" % (self.scheme, self.host,
                                                  self.port)
         else:
-            #assume default port for scheme
+            # assume default port for scheme
             self.base_url = "%s://%s/api/" % (self.scheme, self.host)
 
         self.token = token
