@@ -16,6 +16,24 @@
       "revId": "d52d31b1e1be068ef1ac070654b960444ac7e18d",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d9a9f2e_a3600e40",
+        "filename": "docs/source/sampleconf.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-05T19:46:27Z",
+      "side": 1,
+      "message": "Laziness, I\u0027ll fix it.",
+      "parentUuid": "aebabc0a_2853e442",
+      "revId": "d52d31b1e1be068ef1ac070654b960444ac7e18d",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
