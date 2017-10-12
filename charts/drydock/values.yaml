@@ -31,12 +31,9 @@ images:
   pull_policy: "IfNotPresent"
 
 network:
-  drydock:
-    name: drydock-api
-    port: 9000
+  api:
     node_port:
       enabled: true
-      port: 31900
 
 pod:
   lifecycle:
@@ -84,37 +81,40 @@ manifests:
   job_ks_user: true
   job_ks_endpoints: true
   secret_keystone: true
+  configmap_etc: true
+  configmap_bin: true
+  service_drydock: true
+  deployment_drydock: true
 
 dependencies:
   ks_user:
     services:
-    - service: identity
-      endpoint: internal
+      - service: identity
+        endpoint: internal
   ks_service:
     services:
-    - service: identity
-      endpoint: internal
+      - service: identity
+        endpoint: internal
   ks_endpoints:
     jobs:
-    - drydock-ks-service
+      - drydock-ks-service
     services:
-    - service: identity
-      endpoint: internal
+      - service: identity
+        endpoint: internal
   drydock:
     jobs:
-    - drydock-ks-endpoints
-    - drydock-ks-user
-    - drydock-ks-endpoints
-    - export-api-key
+      - drydock-ks-endpoints
+      - drydock-ks-user
+      - drydock-ks-endpoints
     services:
-    - service: identity
-      endpoint: internal
+      - service: identity
+        endpoint: internal
 
 
 endpoints:
   cluster_domain_suffix: cluster.local
   identity:
-    name: ucp-keystone
+    name: keystone
     auth:
       user:
         region_name: RegionOne
@@ -148,10 +148,11 @@ endpoints:
   physicalprovisioner:
     name: drydock
     hosts:
-      default: drydock-api.drydock
+      default: drydock-api
     port:
       api:
         default: 9000
+        nodeport: 31900
     path:
       default: /api/v1.0
     scheme:
