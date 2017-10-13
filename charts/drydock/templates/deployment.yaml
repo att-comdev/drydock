@@ -14,11 +14,12 @@
 
 {{- if .Values.manifests.deployment_drydock }}
 {{- $envAll := . -}}
+{{- $dependencies := .Values.dependencies.api }}
 ---
 apiVersion: apps/v1beta1
 kind: Deployment
 metadata:
-  name: drydock
+  name: drydock-api
 spec:
   replicas: {{ .Values.replicas.drydock }}
 {{ tuple $envAll | include "helm-toolkit.snippets.kubernetes_upgrades_deployment" | indent 2 }}
@@ -31,8 +32,10 @@ spec:
         configmap-etc-hash: {{ tuple "configmap-etc.yaml" . | include "helm-toolkit.utils.hash" }}
     spec:
       restartPolicy: Always
+      initContainers:
+{{ tuple $envAll $dependencies "[]" | include "helm-toolkit.snippets.kubernetes_entrypoint_init_container" | indent 8 }}
       containers:
-        - name: drydock
+        - name: drydock-api
           env:
             - name: 'MAAS_API_KEY'
               valueFrom:
@@ -44,7 +47,7 @@ spec:
 {{ tuple $envAll $envAll.Values.pod.resources.api | include "helm-toolkit.snippets.kubernetes_resources" | indent 10 }}
           ports:
             - name: drydock-api
-              containerPort: {{ .Values.network.drydock.port }}
+              containerPort: {{ tuple "physicalprovisioner" "default" "api" . | include "helm-toolkit.endpoints.endpoint_port_lookup" }}
           volumeMounts:
             - name: etc-drydock
               mountPath: /etc/drydock
