@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "513f17ff_5e46f3cb",
+        "filename": "charts/drydock/templates/job-drydock-db-init.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1010324
+      },
+      "writtenOn": "2017-10-13T05:46:28Z",
+      "side": 1,
+      "message": "not required",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 3
+      },
+      "revId": "bd2e7d5cdb165e2d8b81b961be0bc5476a95fad6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a14cb0e_47fbc809",
+        "filename": "charts/drydock/templates/job-drydock-db-sync.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1010324
+      },
+      "writtenOn": "2017-10-13T05:46:28Z",
+      "side": 1,
+      "message": "not required",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 3
+      },
+      "revId": "bd2e7d5cdb165e2d8b81b961be0bc5476a95fad6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45db1c9f_5f59aa4a",
+        "filename": "charts/drydock/values.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1010324
+      },
+      "writtenOn": "2017-10-13T05:46:28Z",
+      "side": 1,
+      "message": "could this just be `postgres` ?",
+      "range": {
+        "startLine": 191,
+        "startChar": 2,
+        "endLine": 191,
+        "endChar": 12
+      },
+      "revId": "bd2e7d5cdb165e2d8b81b961be0bc5476a95fad6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
