@@ -13,7 +13,12 @@
 # limitations under the License.
 import requests
 import logging
+import os
 
+from keystoneauth1 import session
+from keystoneauth1.identity import v3
+from keystoneauth1.exceptions.auth import AuthorizationFailure
+from keystoneauth1.exceptions.catalog import EndpointNotFound
 
 class DrydockSession(object):
     """
@@ -85,3 +90,61 @@ class DrydockSession(object):
                 self.base_url + endpoint, params=query, json=data, timeout=10)
 
         return resp
+
+
+class KeystoneClient(object):
+
+    @staticmethod
+    def get_endpoint(endpoint, ks_sess=None, auth_info=None):
+        """
+        Wraps calls to keystone for lookup of an endpoint by service type
+        :param endpoint: The endpoint to look up
+        :param ks_sess: A keystone session to use for accessing endpoint catalogue
+        :param auth_info: Authentication info to use for building a token if a ``ks_sess`` is not specified
+        :returns: The url string of the endpoint
+        :rtype: str
+        :raises AppError: if the endpoint cannot be resolved
+        """
+        if ks_sess is None:
+            ks_sess = KeystoneClient.get_ks_session(**auth_info)
+
+        return ks_sess.get_endpoint(interface='internal', service_type=endpoint)
+
+    @staticmethod
+    def get_token(ks_sess=None, auth_info=None):
+        """
+        Returns the simple token string for a token acquired from keystone
+
+        :param ks_sess: an existing Keystone session to retrieve a token from
+        :param auth_info: dictionary of information required to generate a keystone token
+        """
+        if ks_sess is None:
+            ks_sess = KeystoneClient.get_ks_session(**auth_info)
+        return ks_sess.get_auth_headers().get('X-Auth-Token')
+
+    @staticmethod
+    def get_ks_session(**kwargs):
+        # Establishes a keystone session
+        if 'token' in kwargs:
+            auth = v3.TokenMethod(token=kwargs.get('token'))
+        else:
+            keystone_auth = {}
+            for attr in ('auth_url', 'password', 'project_domain_name',
+                         'project_name', 'username', 'user_domain_name'):
+                keystone_auth[attr] = kwargs.get(attr)
+            auth = v3.Password(**keystone_auth)
+        return session.Session(auth=auth)
+
+    @staticmethod
+    def collect_openrc():
+        """Collect the values of the standard Keystone openrc variables from the environment."""
+        dict_ = dict()
+
+        dict_['auth_url'] = os.environ.get('OS_AUTH_URL')
+        dict_['password'] = os.environ.get('OS_PASSWORD')
+        dict_['project_domain_name'] = os.environ.get('OS_PROJECT_DOMAIN_NAME')
+        dict_['project_name'] = os.environ.get('OS_PROJECT_NAME')
+        dict_['username'] = os.environ.get('OS_USERNAME')
+        dict_['user_domain_name'] = os.environ.get('OS_USER_DOMAIN_NAME')
+
+        return dict_

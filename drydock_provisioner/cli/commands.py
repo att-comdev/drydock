@@ -18,6 +18,7 @@ from urllib.parse import urlparse
 
 import click
 from drydock_provisioner.drydock_client.session import DrydockSession
+from drydock_provisioner.drydock_client.session import KeystoneClient
 from drydock_provisioner.drydock_client.client import DrydockClient
 from .design import commands as design
 from .part import commands as part
@@ -30,8 +31,8 @@ from .node import commands as node
 @click.option(
     '--token',
     '-t',
-    help='The auth token to be used',
-    default=lambda: os.environ.get('DD_TOKEN', ''))
+    help='The Keystone token to be used',
+    default=lambda: os.environ.get('OS_TOKEN', ''))
 @click.option(
     '--url',
     '-u',
@@ -39,20 +40,12 @@ from .node import commands as node
     default=lambda: os.environ.get('DD_URL', ''))
 @click.pass_context
 def drydock(ctx, debug, token, url):
-    """ Drydock CLI to invoke the running instance of the drydock API
-    """
+    """Drydock CLI to invoke the running instance of the drydock API."""
     if not ctx.obj:
         ctx.obj = {}
 
     ctx.obj['DEBUG'] = debug
 
-    if not token:
-        ctx.fail('Error: Token must be specified either by '
-                 '--token or DD_TOKEN from the environment')
-
-    if not url:
-        ctx.fail('Error: URL must be specified either by '
-                 '--url or DD_URL from the environment')
 
     # setup logging for the CLI
     # Setup root logger
@@ -66,17 +59,43 @@ def drydock(ctx, debug, token, url):
     logger.addHandler(logging_handler)
     logger.debug('logging for cli initialized')
 
+    try:
+        if not token:
+            auth_info = KeystoneClient.collect_openrc()
+            logger.debug("Generating Keystone session by env vars: %s" % str(auth_info))
+            ks_sess = KeystoneClient.get_ks_session(**auth_info)
+        else:
+            logger.debug("Generating Keystone session by explicit token: %s" % token)
+            ks_sess = KeystoneClient.get_ks_session(token=token)
+        KeystoneClient.get_token(ks_sess=ks_sess)
+    except Exception as ex:
+        logger.debug("Exception getting Keystone session.", exc_info=ex)
+        ctx.fail('Error: Unable to authenticate with Keystone')
+        return
+
+    try:
+        if not url:
+            url = KeystoneClient.get_endpoint('physicalprovisioner', ks_sess=ks_sess)
+    except Exception as ex:
+        logger.debug("Exception getting Drydock endpoint.", exc_info=ex)
+        ctx.fail('Error: Unable to discover Drydock API URL')
+
     # setup the drydock client using the passed parameters.
     url_parse_result = urlparse(url)
+
+    if token is None or token == '':
+        token = KeystoneClient.get_token(ks_sess=ks_sess)
+        logger.debug("Creating Drydock client with token %s." % token)
+
     logger.debug(url_parse_result)
     if not url_parse_result.scheme:
         ctx.fail('URL must specify a scheme and hostname, optionally a port')
     ctx.obj['CLIENT'] = DrydockClient(
         DrydockSession(
             scheme=url_parse_result.scheme,
-            host=url_parse_result.netloc,
+            host=url_parse_result.hostname,
+            port=url_parse_result.port,
             token=token))
-
 
 drydock.add_command(design.design)
 drydock.add_command(part.part)
