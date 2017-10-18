@@ -103,7 +103,6 @@ class KeystoneClient(object):
         :param auth_info: Authentication info to use for building a token if a ``ks_sess`` is not specified
         :returns: The url string of the endpoint
         :rtype: str
-        :raises AppError: if the endpoint cannot be resolved
         """
         if ks_sess is None:
             ks_sess = KeystoneClient.get_ks_session(**auth_info)
@@ -140,11 +139,11 @@ class KeystoneClient(object):
         """Collect the values of the standard Keystone openrc variables from the environment."""
         dict_ = dict()
 
-        dict_['auth_url'] = os.environ.get('OS_AUTH_URL')
-        dict_['password'] = os.environ.get('OS_PASSWORD')
-        dict_['project_domain_name'] = os.environ.get('OS_PROJECT_DOMAIN_NAME')
-        dict_['project_name'] = os.environ.get('OS_PROJECT_NAME')
-        dict_['username'] = os.environ.get('OS_USERNAME')
-        dict_['user_domain_name'] = os.environ.get('OS_USER_DOMAIN_NAME')
+        dict_['auth_url'] = os.getenv('OS_AUTH_URL')
+        dict_['password'] = os.getenv('OS_PASSWORD')
+        dict_['project_domain_name'] = os.getenv('OS_PROJECT_DOMAIN_NAME')
+        dict_['project_name'] = os.getenv('OS_PROJECT_NAME')
+        dict_['username'] = os.getenv('OS_USERNAME')
+        dict_['user_domain_name'] = os.getenv('OS_USER_DOMAIN_NAME')
 
         return dict_
