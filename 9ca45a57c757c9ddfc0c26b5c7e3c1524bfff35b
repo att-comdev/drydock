@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a0e50309_4d3a31b3",
+        "filename": "drydock_provisioner/cli/commands.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-10-19T16:33:25Z",
+      "side": 1,
+      "message": "This seems to work as it was the pattern in use prior to this enhancement.",
+      "parentUuid": "36781c85_65825791",
+      "revId": "9ca45a57c757c9ddfc0c26b5c7e3c1524bfff35b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4693e789_d5b23f3c",
         "filename": "drydock_provisioner/drydock_client/session.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-10-19T16:16:13Z",
       "side": 1,
       "message": "you could possibly use os.getenv() . it will achieve the same and adds possibility to set a default variable....",
+      "revId": "9ca45a57c757c9ddfc0c26b5c7e3c1524bfff35b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "135ee477_e90de12e",
+        "filename": "drydock_provisioner/drydock_client/session.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-10-19T16:33:25Z",
+      "side": 1,
+      "message": "I have no reasonable defaults, but can change to it if that is a best practice with an empty string default.",
+      "parentUuid": "4693e789_d5b23f3c",
       "revId": "9ca45a57c757c9ddfc0c26b5c7e3c1524bfff35b",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
