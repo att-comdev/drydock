@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c990958_de3d6997",
+        "filename": ".helmignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1011672
+      },
+      "writtenOn": "2017-10-19T19:00:58Z",
+      "side": 1,
+      "message": "I think this file is vestigial from the move?",
+      "revId": "626abbc5f78bcc7768f3ed5a0382c23d0ba77c6e",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40df3b4b_f2e98092",
+        "filename": "charts/drydock/requirements.lock",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1011672
+      },
+      "writtenOn": "2017-10-19T19:00:58Z",
+      "side": 1,
+      "message": "Maybe delete this for now?",
+      "revId": "626abbc5f78bcc7768f3ed5a0382c23d0ba77c6e",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dc56e00_8b6591b1",
+        "filename": "charts/drydock/values.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1011672
+      },
+      "writtenOn": "2017-10-19T19:00:58Z",
+      "side": 1,
+      "message": "I\u0027m actually not sure what the copyright notice should say.",
+      "revId": "626abbc5f78bcc7768f3ed5a0382c23d0ba77c6e",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
