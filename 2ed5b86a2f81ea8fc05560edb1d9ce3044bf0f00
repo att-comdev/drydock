@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "94a43115_da02095c",
+        "filename": "docs/source/bootaction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-10-20T16:05:56Z",
+      "side": 1,
+      "message": "Should be, fixed.",
+      "parentUuid": "6e21f80d_57847ec5",
+      "revId": "2ed5b86a2f81ea8fc05560edb1d9ce3044bf0f00",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a68edca1_804ba557",
         "filename": "docs/source/bootaction.rst",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "0a5eb40c_cacf0d07",
+        "filename": "docs/source/bootaction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-10-20T16:05:56Z",
+      "side": 1,
+      "message": "I\u0027ve rearranged things as I had intermixed top level fields and subfields.",
+      "parentUuid": "a68edca1_804ba557",
+      "revId": "2ed5b86a2f81ea8fc05560edb1d9ce3044bf0f00",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc7c0202_aeadd00c",
         "filename": "docs/source/bootaction.rst",
         "patchSetId": 1
@@ -47,6 +83,30 @@
       "writtenOn": "2017-10-20T00:09:38Z",
       "side": 1,
       "message": "Whitespace",
+      "range": {
+        "startLine": 65,
+        "startChar": 39,
+        "endLine": 65,
+        "endChar": 40
+      },
+      "revId": "2ed5b86a2f81ea8fc05560edb1d9ce3044bf0f00",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cea54192_ffae3595",
+        "filename": "docs/source/bootaction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-10-20T16:05:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc7c0202_aeadd00c",
       "range": {
         "startLine": 65,
         "startChar": 39,
