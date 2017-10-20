@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "18e4f6fc_7d0ad886",
+        "filename": "docs/source/bootaction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1011672
+      },
+      "writtenOn": "2017-10-20T16:10:49Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "0a5eb40c_cacf0d07",
+      "revId": "2ed5b86a2f81ea8fc05560edb1d9ce3044bf0f00",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc7c0202_aeadd00c",
         "filename": "docs/source/bootaction.rst",
         "patchSetId": 1
