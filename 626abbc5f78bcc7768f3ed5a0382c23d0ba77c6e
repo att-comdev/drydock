@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7542dab2_8490571c",
+        "filename": ".helmignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-10-20T17:47:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c990958_de3d6997",
+      "revId": "626abbc5f78bcc7768f3ed5a0382c23d0ba77c6e",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40df3b4b_f2e98092",
         "filename": "charts/drydock/requirements.lock",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-10-19T19:00:58Z",
       "side": 1,
       "message": "Maybe delete this for now?",
+      "revId": "626abbc5f78bcc7768f3ed5a0382c23d0ba77c6e",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1d05552_5039b48c",
+        "filename": "charts/drydock/requirements.lock",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-10-20T17:47:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40df3b4b_f2e98092",
       "revId": "626abbc5f78bcc7768f3ed5a0382c23d0ba77c6e",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
@@ -64,6 +100,24 @@
       "writtenOn": "2017-10-20T17:30:59Z",
       "side": 1,
       "message": "Why not A\u0026T Corporation or Drydock Authors?",
+      "parentUuid": "8dc56e00_8b6591b1",
+      "revId": "626abbc5f78bcc7768f3ed5a0382c23d0ba77c6e",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30bf4f87_f13c7b55",
+        "filename": "charts/drydock/values.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-10-20T17:47:31Z",
+      "side": 1,
+      "message": "Updated to match AT\u0026T\u0027s open source policy.",
       "parentUuid": "8dc56e00_8b6591b1",
       "revId": "626abbc5f78bcc7768f3ed5a0382c23d0ba77c6e",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
