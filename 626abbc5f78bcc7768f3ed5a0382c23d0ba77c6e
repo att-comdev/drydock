@@ -50,6 +50,24 @@
       "revId": "626abbc5f78bcc7768f3ed5a0382c23d0ba77c6e",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "339e4171_305f9175",
+        "filename": "charts/drydock/values.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-20T17:30:59Z",
+      "side": 1,
+      "message": "Why not A\u0026T Corporation or Drydock Authors?",
+      "parentUuid": "8dc56e00_8b6591b1",
+      "revId": "626abbc5f78bcc7768f3ed5a0382c23d0ba77c6e",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
