@@ -104,11 +104,11 @@ class DrydockState(object):
         """
         try:
             conn = self.db_engine.connect()
-            query_text = sql.text("SELECT * FROM tasks WHERE "  # nosec no strings are user-sourced
-                                  "parent_task_id = :parent_task_id AND "
-                                  "status IN ('" +
-                                  hd_fields.TaskStatus.Terminated + "','" +
-                                  hd_fields.TaskStatus.Complete + "')")
+            query_text = sql.text(
+                "SELECT * FROM tasks WHERE "  # nosec no strings are user-sourced
+                "parent_task_id = :parent_task_id AND "
+                "status IN ('" + hd_fields.TaskStatus.Terminated + "','" +
+                hd_fields.TaskStatus.Complete + "')")
 
             rs = conn.execute(query_text, parent_task_id=task_id.bytes)
             task_list = [objects.Task.from_db(dict(r)) for r in rs]
@@ -133,11 +133,11 @@ class DrydockState(object):
         """
         try:
             conn = self.db_engine.connect()
-            query_text = sql.text("SELECT * FROM tasks WHERE "  # nosec no strings are user-sourced
-                                  "parent_task_id = :parent_task_id AND "
-                                  "status NOT IN ['" +
-                                  hd_fields.TaskStatus.Terminated + "','" +
-                                  hd_fields.TaskStatus.Complete + "']")
+            query_text = sql.text(
+                "SELECT * FROM tasks WHERE "  # nosec no strings are user-sourced
+                "parent_task_id = :parent_task_id AND "
+                "status NOT IN ['" + hd_fields.TaskStatus.Terminated + "','" +
+                hd_fields.TaskStatus.Complete + "']")
 
             rs = conn.execute(query_text, parent_task_id=task_id.bytes)
 
