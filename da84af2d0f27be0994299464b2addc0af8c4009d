@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed72df3b_2fd7571a",
+        "filename": "drydock_provisioner/control/nodes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-23T20:24:32Z",
+      "side": 1,
+      "message": "Can be safely removed.",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "da84af2d0f27be0994299464b2addc0af8c4009d",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "424247e2_26e19965",
+        "filename": "drydock_provisioner/control/nodes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-23T20:24:32Z",
+      "side": 1,
+      "message": "Ok, this already exists here: https://github.com/att-comdev/drydock/blob/15e4c96f4e357847e095269899c0d281fb91bf68/drydock_provisioner/policy.py#L108\n\nBut the URL mapping there should be updated to include this endpoint too.",
+      "range": {
+        "startLine": 30,
+        "startChar": 25,
+        "endLine": 30,
+        "endChar": 55
+      },
+      "revId": "da84af2d0f27be0994299464b2addc0af8c4009d",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
