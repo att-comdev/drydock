@@ -16,6 +16,24 @@
       "revId": "5265f445237427e27b5b72711b0b10c547de4acc",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05e2717a_ab9ebe96",
+        "filename": "drydock_provisioner/cli/node/commands.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-10-23T19:49:11Z",
+      "side": 1,
+      "message": "Will keep this in mind when these get reworked into the post-refactor codebase. Ty.",
+      "parentUuid": "605749b7_96979e71",
+      "revId": "5265f445237427e27b5b72711b0b10c547de4acc",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
