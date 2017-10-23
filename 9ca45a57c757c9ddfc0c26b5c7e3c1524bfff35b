@@ -37,6 +37,52 @@
     },
     {
       "key": {
+        "uuid": "b1f92d8c_6a3a352c",
+        "filename": "drydock_provisioner/cli/commands.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-23T18:22:13Z",
+      "side": 1,
+      "message": "not token",
+      "range": {
+        "startLine": 86,
+        "startChar": 7,
+        "endLine": 86,
+        "endChar": 35
+      },
+      "revId": "9ca45a57c757c9ddfc0c26b5c7e3c1524bfff35b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b1f32668_a9d40a3e",
+        "filename": "drydock_provisioner/drydock_client/session.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-23T18:22:13Z",
+      "side": 1,
+      "message": "I don\u0027t see this being raised anywhere below.",
+      "range": {
+        "startLine": 106,
+        "startChar": 16,
+        "endLine": 106,
+        "endChar": 24
+      },
+      "revId": "9ca45a57c757c9ddfc0c26b5c7e3c1524bfff35b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4693e789_d5b23f3c",
         "filename": "drydock_provisioner/drydock_client/session.py",
         "patchSetId": 1
@@ -66,6 +112,23 @@
       "side": 1,
       "message": "I have no reasonable defaults, but can change to it if that is a best practice with an empty string default.",
       "parentUuid": "4693e789_d5b23f3c",
+      "revId": "9ca45a57c757c9ddfc0c26b5c7e3c1524bfff35b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9dfcb79_a9ed792f",
+        "filename": "drydock_provisioner/drydock_client/session.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-23T18:22:13Z",
+      "side": 1,
+      "message": "This initialization can be simplified to:\n\n    return {k: os.environ.get(\u0027OS_\u0027 + k.upper()) for k in\n            [\u0027auth_url\u0027, \u0027passowrd\u0027, \u0027project_domain_name\u0027,\n             \u0027project_name\u0027, \u0027username\u0027, \u0027user_domain_name\u0027]}",
       "revId": "9ca45a57c757c9ddfc0c26b5c7e3c1524bfff35b",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
