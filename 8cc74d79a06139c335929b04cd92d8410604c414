@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e08fbccf_5c6374e9",
+        "filename": "drydock_provisioner/ingester/plugins/yaml.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-23T19:47:45Z",
+      "side": 1,
+      "message": "``BootAction``",
+      "range": {
+        "startLine": 386,
+        "startChar": 46,
+        "endLine": 386,
+        "endChar": 56
+      },
+      "revId": "8cc74d79a06139c335929b04cd92d8410604c414",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60485fd9_3e4fd94b",
+        "filename": "drydock_provisioner/ingester/plugins/yaml.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-23T19:47:45Z",
+      "side": 1,
+      "message": "s/Param/param",
+      "range": {
+        "startLine": 389,
+        "startChar": 9,
+        "endLine": 389,
+        "endChar": 14
+      },
+      "revId": "8cc74d79a06139c335929b04cd92d8410604c414",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2fe47657_6e2cb93b",
+        "filename": "drydock_provisioner/ingester/plugins/yaml.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-23T19:47:45Z",
+      "side": 1,
+      "message": "This boils down to personal opinion, but I don\u0027t think that this helper is needed. It just makes the code harder to read since all you\u0027re doing is dereferencing **a (referring to L400) and passing it to objects.BootActionAssert which is just a 1-liner.",
+      "revId": "8cc74d79a06139c335929b04cd92d8410604c414",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e31e46f_7e093133",
+        "filename": "drydock_provisioner/objects/bootaction.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-23T19:47:45Z",
+      "side": 1,
+      "message": "Can be safely removed.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 34
+      },
+      "revId": "8cc74d79a06139c335929b04cd92d8410604c414",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4389ce_279f0b6c",
+        "filename": "drydock_provisioner/objects/bootaction.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-23T19:47:45Z",
+      "side": 1,
+      "message": "Hmm... is it legal if everything here is nullable? What if all these fields are null?",
+      "revId": "8cc74d79a06139c335929b04cd92d8410604c414",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f21b565_c74bc1b1",
+        "filename": "drydock_provisioner/objects/bootaction.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-23T19:47:45Z",
+      "side": 1,
+      "message": "Can be safely removed.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "8cc74d79a06139c335929b04cd92d8410604c414",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fee13b0a_b09b797b",
+        "filename": "drydock_provisioner/objects/bootaction.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-23T19:47:45Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 34
+      },
+      "revId": "8cc74d79a06139c335929b04cd92d8410604c414",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56fb6ec7_7d8bb1bc",
+        "filename": "drydock_provisioner/objects/bootaction.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-23T19:47:45Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 34
+      },
+      "revId": "8cc74d79a06139c335929b04cd92d8410604c414",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24e2a717_2d8cc90c",
+        "filename": "tests/yaml_samples/invalid_bootaction.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-23T19:47:45Z",
+      "side": 1,
+      "message": "Extra newline.",
+      "revId": "8cc74d79a06139c335929b04cd92d8410604c414",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
