@@ -51,6 +51,29 @@
       "revId": "27d54b3c460d303b802a68ec60b6661a719dd39b",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abb36505_52c4542e",
+        "filename": "tox.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-23T22:41:20Z",
+      "side": 1,
+      "message": "If you don\u0027t want a docs job then you need to remove this as well.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 42
+      },
+      "revId": "27d54b3c460d303b802a68ec60b6661a719dd39b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
