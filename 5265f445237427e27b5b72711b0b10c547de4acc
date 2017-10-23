@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "605749b7_96979e71",
+        "filename": "drydock_provisioner/cli/node/commands.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-23T17:34:26Z",
+      "side": 1,
+      "message": "Can be more simply written as:\n\n    pt.add_row([n[x] for x in (\u0027hostname\u0027, \u0027status_name\u0027, ...)])",
+      "revId": "5265f445237427e27b5b72711b0b10c547de4acc",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
