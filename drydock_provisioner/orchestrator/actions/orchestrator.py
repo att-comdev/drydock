@@ -688,6 +688,14 @@ class DeployNodes(BaseAction):
         if node_platform_task is not None and len(
                 node_platform_task.result.successes) > 0:
             self.logger.info(
+                "Persisting Boot Action context and key for nodes.")
+
+            target_nf = node_platform_task.node_filter_from_successes()
+            design_status, site_design = self.orchestrator.get_effective_site(self.task.design_ref)
+            target_nodes = self.orchestrator.process_node_filter(target_nf, site_design)
+
+            
+            self.logger.info(
                 "Configured platform on %s nodes, starting deployment." %
                 (len(node_platform_task.result.successes)))
 
@@ -696,8 +704,7 @@ class DeployNodes(BaseAction):
                     node_deploy_task = self.orchestrator.create_task(
                         design_ref=self.task.design_ref,
                         action=hd_fields.OrchestratorAction.DeployNode,
-                        node_filter=node_platform_task.
-                        node_filter_from_successes())
+                        node_filter=target_nf)
 
                 self.logger.info(
                     "Starting node driver task %s to deploy nodes." %
