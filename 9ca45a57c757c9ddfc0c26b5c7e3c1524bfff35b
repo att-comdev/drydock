@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "7b09bf05_ec3616aa",
+        "filename": "drydock_provisioner/cli/commands.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-10-24T02:17:05Z",
+      "side": 1,
+      "message": "++ The user should not be forced to find the token, they should reasonably work if they pass in user/password into the client and the client fetch the needed information. As is if I don\u0027t pass in the OS_TOKEN, you end up grabbing it from ENV on Line 64, why not just letting the user to pass in the parameter here as well. \n\nAlso, there is envvars rather than using lambda.",
+      "parentUuid": "fe8bcc5d_e84f1b5c",
+      "revId": "9ca45a57c757c9ddfc0c26b5c7e3c1524bfff35b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1f92d8c_6a3a352c",
         "filename": "drydock_provisioner/cli/commands.py",
         "patchSetId": 1
@@ -184,6 +202,24 @@
     },
     {
       "key": {
+        "uuid": "8c626243_6609357d",
+        "filename": "drydock_provisioner/drydock_client/session.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-10-24T02:17:05Z",
+      "side": 1,
+      "message": "https://localhost:5000?",
+      "parentUuid": "135ee477_e90de12e",
+      "revId": "9ca45a57c757c9ddfc0c26b5c7e3c1524bfff35b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9dfcb79_a9ed792f",
         "filename": "drydock_provisioner/drydock_client/session.py",
         "patchSetId": 1
@@ -231,6 +267,24 @@
       "side": 1,
       "message": "I agree with Felipe, this could be written much more cleanly and compactly using what Felipe suggested. These attributes are used both here and above in get_ks_session, so this could easily be pulled up into a class value and iterated over both here and in get_ks_session.  Assigning each value here just makes this seem bloated.",
       "parentUuid": "a002cf09_8dd34c02",
+      "revId": "9ca45a57c757c9ddfc0c26b5c7e3c1524bfff35b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0490b9f1_d82769a4",
+        "filename": "drydock_provisioner/drydock_client/session.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-10-24T02:17:05Z",
+      "side": 1,
+      "message": "A user cannot pass in parameter via options of the CLI; they have no choice but to dump all these values into ENV.",
+      "parentUuid": "17f48c87_a3e56c71",
       "revId": "9ca45a57c757c9ddfc0c26b5c7e3c1524bfff35b",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
