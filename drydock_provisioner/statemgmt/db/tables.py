@@ -70,13 +70,25 @@ class ActiveInstance(ExtendTable):
     ]
 
 
-class BuildData(ExtendTable):
-    """Table persisting node build data."""
+class BootActions(ExtendTable):
+    """Table persisting node boot actions."""
 
-    __tablename__ = 'build_data'
+    __tablename__ = 'boot_actions'
 
     __schema__ = [
-        Column('node_name', String(16), primary_key=True),
+        Column('node_name', String(32), primary_key=True),
         Column('task_id', pg.BYTEA(16)),
-        Column('message', String(128)),
+        Column('identity_key', pg.BYTEA(32)),
+    ]
+
+class BootActionStatus(ExtendTable):
+    """Table tracking status of node boot actions."""
+
+    __tablename__ = 'boot_action_status'
+
+    __schema__ = [
+        Column('node_name', String(32), primary_key=True,
+        Column('bootaction_id', pg.BYTEA(16)),
+        Column('task_id', pg.BYTEA(16)),
+        Column('identity_key', pg.BYTEA(32)),
     ]
