@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "fe8bcc5d_e84f1b5c",
+        "filename": "drydock_provisioner/cli/commands.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1011940
+      },
+      "writtenOn": "2017-10-24T02:01:18Z",
+      "side": 1,
+      "message": "curious why the api client is collecting the OS variables instead of the CLI, after our discussions.  I thought we wanted to have the CLI collect them and then pass them to the api client.  See https://review.gerrithub.io/#/c/381528/43/shipyard_client/cli/commands.py for an example of collecting them for basically \"free\" in the CLI.",
+      "parentUuid": "a0e50309_4d3a31b3",
+      "revId": "9ca45a57c757c9ddfc0c26b5c7e3c1524bfff35b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1f92d8c_6a3a352c",
         "filename": "drydock_provisioner/cli/commands.py",
         "patchSetId": 1
