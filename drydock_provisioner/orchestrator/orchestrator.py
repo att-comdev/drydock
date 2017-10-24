@@ -370,23 +370,39 @@ class Orchestrator(object):
         return nf
 
     def process_node_filter(self, node_filter, site_design):
+        """Generate list of inscope nodes based on node_filter.
+
+        Filter params from node_filter are applied to the list of baremetal nodes
+        defined in site_design to yield the list of inscope nodes.
+
+        :param node_filter: node filter set, either a dict from a task or instance of objects.NodeFilterSet
+        :param site_design: instance of objects.SiteDesign
+        """
         target_nodes = site_design.baremetal_nodes
 
         if node_filter is None:
             return target_nodes
 
-        if not isinstance(node_filter, dict):
+        if not isinstance(node_filter, dict) and not isinstance(node_filter, objects.NodeFilterSet):
             msg = "Invalid node_filter, must be a dictionary with keys 'filter_set_type' and 'filter_set'."
             self.logger.error(msg)
             raise errors.OrchestratorError(msg)
 
         result_sets = []
 
-        for f in node_filter.get('filter_set', []):
-            result_sets.append(self.process_filter(target_nodes, f))
+        if isinstance(node_filter, dict):
+            for f in node_filter.get('filter_set', []):
+                result_sets.append(self.process_filter(target_nodes, f))
 
-        return self.join_filter_sets(
-            node_filter.get('filter_set_type'), result_sets)
+            return self.join_filter_sets(
+                node_filter.get('filter_set_type'), result_sets)
+
+        elif isinstance(node_filter, objects.NodeFilterSet):
+            for f in node_filter.filter_set:
+                result_sets.append(self.process_filter(target_nodes, f))
+
+            return self.join_filter_sets(
+                node_filter.filter_set_type, result_sets)
 
     def join_filter_sets(self, filter_set_type, result_sets):
         if filter_set_type == 'union':
@@ -395,22 +411,33 @@ class Orchestrator(object):
             return self.list_intersection(*result_sets)
         else:
             raise errors.OrchestratorError(
-                "Unknow filter set type %s" % filter_set_type)
+                "Unknown filter set type %s" % filter_set_type)
 
-    def process_filter(self, node_set, filter_set):
+    def process_filter(self, node_set, node_filter):
         """Take a filter and apply it to the node_set.
 
         :param node_set: A full set of objects.BaremetalNode
-        :param filter_set: A filter set describing filters to apply to the node set
+        :param filter_set: A node filter describing filters to apply to the node set.
+                           Either a dict or objects.NodeFilter
         """
         try:
-            set_type = filter_set.get('filter_type', None)
-
-            node_names = filter_set.get('node_names', [])
-            node_tags = filter_set.get('node_tags', [])
-            node_labels = filter_set.get('node_labels', {})
-            rack_names = filter_set.get('rack_names', [])
-            rack_labels = filter_set.get('rack_labels', {})
+            if isinstance(node_filter, dict):
+                set_type = node_filter.get('filter_type', None)
+                node_names = node_filter.get('node_names', [])
+                node_tags = node_filter.get('node_tags', [])
+                node_labels = node_filter.get('node_labels', {})
+                rack_names = node_filter.get('rack_names', [])
+                rack_labels = node_filter.get('rack_labels', {})
+            elif isinstance(node_filter, objects.NodeFilter):
+                set_type = node_filter.filter_type
+                node_names = node_filter.node_names
+                node_tags = node_filter.node_tags
+                node_labels = node_filter.node_labels
+                rack_names = node_filter.rack_names
+                rack_labels = node_filter.rack_labels
+            else:
+                raise errors.OrchestratorError(
+                    "Node filter must be a dictionary or a NodeFilter instance")
 
             target_nodes = dict()
 
