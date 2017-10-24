@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e46cab79_45a864ba",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/actions/node.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1011672
+      },
+      "writtenOn": "2017-10-24T13:38:16Z",
+      "side": 1,
+      "message": "As a future improvement, I would suggest a helper on task -- something like `self.task.add_exception(ex, retry\u003dTrue)`.",
+      "revId": "c6402f82640f5599e48612ef529477201a1f23bf",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
