@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c0fa172_25d754cf",
+        "filename": "drydock_provisioner/statemgmt/state.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1011940
+      },
+      "writtenOn": "2017-10-24T14:00:55Z",
+      "side": 1,
+      "message": "Need a finally block to close resources, or perhaps better in the try block, use a context manager for the connection:\n\nwith self.db_engine.connect() as conn:\n    ... \n    rs \u003dconn.execute(query)\n    task_list \u003d \u003cresolve the result set\u003e\n\n\nThis will remove the need to conn.close() as the context manager will handle closing connections when it leaves scope.\n\nThere are other examples where this pattern would ensure that connections don\u0027t get left hanging when exceptions are thrown.",
+      "revId": "c4bbf3142a5802526f08ff1a9de3c68dc306d3b6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
