@@ -22,6 +22,30 @@
       "revId": "fe527999aa28b78b69aa449c3da4098fca6210b2",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ef1e5bd_31997394",
+        "filename": "drydock_provisioner/cli/commands.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-10-24T21:44:20Z",
+      "side": 1,
+      "message": "they are passed by name and when I resolve the merge conflicts by porting this forward to other patch sets I will reorder them.",
+      "parentUuid": "e2ba37bb_40e018e3",
+      "range": {
+        "startLine": 52,
+        "startChar": 24,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "fe527999aa28b78b69aa449c3da4098fca6210b2",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
