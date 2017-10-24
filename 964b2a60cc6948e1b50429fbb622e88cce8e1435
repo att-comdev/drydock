@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfc02499_f59e4e3f",
+        "filename": "drydock_provisioner/statemgmt/state.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-24T19:05:26Z",
+      "side": 1,
+      "message": "abdicating",
+      "range": {
+        "startLine": 404,
+        "startChar": 37,
+        "endLine": 404,
+        "endChar": 47
+      },
+      "revId": "964b2a60cc6948e1b50429fbb622e88cce8e1435",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dbc4d68_67a5a5b9",
+        "filename": "drydock_provisioner/statemgmt/state.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-24T19:05:26Z",
+      "side": 1,
+      "message": "Can be safely removed",
+      "range": {
+        "startLine": 414,
+        "startChar": 12,
+        "endLine": 414,
+        "endChar": 23
+      },
+      "revId": "964b2a60cc6948e1b50429fbb622e88cce8e1435",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af05f567_354e3a37",
+        "filename": "drydock_provisioner/statemgmt/state.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-24T19:05:26Z",
+      "side": 1,
+      "message": "Can be safely removed",
+      "range": {
+        "startLine": 434,
+        "startChar": 12,
+        "endLine": 434,
+        "endChar": 23
+      },
+      "revId": "964b2a60cc6948e1b50429fbb622e88cce8e1435",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94ef80b7_52fde2b9",
+        "filename": "tests/integration/test_postgres_leadership.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-24T19:05:26Z",
+      "side": 1,
+      "message": "Is this sleep needed?",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "964b2a60cc6948e1b50429fbb622e88cce8e1435",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0452069_96ed1a11",
+        "filename": "tests/integration/test_postgres_leadership.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-24T19:05:26Z",
+      "side": 1,
+      "message": "It\u0027d probably just be easier to do set_override and register the opts as normal (the way the Drydock init script does) but this works just as well.",
+      "revId": "964b2a60cc6948e1b50429fbb622e88cce8e1435",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c3d1dbe_ba96963a",
+        "filename": "tests/integration/test_postgres_leadership.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-24T19:05:26Z",
+      "side": 1,
+      "message": "Can be safely removed.",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 14
+      },
+      "revId": "964b2a60cc6948e1b50429fbb622e88cce8e1435",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5457a4a_2bafb252",
+        "filename": "tests/integration/test_postgres_tasks.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-24T19:05:26Z",
+      "side": 1,
+      "message": "Didn\u0027t you write a function that truncates all the tables in the DB? Can\u0027t use that?",
+      "range": {
+        "startLine": 93,
+        "startChar": 7,
+        "endLine": 93,
+        "endChar": 9
+      },
+      "revId": "964b2a60cc6948e1b50429fbb622e88cce8e1435",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
