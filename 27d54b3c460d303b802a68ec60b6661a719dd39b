@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "fbc9263e_46917c73",
+        "filename": "tox.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-10-24T00:55:38Z",
+      "side": 1,
+      "message": "It shouldn\u0027t hurt, just included pip\u0027s version as well as pip\u0027s direct requirements (wheel and something else).",
+      "parentUuid": "8eed67c1_fb7c44c1",
+      "revId": "27d54b3c460d303b802a68ec60b6661a719dd39b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abb36505_52c4542e",
         "filename": "tox.ini",
         "patchSetId": 1
@@ -65,6 +83,30 @@
       "writtenOn": "2017-10-23T22:41:20Z",
       "side": 1,
       "message": "If you don\u0027t want a docs job then you need to remove this as well.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 42
+      },
+      "revId": "27d54b3c460d303b802a68ec60b6661a719dd39b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2ca9bc7_922f8f60",
+        "filename": "tox.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-10-24T00:55:38Z",
+      "side": 1,
+      "message": "I do want a docs job, but it isn\u0027t fixed until PS [0].\n\n[0] https://review.gerrithub.io/#/c/380732/",
+      "parentUuid": "abb36505_52c4542e",
       "range": {
         "startLine": 51,
         "startChar": 0,
