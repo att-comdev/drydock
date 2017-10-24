@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2ba37bb_40e018e3",
+        "filename": "drydock_provisioner/cli/commands.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-24T21:29:19Z",
+      "side": 1,
+      "message": "url should positionally be the last argument as it\u0027s the last decorator applied.",
+      "range": {
+        "startLine": 52,
+        "startChar": 24,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "fe527999aa28b78b69aa449c3da4098fca6210b2",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
