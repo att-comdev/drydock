@@ -46,6 +46,30 @@
       "revId": "fe527999aa28b78b69aa449c3da4098fca6210b2",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d38c0567_54a791ed",
+        "filename": "drydock_provisioner/cli/commands.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-25T01:33:33Z",
+      "side": 1,
+      "message": "Sorry wasn\u0027t aware click was smart enough to treat these as kwargs.\n\nBut it looks like you only need this URL to query the Drydock API directly. The way other OS services query a service is by using a Keystone session -- and then the client queries Keystone which in turn validates the auth information and on behalf of the client calls the requested endpoint.\n\nhttps://docs.openstack.org/python-keystoneclient/latest/using-sessions.html#sessions-for-users",
+      "parentUuid": "1ef1e5bd_31997394",
+      "range": {
+        "startLine": 52,
+        "startChar": 24,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "fe527999aa28b78b69aa449c3da4098fca6210b2",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
