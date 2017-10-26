@@ -383,14 +383,15 @@ class Orchestrator(object):
         if node_filter is None:
             return target_nodes
 
-        if not isinstance(node_filter, dict) and not isinstance(node_filter, objects.NodeFilterSet):
+        if not isinstance(node_filter, dict) and not isinstance(
+                node_filter, objects.NodeFilterSet):
             msg = "Invalid node_filter, must be a dictionary with keys 'filter_set_type' and 'filter_set'."
             self.logger.error(msg)
             raise errors.OrchestratorError(msg)
 
         result_sets = []
 
-        if isinstance(node__filter, dict):
+        if isinstance(node_filter, dict):
             for f in node_filter.get('filter_set', []):
                 result_sets.append(self.process_filter(target_nodes, f))
 
@@ -401,8 +402,8 @@ class Orchestrator(object):
             for f in node_filter.filter_set:
                 result_sets.append(self.process_filter(target_nodes, f))
 
-            return self.join_filter_sets(
-                node_filter.filter_set_type, result_sets)
+            return self.join_filter_sets(node_filter.filter_set_type,
+                                         result_sets)
 
     def join_filter_sets(self, filter_set_type, result_sets):
         if filter_set_type == 'union':
@@ -417,7 +418,8 @@ class Orchestrator(object):
         """Take a filter and apply it to the node_set.
 
         :param node_set: A full set of objects.BaremetalNode
-        :param filter_set: A node filter describing filters to apply to the node set. Either a dict or objects.NodeFilter
+        :param filter_set: A node filter describing filters to apply to the node set.
+                           Either a dict or objects.NodeFilter
         """
         try:
             if isinstance(node_filter, dict):
@@ -436,7 +438,8 @@ class Orchestrator(object):
                 rack_labels = node_filter.rack_labels
             else:
                 raise errors.OrchestratorError(
-                    "Node filter must be a dictionary or a NodeFilter instance")
+                    "Node filter must be a dictionary or a NodeFilter instance"
+                )
 
             target_nodes = dict()
 
