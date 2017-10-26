@@ -53,7 +53,10 @@ def setup():
     }
 
     for k, v in req_opts.items():
-        config.config_mgr.conf.register_opts(v, group=k)
+        if k not in ['default', 'DEFAULT']:
+            config.config_mgr.conf.register_opts(v, group=k)
+        else:
+            config.config_mgr.conf.register_opts(v)
 
     config.config_mgr.conf([])
     config.config_mgr.conf.set_override(
@@ -62,7 +65,6 @@ def setup():
         override="postgresql+psycopg2://drydock:drydock@localhost:5432/drydock"
     )
     config.config_mgr.conf.set_override(
-        name="leader_grace_period", group="default", override=15)
-    config.config_mgr.conf.set_override(
-        name="poll_interval", group="default", override=3)
+        name="leader_grace_period", override=15)
+    config.config_mgr.conf.set_override(name="poll_interval", override=3)
     return

@@ -691,10 +691,10 @@ class DeployNodes(BaseAction):
                 "Persisting Boot Action context and key for nodes.")
 
             target_nf = node_platform_task.node_filter_from_successes()
-            design_status, site_design = self.orchestrator.get_effective_site(self.task.design_ref)
-            target_nodes = self.orchestrator.process_node_filter(target_nf, site_design)
+            design_status, site_design = self.orchestrator.get_effective_site(
+                self.task.design_ref)
+            # target_nodes = self.orchestrator.process_node_filter(target_nf, site_design)
 
-            
             self.logger.info(
                 "Configured platform on %s nodes, starting deployment." %
                 (len(node_platform_task.result.successes)))

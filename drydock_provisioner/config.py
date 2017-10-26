@@ -87,6 +87,12 @@ class DrydockConfig(object):
             help='The URI database connect string.'),
     ]
 
+    # Options for the boot action framework
+    bootactions_options = [
+        cfg.StrOpt(
+            'report_url',
+            default='http://localhost:9000/api/v1.0/bootactions/')
+    ]
     # Enabled plugins
     plugin_options = [
         cfg.StrOpt(
@@ -151,6 +157,12 @@ class DrydockConfig(object):
             'deploy_node',
             default=45,
             help='Timeout in minutes for deploying a node'),
+        cfg.IntOpt(
+            'bootaction_final_status',
+            default=15,
+            help=
+            'Timeout in minutes between deployment complete and the all boot actions reporting status'
+        ),
     ]
 
     def __init__(self):
@@ -158,6 +170,8 @@ class DrydockConfig(object):
 
     def register_options(self):
         self.conf.register_opts(DrydockConfig.options)
+        self.conf.register_opts(
+            DrydockConfig.bootactions_options, group='bootactions')
         self.conf.register_opts(DrydockConfig.logging_options, group='logging')
         self.conf.register_opts(DrydockConfig.plugin_options, group='plugins')
         self.conf.register_opts(
