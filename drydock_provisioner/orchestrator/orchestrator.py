@@ -18,6 +18,7 @@ import importlib
 import logging
 import uuid
 import concurrent.futures
+import secrets
 
 import drydock_provisioner.config as config
 import drydock_provisioner.objects as objects
@@ -294,6 +295,7 @@ class Orchestrator(object):
             status, site_design = self.get_described_site(design_ref)
             if status.status == hd_fields.ActionResult.Success:
                 self.compute_model_inheritance(site_design)
+                self.compute_bootaction_targets(site_design)
             status = self._validate_design(site_design, result_status=status)
         except Exception as ex:
             if status is not None:
@@ -369,24 +371,46 @@ class Orchestrator(object):
 
         return nf
 
+    def compute_bootaction_targets(self, site_design):
+        """Find target nodes for each bootaction in ``site_design``.
+
+        Calculate the node_filter for each bootaction and save the list
+        of target node names.
+
+        :param site_design: an instance of objects.SiteDesign
+        """
+        for ba in site_design.bootactions:
+            nf = ba.node_filter
+            target_nodes = self.process_node_filter(nf, site_design)
+            ba.target_nodes = [x.get_id() for x in target_nodes]
+
     def process_node_filter(self, node_filter, site_design):
         target_nodes = site_design.baremetal_nodes
 
         if node_filter is None:
             return target_nodes
 
-        if not isinstance(node_filter, dict):
+        if not isinstance(node_filter, dict) and not isinstance(
+                node_filter, objects.NodeFilterSet):
             msg = "Invalid node_filter, must be a dictionary with keys 'filter_set_type' and 'filter_set'."
             self.logger.error(msg)
             raise errors.OrchestratorError(msg)
 
         result_sets = []
 
-        for f in node_filter.get('filter_set', []):
-            result_sets.append(self.process_filter(target_nodes, f))
+        if isinstance(node_filter, dict):
+            for f in node_filter.get('filter_set', []):
+                result_sets.append(self.process_filter(target_nodes, f))
 
-        return self.join_filter_sets(
-            node_filter.get('filter_set_type'), result_sets)
+            return self.join_filter_sets(
+                node_filter.get('filter_set_type'), result_sets)
+
+        elif isinstance(node_filter, objects.NodeFilterSet):
+            for f in node_filter.filter_set:
+                result_sets.append(self.process_filter(target_nodes, f))
+
+            return self.join_filter_sets(node_filter.filter_set_type,
+                                         result_sets)
 
     def join_filter_sets(self, filter_set_type, result_sets):
         if filter_set_type == 'union':
@@ -401,16 +425,28 @@ class Orchestrator(object):
         """Take a filter and apply it to the node_set.
 
         :param node_set: A full set of objects.BaremetalNode
-        :param filter_set: A filter set describing filters to apply to the node set
+        :param filter_set: A node filter describing filters to apply to the node set.
+                           Either a dict or objects.NodeFilter
         """
         try:
-            set_type = filter_set.get('filter_type', None)
-
-            node_names = filter_set.get('node_names', [])
-            node_tags = filter_set.get('node_tags', [])
-            node_labels = filter_set.get('node_labels', {})
-            rack_names = filter_set.get('rack_names', [])
-            rack_labels = filter_set.get('rack_labels', {})
+            if isinstance(node_filter, dict):
+                set_type = node_filter.get('filter_type', None)
+                node_names = node_filter.get('node_names', [])
+                node_tags = node_filter.get('node_tags', [])
+                node_labels = node_filter.get('node_labels', {})
+                rack_names = node_filter.get('rack_names', [])
+                rack_labels = node_filter.get('rack_labels', {})
+            elif isinstance(node_filter, objects.NodeFilter):
+                set_type = node_filter.filter_type
+                node_names = node_filter.node_names
+                node_tags = node_filter.node_tags
+                node_labels = node_filter.node_labels
+                rack_names = node_filter.rack_names
+                rack_labels = node_filter.rack_labels
+            else:
+                raise errors.OrchestratorError(
+                    "Node filter must be a dictionary or a NodeFilter instance"
+                )
 
             target_nodes = dict()
 
@@ -494,3 +530,21 @@ class Orchestrator(object):
             return list(set(lists[0]))
         else:
             return None
+
+    def create_bootaction_context(self, nodename, task):
+        """Save a boot action context for ``nodename``
+
+        Generate a identity key and persist the boot action context
+        for nodename pointing at the top level task. Return the
+        generated identity key as ``bytes``.
+
+        :param nodename: Name of the node the bootaction context is targeted for
+        :param task: The task instigating the ndoe deployment
+        """
+        design_status, site_design = self.get_effective_site(task.design_ref)
+
+        for ba in site_design.bootactions:
+            if nodename in ba.target_nodes:
+                identity_key = secrets.token_bytes(32)
+                self.state_manager.post_boot_action_context(nodename, task.get_id(), identity_key)
+                return identity_key

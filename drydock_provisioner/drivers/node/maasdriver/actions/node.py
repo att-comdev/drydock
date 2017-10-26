@@ -1713,13 +1713,38 @@ class DeployNode(BaseMaasAction):
                     machine.set_owner_data(k, v)
                     self.task.add_status_msg(
                         msg=msg, error=False, ctx=n.name, ctx_type='node')
-            except Exception as ex:
+           except Exception as ex:
                 msg = "Error setting node %s owner data" % n.name
                 self.logger.warning(msg + ": " + str(ex))
                 self.task.failure(focus=n.get_id())
                 self.task.add_status_msg(
                     msg=msg, error=True, ctx=n.name, ctx_type='node')
                 continue
+
+            # Saving boot action context for a node
+            self.logger.info("Saving Boot Action context for node %s." % (n.name))
+            try:
+                ba_key = self.orchestrator.create_bootaction_context(n.name, self.task)
+
+                tag_list = maas_tag.Tags(self.maas_client)
+                tag_list.refresh()
+                node_id_tags = tag_list.startswith("%s_baid-" % (n.name))
+                for t in node_id_tags:
+                    t.delete()
+
+                if ba_key is not None:
+                    msg = "Creating boot action id key tag for node %s" % (n.name)
+                    self.logger.debug(msg)
+                    node_baid_tag = maas_tag.Tag(
+                        self.maas_client,
+                        name="%s_baid-%s" % (n.name, ba_key.hex()))
+                    node_baid_tag = tag_list.add(node_baid_tag)
+                    node_baid_tag.apply_to_node(machine.resource_id)
+                    self.task.add_status_msg(
+                        msg=msg, error=False, ctx=n.name, ctx_type='node')
+            except Exception as ex:
+                self.logger.error("Error setting boot action id key tag for %s." % n.name, exc_info=ex)
+
 
             self.logger.info("Deploying node %s" % (n.name))
 
