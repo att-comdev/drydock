@@ -11,19 +11,11 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""Test YAML data ingestion."""
 
 from drydock_provisioner.ingester.ingester import Ingester
 from drydock_provisioner.statemgmt.state import DrydockState
 import drydock_provisioner.objects as objects
-import drydock_provisioner.config as config
-
-from oslo_config import cfg
-
-import logging
-import pytest
-import shutil
-import os
-
 
 class TestClass(object):
     def test_ingest_full_site(self, input_files, setup):
@@ -42,44 +34,3 @@ class TestClass(object):
 
         assert len(design_data.host_profiles) == 2
         assert len(design_data.baremetal_nodes) == 2
-
-    @pytest.fixture(scope='module')
-    def input_files(self, tmpdir_factory, request):
-        tmpdir = tmpdir_factory.mktemp('data')
-        samples_dir = os.path.dirname(str(
-            request.fspath)) + "/" + "../yaml_samples"
-        samples = os.listdir(samples_dir)
-
-        for f in samples:
-            src_file = samples_dir + "/" + f
-            dst_file = str(tmpdir) + "/" + f
-            shutil.copyfile(src_file, dst_file)
-
-        return tmpdir
-
-    @pytest.fixture(scope='module')
-    def setup(self):
-        objects.register_all()
-        logging.basicConfig()
-
-        req_opts = {
-            'default': [cfg.IntOpt('leader_grace_period')],
-            'database': [cfg.StrOpt('database_connect_string')],
-            'logging': [
-                cfg.StrOpt('global_logger_name', default='drydock'),
-            ]
-        }
-
-        for k, v in req_opts.items():
-            config.config_mgr.conf.register_opts(v, group=k)
-
-        config.config_mgr.conf([])
-        config.config_mgr.conf.set_override(
-            name="database_connect_string",
-            group="database",
-            override=
-            "postgresql+psycopg2://drydock:drydock@localhost:5432/drydock")
-        config.config_mgr.conf.set_override(
-            name="leader_grace_period", group="default", override=15)
-
-        return
