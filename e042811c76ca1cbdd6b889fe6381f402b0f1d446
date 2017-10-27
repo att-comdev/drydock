@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a88a1fb2_376a9da9",
+        "filename": "alembic/env.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-27T15:38:14Z",
+      "side": 1,
+      "message": "I\u0027d replace this whole block with `raise NotImplementedError()` if we won\u0027t ever use it.",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 32
+      },
+      "revId": "e042811c76ca1cbdd6b889fe6381f402b0f1d446",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f897ca13_4cfd6201",
+        "filename": "alembic/versions/9593a123e7c5_create_base_database_tables.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-27T15:38:14Z",
+      "side": 1,
+      "message": "WS",
+      "range": {
+        "startLine": 4,
+        "startChar": 8,
+        "endLine": 4,
+        "endChar": 9
+      },
+      "revId": "e042811c76ca1cbdd6b889fe6381f402b0f1d446",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da2669c9_51d92da8",
+        "filename": "drydock_provisioner/objects/task.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-27T15:38:14Z",
+      "side": 1,
+      "message": "Should be lower-case kind",
+      "range": {
+        "startLine": 142,
+        "startChar": 13,
+        "endLine": 142,
+        "endChar": 17
+      },
+      "revId": "e042811c76ca1cbdd6b889fe6381f402b0f1d446",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
