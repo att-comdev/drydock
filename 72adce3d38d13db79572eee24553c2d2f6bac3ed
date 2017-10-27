@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d23625db_0f419076",
+        "filename": "tox.ini",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1011672
+      },
+      "writtenOn": "2017-10-27T12:35:11Z",
+      "side": 1,
+      "message": "I\u0027m surprized you don\u0027t need to whitelist sh.",
+      "revId": "72adce3d38d13db79572eee24553c2d2f6bac3ed",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c0d4572_3a088081",
+        "filename": "tox.ini",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1011672
+      },
+      "writtenOn": "2017-10-27T12:35:11Z",
+      "side": 1,
+      "message": "This isn\u0027t strictly needed as the `\u003e` below destroys the existing file.",
+      "revId": "72adce3d38d13db79572eee24553c2d2f6bac3ed",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
