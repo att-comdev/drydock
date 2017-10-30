@@ -38,9 +38,12 @@ class BootdataResource(StatefulResource):
         cfg.CONF.register_opts(
             BootdataResource.bootdata_options, group='bootdata')
 
-        init_file = open(cfg.CONF.bootdata.prom_init, 'r')
-        self.prom_init = init_file.read()
-        init_file.close()
+        try:
+            init_file = open(cfg.CONF.bootdata.prom_init, 'r')
+            self.prom_init = init_file.read()
+            init_file.close()
+        except Exception as ex:
+            self.logger.warning("Error opening Promenade join script.", exc_info=ex)
 
     def on_get(self, req, resp, hostname, data_key):
         if data_key == 'promservice':
