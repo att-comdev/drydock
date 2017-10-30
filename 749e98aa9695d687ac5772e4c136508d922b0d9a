@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c004cf6_f2387df6",
+        "filename": "drydock_provisioner/control/bootdata.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-10-30T20:56:06Z",
+      "side": 1,
+      "message": "I\u0027d recommend using `with` here as it handles `init_file.close()` when IOError is raised (even though you catch Exception, init_file.close() won\u0027t be executed if L42-43 throw an error). With implicitly uses try/catch/finally-like behavior.\n\n    with open(cfg.CONF.bootdata.prom_init, \u0027r\u0027) as init_file:\n        self.prom_init \u003d init_file.read()",
+      "range": {
+        "startLine": 42,
+        "startChar": 12,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "749e98aa9695d687ac5772e4c136508d922b0d9a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
