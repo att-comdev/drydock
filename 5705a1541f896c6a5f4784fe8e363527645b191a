@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35acfefb_c5bcb807",
+        "filename": "tests/unit/test_schema_validation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-11-02T00:06:04Z",
+      "side": 1,
+      "message": "I\u0027d consider refactoring these tests to make them much more compact and readable as follows:\n\n\n    class BaseSchemaValidationTest(object):\n        def _test_validate(filename, schema, expect_failure):\n            input_file \u003d input_files.join(filename)\n            ...\n            if expect_failure:\n                with pytest.raises(ValidationError):\n                    jsonschema.validate(instance[\u0027spec\u0027], schema[\u0027data\u0027])\n            else:\n                jsonschema.validate(instance[\u0027spec\u0027], schema[\u0027data\u0027])\n\n...\n\n    class HardwareProfileValidationTest(BaseSchemaValidationTest):\n        def test_hardwareProfile_validate(self, input_files):\n            self._test_validate(\u0027hardwareProfile.yaml\u0027, \u0027hostProfile.yaml\u0027, False)\n\n...\n        def test_hardwareProfile_invalidate(self, input_files):\n            self._test_validate(\u0027invalid_hardwareProfile.yaml\u0027, \u0027hardwareProfile.yaml\u0027, True)\n\n...",
+      "revId": "5705a1541f896c6a5f4784fe8e363527645b191a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
