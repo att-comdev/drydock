@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99221fb3_b7566a3a",
+        "filename": "drydock_provisioner/util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1011672
+      },
+      "writtenOn": "2017-11-02T18:02:55Z",
+      "side": 1,
+      "message": "spelling -\u003e noauth_filter_factory",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "ec3327bbde4d14b102c8bb545818aeba38c21cdf",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
