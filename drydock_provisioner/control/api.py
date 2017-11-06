@@ -20,9 +20,9 @@ from .designs import DesignsPartsKindsResource
 from .designs import DesignsPartResource
 from .tasks import TasksResource
 from .tasks import TaskResource
-from .bootdata import BootdataResource
 from .nodes import NodesResource
 from .health import HealthResource
+from .validation import ValidationResource
 
 from .base import DrydockRequest, BaseResource
 from .middleware import AuthMiddleware, ContextMiddleware, LoggingMiddleware
@@ -67,12 +67,12 @@ def start_api(state_manager=None, ingester=None, orchestrator=None):
         ('/designs/{design_id}/parts/{kind}/{name}', DesignsPartResource(
             state_manager=state_manager, orchestrator=orchestrator)),
 
-        # API for nodes to discover their bootdata during curtin install
-        ('/bootdata/{hostname}/{data_key}', BootdataResource(
-            state_manager=state_manager, orchestrator=orchestrator)),
-
         # API to list current MaaS nodes
         ('/nodes', NodesResource()),
+
+        # API to validate schemas
+        ('/validatedesign', ValidationResource(
+            state_manager=state_manager,orchestrator=orchestrator))
     ]
 
     for path, res in v1_0_routes:
