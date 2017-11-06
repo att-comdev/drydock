@@ -184,5 +184,9 @@ class NetworkLinkTrunkingMode(BaseDrydockEnum):
     ALL = (Disabled, Tagged)
 
 
-class NetworkLinkTrunkingModeField(fields.BaseEnumField):
+class NetworkLinkTrunkingModeField(fields.BaseEnumField):s
     AUTO_TYPE = NetworkLinkTrunkingMode()
+
+class ValidationResult(BaseDrydockEnum):
+    Success = 'Success'
+    Failure = 'Failure'
