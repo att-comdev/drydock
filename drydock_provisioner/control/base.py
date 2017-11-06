@@ -14,6 +14,7 @@
 import uuid
 import json
 import logging
+import yaml
 
 import falcon
 import falcon.request
