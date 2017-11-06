@@ -26,6 +26,10 @@ class InvalidDesignReference(DesignError):
     pass
 
 
+class ValidationDesignError(DesignError):
+    pass
+
+
 class StateError(Exception):
     pass
 
@@ -51,6 +55,22 @@ class TransientOrchestratorError(OrchestratorError):
 
 
 class PersistentOrchestratorError(OrchestratorError):
+    pass
+
+
+class BootactionError(Exception):
+    pass
+
+
+class UnknownPipelineSegment(BootactionError):
+    pass
+
+
+class PipelineFailure(BootactionError):
+    pass
+
+
+class InvalidAssetLocation(BootactionError):
     pass
 
 
