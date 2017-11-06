@@ -186,3 +186,7 @@ class NetworkLinkTrunkingMode(BaseDrydockEnum):
 
 class NetworkLinkTrunkingModeField(fields.BaseEnumField):
     AUTO_TYPE = NetworkLinkTrunkingMode()
+
+class ValidationResult(BaseDrydockEnum):
+    Success = 'Success'
+    Failure = 'Failure'
