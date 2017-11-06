@@ -26,6 +26,10 @@ class InvalidDesignReference(DesignError):
     pass
 
 
+class ValidationDesignError(DesignError):
+    pass
+
+
 class StateError(Exception):
     pass
 
