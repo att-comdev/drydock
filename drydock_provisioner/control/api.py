@@ -23,6 +23,7 @@ from .tasks import TaskResource
 from .bootdata import BootdataResource
 from .nodes import NodesResource
 from .health import HealthResource
+from .validation import ValidationResource
 
 from .base import DrydockRequest, BaseResource
 from .middleware import AuthMiddleware, ContextMiddleware, LoggingMiddleware
@@ -73,6 +74,9 @@ def start_api(state_manager=None, ingester=None, orchestrator=None):
 
         # API to list current MaaS nodes
         ('/nodes', NodesResource()),
+
+        #API to validate schemas
+        ('/validate', ValidationResource(orchestrator=orchestrator))
     ]
 
     for path, res in v1_0_routes:
