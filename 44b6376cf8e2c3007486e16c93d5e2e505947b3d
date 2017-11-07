@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e52803cb_4c2914ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-11-07T13:34:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cfcffcc_2a20a279",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 10
+      },
+      "revId": "44b6376cf8e2c3007486e16c93d5e2e505947b3d",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a4ec683_f8b7f020",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-07T07:32:48Z",
       "side": 1,
       "message": "Will need to grab time with team to go over good practice of writing commit messages.  These tabs and bullet points do not make it easier to read.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 29
+      },
+      "revId": "44b6376cf8e2c3007486e16c93d5e2e505947b3d",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8141ab7_d32f6509",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-11-07T13:34:53Z",
+      "side": 1,
+      "message": "okay",
+      "parentUuid": "5a4ec683_f8b7f020",
       "range": {
         "startLine": 12,
         "startChar": 0,
