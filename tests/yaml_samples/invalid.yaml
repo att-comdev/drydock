@@ -11,7 +11,6 @@ metadata:
 spec:
   vlan_id: '102'
     # How are addresses assigned?
-  allocation: static
     # MTU size for the VLAN interface
   mtu: 1500
   cidr: 172.16.3.0/24
