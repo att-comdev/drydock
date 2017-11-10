@@ -1,4 +1,3 @@
-
 import yaml
 import jsonschema
 import pkg_resources
@@ -7,6 +6,7 @@ import shutil
 import pytest
 
 from jsonschema.exceptions import ValidationError
+
 
 class BaseSchemaValidationTest(object):
     def _test_validate_region(self, instance, schema, expect_failure):
@@ -22,6 +22,7 @@ class BaseSchemaValidationTest(object):
                 jsonschema.validate(instance['spec'], schema['data'])
         else:
             jsonschema.validate(instance['spec'], schema['data'])
+
 
 class TestValidation(BaseSchemaValidationTest):
     ##################################################################################################################
