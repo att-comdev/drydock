@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "026356ac_18fd972b",
+        "filename": "tests/unit/test_refactored_schema_validation.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1009347
+      },
+      "writtenOn": "2017-11-10T04:48:30Z",
+      "side": 1,
+      "message": "Building off my previous comment, this can be moved to _test_validate_region and just pass in the yaml file name.",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 48
+      },
+      "revId": "220b84a5d6f0215c628417266f74c59b64a5ea15",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3f090f5_1632d251",
         "filename": "tests/unit/test_schema_validation.py",
         "patchSetId": 12
