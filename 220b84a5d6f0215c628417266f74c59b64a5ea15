@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3f090f5_1632d251",
+        "filename": "tests/unit/test_schema_validation.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1009347
+      },
+      "writtenOn": "2017-11-10T04:45:01Z",
+      "side": 1,
+      "message": "All but one of these tests use the exact same code with variants on a couple yaml files. This entire test file could be shortened down to just each test case calling a function that does what is copy/pasted multiple times here.\n\nAn example of what each test case could call:\n\ndef _verify_schema_validation(input, schema_name):\n    input_file \u003d input_files.join(input)\n    schema_dir \u003d pkg_resources.resource_filename(\n        \u0027drydock_provisioner\u0027, \u0027schemas\u0027)\n    schema_filename \u003d os.path.join(schema_dir, \n        schema_file)\n    # replace schema.yaml with the schema you want to test\n    schema_file \u003d open(schema_filename, \u0027r\u0027)\n\n    schema \u003d yaml.safe_load(schema_file)\n\n    # replace data.yaml with the example you want to try to validate\n    instance_file \u003d open(str(input_file), \u0027r\u0027)\n    instance \u003d yaml.safe_load(instance_file)\n    jsonschema.validate(instance[\u0027spec\u0027], schema[\u0027data\u0027])",
+      "revId": "220b84a5d6f0215c628417266f74c59b64a5ea15",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e43c9c8_a07fc005",
+        "filename": "tests/unit/test_schema_validation.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1009347
+      },
+      "writtenOn": "2017-11-10T04:45:01Z",
+      "side": 1,
+      "message": "why?",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 118
+      },
+      "revId": "220b84a5d6f0215c628417266f74c59b64a5ea15",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
