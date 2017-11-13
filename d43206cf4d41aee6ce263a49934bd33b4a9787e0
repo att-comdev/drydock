@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6dfb32d_267d4943",
+        "filename": "drydock_provisioner/control/bootaction.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1011940
+      },
+      "writtenOn": "2017-11-13T18:41:31Z",
+      "side": 1,
+      "message": "Ideally this would not have case concerns - is the source of this field inconsistent such that it can\u0027t be just the correct values? \n\nMaybe (nit level):\nWould a regex pattern be better here? \n^([Ss]uccess|[Ff]ailure)$\nor similar? \nSeems strange to me to say that these 4 values are enumerated acceptable values with their own meaning, when in fact it\u0027s just handling  case sensitivity?",
+      "revId": "d43206cf4d41aee6ce263a49934bd33b4a9787e0",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f18272e_e7127b49",
+        "filename": "drydock_provisioner/orchestrator/actions/orchestrator.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1011940
+      },
+      "writtenOn": "2017-11-13T18:41:31Z",
+      "side": 1,
+      "message": "Making an assumption that timeout is a timedelta - of \"n\" minutes.  Not a particular time in the future.\nShouldn\u0027t this be: \nrunning_time \u003d datetime.utcnow() - poll_start ?\nI think this will almost certainly be larger than the timeout after one run as-is.",
+      "revId": "d43206cf4d41aee6ce263a49934bd33b4a9787e0",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e27f45ab_92a5acbd",
+        "filename": "drydock_provisioner/orchestrator/orchestrator.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1011940
+      },
+      "writtenOn": "2017-11-13T18:41:31Z",
+      "side": 1,
+      "message": "so, a binary ulid?  not base_32? or is it always binary?  I\u0027m confused by the comments in other modules probably more than this is a problem.",
+      "revId": "d43206cf4d41aee6ce263a49934bd33b4a9787e0",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d5695d1_79d45a96",
+        "filename": "drydock_provisioner/statemgmt/state.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1011940
+      },
+      "writtenOn": "2017-11-13T18:41:31Z",
+      "side": 1,
+      "message": "Base 32?",
+      "range": {
+        "startLine": 499,
+        "startChar": 29,
+        "endLine": 499,
+        "endChar": 34
+      },
+      "revId": "d43206cf4d41aee6ce263a49934bd33b4a9787e0",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dcdba16_238f9832",
+        "filename": "drydock_provisioner/statemgmt/state.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1011940
+      },
+      "writtenOn": "2017-11-13T18:41:31Z",
+      "side": 1,
+      "message": "changed explicitly to 32 byte or maybe base 32 above. Here it is string?",
+      "range": {
+        "startLine": 523,
+        "startChar": 26,
+        "endLine": 523,
+        "endChar": 33
+      },
+      "revId": "d43206cf4d41aee6ce263a49934bd33b4a9787e0",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa84d317_2d9f0f3a",
+        "filename": "drydock_provisioner/statemgmt/state.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1011940
+      },
+      "writtenOn": "2017-11-13T18:41:31Z",
+      "side": 1,
+      "message": "s",
+      "range": {
+        "startLine": 524,
+        "startChar": 41,
+        "endLine": 524,
+        "endChar": 46
+      },
+      "revId": "d43206cf4d41aee6ce263a49934bd33b4a9787e0",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
