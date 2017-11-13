@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "eb55a347_111cdbb5",
+        "filename": "tests/unit/test_schema_validation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1012248
+      },
+      "writtenOn": "2017-11-13T16:51:16Z",
+      "side": 1,
+      "message": "Thanks, I have made changes to my tests.",
+      "parentUuid": "35acfefb_c5bcb807",
+      "revId": "5705a1541f896c6a5f4784fe8e363527645b191a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b97d5aea_24798730",
         "filename": "tests/unit/test_schema_validation.py",
         "patchSetId": 7
@@ -30,6 +48,30 @@
       "writtenOn": "2017-11-03T13:51:47Z",
       "side": 1,
       "message": "Though I am sure this is PEP8 compliant, this is hard to read. Consider putting 36-39 on one line (minus to comment)",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 21
+      },
+      "revId": "5705a1541f896c6a5f4784fe8e363527645b191a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4921901_45569200",
+        "filename": "tests/unit/test_schema_validation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1012248
+      },
+      "writtenOn": "2017-11-13T16:51:16Z",
+      "side": 1,
+      "message": "Thanks, I\u0027m still working on figuring out what PEP8 complains about.",
+      "parentUuid": "b97d5aea_24798730",
       "range": {
         "startLine": 37,
         "startChar": 20,
