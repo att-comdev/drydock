@@ -16,6 +16,24 @@
       "revId": "d43206cf4d41aee6ce263a49934bd33b4a9787e0",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c404725d_5b24b4c5",
+        "filename": "tests/unit/test_refactored_schema_validation.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1012248
+      },
+      "writtenOn": "2017-11-13T22:48:35Z",
+      "side": 0,
+      "message": "Thanks Bryan, good catch. I changed it to test_schema_validation.py",
+      "parentUuid": "bd726469_f9ff14a7",
+      "revId": "d43206cf4d41aee6ce263a49934bd33b4a9787e0",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
