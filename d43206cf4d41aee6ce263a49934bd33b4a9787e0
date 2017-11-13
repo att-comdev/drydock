@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd726469_f9ff14a7",
+        "filename": "tests/unit/test_refactored_schema_validation.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1011940
+      },
+      "writtenOn": "2017-11-13T18:56:37Z",
+      "side": 0,
+      "message": "I see no reason to name this \"refactored\" since there\u0027s not a non-refactored one to compare it with... left behind artifact of doing the refactor I assume?",
+      "revId": "d43206cf4d41aee6ce263a49934bd33b4a9787e0",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
