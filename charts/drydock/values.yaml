@@ -220,6 +220,9 @@ database:
 
 # Settings for drydock.conf
 conf:
+  uwsgi:
+    threads: 1
+    workers: 1
   drydock:
     logging:
       log_level: 'DEBUG'
