@@ -43,6 +43,10 @@ spec:
                 secretKeyRef:
                   name: 'maas-api-key'
                   key: 'token'
+            - name: 'DRYDOCK_API_WORKERS'
+              value: {{ .Values.conf.uwsgi.workers | default 1 | quote }}
+            - name: 'DRYDOCK_API_THREADS'
+              value: {{ .Values.conf.uwsgi.threads | default 1 | quote }}
           image: {{ .Values.images.tags.drydock }}
           imagePullPolicy: {{ .Values.images.pull_policy }}
 {{ tuple $envAll $envAll.Values.pod.resources.api | include "helm-toolkit.snippets.kubernetes_resources" | indent 10 }}
