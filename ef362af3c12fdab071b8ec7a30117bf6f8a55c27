@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e83fd1b9_85a61f73",
+        "filename": "tests/start_postgres.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-11-20T00:30:24Z",
+      "side": 1,
+      "message": "WS",
+      "range": {
+        "startLine": 10,
+        "startChar": 84,
+        "endLine": 10,
+        "endChar": 85
+      },
+      "revId": "ef362af3c12fdab071b8ec7a30117bf6f8a55c27",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
