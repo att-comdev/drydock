@@ -20,6 +20,11 @@ HTK_REPO=${HTK_REPO:-"https://github.com/openstack/openstack-helm"}
 HTK_PATH=${HTK_PATH:-""}
 DEP_UP_LIST=${DEP_UP_LIST:-"drydock"}
 
+if [[ ! -z $(echo $http_proxy) ]]
+then
+  export no_proxy=$no_proxy,127.0.0.1
+fi
+
 set -x
 
 function helm_serve {
