@@ -81,6 +81,30 @@
       "revId": "f4dba218ac8e467d0c27b2d330ffe3774f4712b2",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5b9db19_b7476d86",
+        "filename": "drydock_provisioner/config.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-11-22T21:06:35Z",
+      "side": 1,
+      "message": "Gotcha, makes sense",
+      "parentUuid": "7874659e_39124ddb",
+      "range": {
+        "startLine": 181,
+        "startChar": 11,
+        "endLine": 181,
+        "endChar": 26
+      },
+      "revId": "f4dba218ac8e467d0c27b2d330ffe3774f4712b2",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
