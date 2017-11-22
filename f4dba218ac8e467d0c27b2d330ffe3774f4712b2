@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ba2b05bf_bd351ada",
+        "filename": "drydock_provisioner/config.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-11-22T17:21:54Z",
+      "side": 1,
+      "message": "Will add in the next revision.",
+      "parentUuid": "ebbdc91a_7fb2a275",
+      "revId": "f4dba218ac8e467d0c27b2d330ffe3774f4712b2",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31ffd0dc_bb7853a7",
         "filename": "drydock_provisioner/config.py",
         "patchSetId": 21
@@ -30,6 +48,30 @@
       "writtenOn": "2017-11-22T17:05:45Z",
       "side": 1,
       "message": "I take it there\u0027s a valid use case for us to avoid keystone authentication?",
+      "range": {
+        "startLine": 181,
+        "startChar": 11,
+        "endLine": 181,
+        "endChar": 26
+      },
+      "revId": "f4dba218ac8e467d0c27b2d330ffe3774f4712b2",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7874659e_39124ddb",
+        "filename": "drydock_provisioner/config.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-11-22T17:21:54Z",
+      "side": 1,
+      "message": "When I load the API in unit tests w/o having a configuration file then oslo_config/keystoneauth1 seems to complain about missing values.",
+      "parentUuid": "31ffd0dc_bb7853a7",
       "range": {
         "startLine": 181,
         "startChar": 11,
