@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebbdc91a_7fb2a275",
+        "filename": "drydock_provisioner/config.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-11-22T17:05:45Z",
+      "side": 1,
+      "message": "Would be helpful to have a help here so we know what this is for.",
+      "revId": "f4dba218ac8e467d0c27b2d330ffe3774f4712b2",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31ffd0dc_bb7853a7",
+        "filename": "drydock_provisioner/config.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-11-22T17:05:45Z",
+      "side": 1,
+      "message": "I take it there\u0027s a valid use case for us to avoid keystone authentication?",
+      "range": {
+        "startLine": 181,
+        "startChar": 11,
+        "endLine": 181,
+        "endChar": 26
+      },
+      "revId": "f4dba218ac8e467d0c27b2d330ffe3774f4712b2",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
