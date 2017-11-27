@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 """Business Logic Validation"""
+import collections
 
 import drydock_provisioner.objects.fields as hd_fields
 
@@ -59,13 +60,34 @@ class Validator():
 
         return message_list
 
-    # TODO: (sh8121att) actually implement validation logic
     @classmethod
-    def no_outside_IPs_check(cls, site_design):
+    def unique_network_check(cls, site_design):
+        """
+        Ensures that each network name appears at most once
+        in a NetworkLink 'allowed_networks' list
+        """
+
         message_list = []
-        message_list.append(TaskStatusMessage(msg='No outside Ip', error=False, ctx_type='NA', ctx='NA'))
+        network_link_list = site_design.fields.get('network_links')
+    
+        # TODO: this is not a real list need to convert
+        for network_link in network_link_list:
+            allowed_network_list = network_link.fields.get('allowed_network')
+            # creates list names with count
+            name_count = collections.Counter(allowed_network_list)
+            # will give back a list of duplicated network names
+            duplicated_names = [i for i in name_count if name_count[i] > 1]
+
+            if duplicated_names is not None:
+                for name in duplicated_names:
+                    msg = 'Unique Network: %s duplicated on network link %s' % (name, network_link.fields.get('name'))
+                    message_list.append(TaskStatusMessage(msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+        error_msg = [m for m in message_list if m.error]
+        if len(error_msg) == 0:
+            message_list.append(TaskStatusMessage(msg='Unique Network', error=False, ctx_type='NA', ctx='NA'))
 
         return message_list
 
 
-rule_set = [Validator.no_duplicate_IPs_check, Validator.no_outside_IPs_check]
+rule_set = [Validator.unique_network_check]
