@@ -255,7 +255,7 @@ data:
       sdb:
         volume_group: 'failure'
 ########################################
-# FAILS HERE: log_vg is unassigned 
+# FAILS HERE: log_vg is unassigned
     volume_groups:
       log_vg:
         logical_volumes:
