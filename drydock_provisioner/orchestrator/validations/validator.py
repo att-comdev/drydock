@@ -12,6 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 """Business Logic Validation"""
+import collections
+
 import drydock_provisioner.objects.fields as hd_fields
 
 from drydock_provisioner.objects.task import TaskStatus
@@ -207,9 +209,39 @@ class Validator():
             message_list.append(TaskStatusMessage(msg='Storage Partitioning', error=False, ctx_type='NA', ctx='NA'))
         return message_list
 
+    @classmethod
+    def unique_network_check(cls, site_design):
+        """
+        Ensures that each network name appears at most once
+        in a NetworkLink 'allowed_networks' list
+        """
+
+        message_list = []
+        site_design = site_design.obj_to_simple()
+        network_link_list = site_design.get('network_links', [])
+
+        for network_link in network_link_list:
+            allowed_network_list = network_link.get('allowed_networks', [])
+            # creates list names with count
+            name_count = collections.Counter(allowed_network_list)
+            # will give back a list of duplicated network names
+            duplicated_names = [i for i in name_count if name_count[i] > 1]
+
+            if duplicated_names:
+                for name in duplicated_names:
+                    msg = ('Unique Network Error: Allowed network '
+                           '%s duplicated on ' % name + ''
+                           'network link %s' % network_link.get('name'))
+                    message_list.append(TaskStatusMessage(msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+        if not message_list:
+            message_list.append(TaskStatusMessage(msg='Unique Network', error=False, ctx_type='NA', ctx='NA'))
+        return message_list
+
 
 rule_set = [
     Validator.rational_network_bond,
     Validator.network_trunking_rational,
     Validator.storage_partitioning,
+    Validator.unique_network_check,
 ]
