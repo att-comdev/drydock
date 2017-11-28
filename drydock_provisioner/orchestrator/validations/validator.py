@@ -67,5 +67,87 @@ class Validator():
 
         return message_list
 
+    @classmethod
+    def rational_network_bond(cls, site_design):
+        """
+        Ensures that NetworkLink 'bonding' is rational
+        """
+        message_list = []
+        site_design = site_design.obj_to_simple()
 
-rule_set = [Validator.no_duplicate_IPs_check, Validator.no_outside_IPs_check]
+        network_link_list = site_design.get('network_links')
+
+        for network_link in network_link_list:
+            bonding_mode = network_link.get('bonding_mode')
+
+            if bonding_mode == 'disabled':
+                # check to make sure nothing else is specified
+                if (network_link.get('bonding_peer_rate') is not None or
+                    network_link.get('bonding_xmit_hash') is not None or
+                    network_link.get('bonding_mon_rate') is not None or
+                    network_link.get('bonding_up_delay') is not None or
+                        network_link.get('bonding_down_delay') is not None):
+
+                    msg = 'Rational NetworkLink Bonding Error: If bonding mode'
+                    msg += ' is disabled no other bond option can be specified,'
+                    msg += ' on NetworkLink %s' % network_link.get('name')
+
+                    message_list.append(
+                        TaskStatusMessage(
+                            msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+            elif bonding_mode == '802.3ad':
+
+                # check if up_delay and down_delay are >= mon_rate
+                mon_rate = network_link.get('bonding_mon_rate')
+                if network_link.get('bonding_up_delay') < mon_rate:
+                    msg = 'Rational NetworkLink Bonding Error: Up delay is less'
+                    msg += ' than mon rate on NetworkLink %s' % (
+                        network_link.get('name'))
+
+                    message_list.append(
+                        TaskStatusMessage(
+                            msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+                if network_link.get('bonding_down_delay') < mon_rate:
+                    msg = 'Rational NetworkLink Bonding Error: Down delay is '
+                    msg += 'less than mon rate on NetworkLink %s' % (
+                        network_link.get('name'))
+
+                    message_list.append(
+                        TaskStatusMessage(
+                            msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+            elif bonding_mode == 'active-backup' or bonding_mode == 'balanced-rr':
+                # make sure hash and peer_rate are NOT defined
+                if network_link.get('bonding_xmit_hash') is not None:
+                    msg = 'Rational NetworkLink Bonding Error: Hash cannot be '
+                    msg += 'defined if bond mode is %s, on NetworkLink %s' % (
+                        bonding_mode, network_link.get('name'))
+
+                    message_list.append(
+                        TaskStatusMessage(
+                            msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+                if network_link.get('bonding_peer_rate') is not None:
+                    msg = 'Rational NetworkLink Bonding Error: Peer rate cannot'
+                    msg += 'be defined if bond mode is %s, on NetworkLink %s' % (
+                        bonding_mode, network_link.get('name'))
+
+                    message_list.append(
+                        TaskStatusMessage(
+                            msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+        error_msg = [m for m in message_list if m.error]
+        if len(error_msg) == 0:
+            message_list.append(
+                TaskStatusMessage(
+                    msg='Rational NetworkLink Bonding', error=False,
+                        ctx_type='NA', ctx='NA'))
+
+        return message_list
+
+
+rule_set = [Validator.no_duplicate_IPs_check,
+            Validator.no_outside_IPs_check,
+            Validator.rational_network_bond]
