@@ -51,21 +51,84 @@ class Validator():
 
         return result_status
 
-    # TODO: (sh8121att) actually implement validation logic
     @classmethod
-    def no_duplicate_IPs_check(cls, site_design):
+    def rational_network_bond(cls, site_design):
+        """
+        Ensures that NetworkLink 'bonding' is rational
+        """
         message_list = []
-        message_list.append(TaskStatusMessage(msg='Unique Ip', error=False, ctx_type='NA', ctx='NA'))
+        site_design = site_design.obj_to_simple()
+
+        baremetal_nodes = site_design.get('baremetal_nodes', [])
+
+        for baremetal_node in baremetal_nodes:
+            bonding_mode = baremetal_node.get('bonding_mode')
+
+            if bonding_mode == 'disabled':
+                # check to make sure nothing else is specified
+                if (baremetal_node.get('bonding_peer_rate') is not None or
+                    baremetal_node.get('bonding_xmit_hash') is not None or
+                    baremetal_node.get('bonding_mon_rate') is not None or
+                    baremetal_node.get('bonding_up_delay') is not None or
+                        baremetal_node.get('bonding_down_delay') is not None):
+
+                    msg = 'Network Link Bonding Error: If bonding mode'
+                    msg += ' is disabled no other bond option can be specified,'
+                    msg += ' on BaremetalNode %s' % baremetal_node.get('name')
+
+                    message_list.append(
+                        TaskStatusMessage(
+                            msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+            elif bonding_mode == '802.3ad':
+
+                # check if up_delay and down_delay are >= mon_rate
+                mon_rate = baremetal_node.get('bonding_mon_rate')
+                if baremetal_node.get('bonding_up_delay') < mon_rate:
+                    msg = 'Network Link Bonding Error: Up delay is less'
+                    msg += ' than mon rate on BaremetalNode %s' % (
+                        baremetal_node.get('name'))
+
+                    message_list.append(
+                        TaskStatusMessage(
+                            msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+                if baremetal_node.get('bonding_down_delay') < mon_rate:
+                    msg = 'Network Link Bonding Error: Down delay is '
+                    msg += 'less than mon rate on BaremetalNode %s' % (
+                        baremetal_node.get('name'))
+
+                    message_list.append(
+                        TaskStatusMessage(
+                            msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+            elif bonding_mode == 'active-backup' or bonding_mode == 'balanced-rr':
+                # make sure hash and peer_rate are NOT defined
+                if baremetal_node.get('bonding_xmit_hash') is not None:
+                    msg = 'Network Link Bonding Error: Hash cannot be '
+                    msg += 'defined if bond mode is %s, on BaremetalNode %s' % (
+                        bonding_mode, baremetal_node.get('name'))
+
+                    message_list.append(
+                        TaskStatusMessage(
+                            msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+                if baremetal_node.get('bonding_peer_rate') is not None:
+                    msg = 'Network Link Bonding Error: Peer rate cannot'
+                    msg += 'be defined if bond mode is %s, on BaremetalNode %s' % (
+                        bonding_mode, baremetal_node.get('name'))
+
+                    message_list.append(
+                        TaskStatusMessage(
+                            msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+        if len(message_list) == 0:
+            message_list.append(
+                TaskStatusMessage(
+                    msg='Network Link Bonding', error=False,
+                        ctx_type='NA', ctx='NA'))
 
         return message_list
 
-    # TODO: (sh8121att) actually implement validation logic
-    @classmethod
-    def no_outside_IPs_check(cls, site_design):
-        message_list = []
-        message_list.append(TaskStatusMessage(msg='No outside Ip', error=False, ctx_type='NA', ctx='NA'))
 
-        return message_list
-
-
-rule_set = [Validator.no_duplicate_IPs_check, Validator.no_outside_IPs_check]
+rule_set = [Validator.rational_network_bond, ]
