@@ -22,7 +22,7 @@ class TestDesignValidator(object):
     def test_validate_design(self, input_files, setup):
         """Test the basic validation engine."""
 
-        input_file = input_files.join("fullsite.yaml")
+        input_file = input_files.join("deckhand_fullsite.yaml")
 
         design_state = DrydockState()
         design_ref = "file://%s" % str(input_file)
@@ -37,6 +37,7 @@ class TestDesignValidator(object):
         response = val.validate_design(design_data)
 
         for msg in response.message_list:
+            print(msg.message)
             assert msg.error is False
         assert response.error_count == 0
         assert response.status == hd_fields.ValidationResult.Success
