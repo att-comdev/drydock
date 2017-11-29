@@ -22,7 +22,7 @@ class TestDesignValidator(object):
     def test_validate_design(self, input_files, setup):
         """Test the basic validation engine."""
 
-        input_file = input_files.join("fullsite.yaml")
+        input_file = input_files.join("deckhand_fullsite.yaml")
 
         design_state = DrydockState()
         design_ref = "file://%s" % str(input_file)

@@ -358,6 +358,63 @@ class Validator():
             message_list.append(TaskStatusMessage(msg='Storage Sizing', error=False, ctx_type='NA', ctx='NA'))
         return message_list
 
+    @classmethod
+    def boot_storage_rational(cls, site_design):
+        """
+        Ensures that root volume is defined and is at least 20GB and that boot volume is at least 1 GB
+        """
+        message_list = []
+        site_design = site_design.obj_to_simple()
+
+        baremetal_node_list = site_design.get('baremetal_nodes', [])
+
+        root_set = False
+        boot_set = False
+
+        for baremetal_node in baremetal_node_list:
+            storage_devices_list = baremetal_node.get('storage_devices', [])
+
+            for storage_device in storage_devices_list:
+                partitions_list = storage_device.get('partitions', [])
+
+                for host_partition in partitions_list:
+                    if host_partition.get('name') == 'root':
+                        root_set = True
+                        size = host_partition.get('size')
+                        size = size.split('g')
+                        # if there is no g then not in GB, if size[0] < 20: error
+                        if len(size) is not 2 or int(size[0]) < 20:
+                            msg = ('Boot Storage Error: Root volume must be > 20GB; on BaremetalNode'
+                                   ' %s' % baremetal_node.get('name'))
+                            message_list.append(TaskStatusMessage(msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+                    # check make sure root has been defined and boot volume > 1GB
+                    if root_set and host_partition.get('name') == 'boot':
+                        boot_set = True
+                        size = host_partition.get('size')
+                        size = size.split('g')
+                        if len(size) is not 2 or int(size[0]) < 1:
+                            msg = ('Boot Storage Error: Boot volume must be > 1GB; on BaremetalNode'
+                                   ' %s' % baremetal_node.get('name'))
+                            message_list.append(TaskStatusMessage(msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+            # This must be set
+            if not root_set:
+                msg = ('Boot Storage Error: Root volume has to be set and must be > 20GB; on BaremetalNode '
+                       '%s' % baremetal_node.get('name'))
+                message_list.append(TaskStatusMessage(msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+            # This must be set if root is set
+            if root_set and not boot_set:
+                msg = ('Boot Storage Error: Boot volume has to be set and must be > 1GB when a root volume is set; on '
+                       'BaremetelNode %s.' % baremetal_node.get('name'))
+                message_list.append(TaskStatusMessage(msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+        if not message_list:
+            message_list.append(TaskStatusMessage(msg='Boot Storage', error=False, ctx_type='NA', ctx='NA'))
+
+        return message_list
+
 
 rule_set = [
     Validator.rational_network_bond,
@@ -366,4 +423,5 @@ rule_set = [
     Validator.unique_network_check,
     Validator.mtu_rational,
     Validator.storage_sizing,
+    Validator.boot_storage_rational,
 ]
