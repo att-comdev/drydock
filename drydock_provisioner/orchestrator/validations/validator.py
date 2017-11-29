@@ -12,12 +12,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 """Business Logic Validation"""
+import re
 
 import drydock_provisioner.objects.fields as hd_fields
+import drydock_provisioner.error as errors
 
-from drydock_provisioner.objects.task import TaskStatus
-from drydock_provisioner.objects.task import TaskStatusMessage
-
+from drydock_provisioner.objects.task import TaskStatus, TaskStatusMessage
 
 class Validator():
     def validate_design(self, site_design, result_status=None):
@@ -397,6 +397,69 @@ class Validator():
             message_list.append(
                 TaskStatusMessage(
                     msg=msg, error=False, ctx_type='NA', ctx='NA'))
+
+        return message_list
+
+    @classmethod
+    def boot_storage_rational(cls, site_design):
+        """
+        Ensures that root volume is defined and is at least 20GB and that boot volume is at least 1 GB
+        """
+        message_list = []
+        site_design = site_design.obj_to_simple()
+
+        baremetal_node_list = site_design.get('baremetal_nodes', [])
+
+        for baremetal_node in baremetal_node_list:
+            storage_devices_list = baremetal_node.get('storage_devices', [])
+
+            root_set = False
+
+            for storage_device in storage_devices_list:
+                partitions_list = storage_device.get('partitions', [])
+
+                for host_partition in partitions_list:
+                    if host_partition.get('name') == 'root':
+                        root_set = True
+                        size = host_partition.get('size')
+                        try:
+                            cal_size = simple_bytes(size)
+                        except errors.InvalidSizeFormat as e:
+                            msg = ('Boot Storage Error: Root volume has an invalid size format on BaremetalNode'
+                                   '%s.' % baremetal_node.get('name'))
+                            message_list.append(TaskStatusMessage(msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+                        # check if size < 20GB which = 20000000000 bytes
+                        if cal_size < 20000000000:
+                            msg = ('Boot Storage Error: Root volume must be > 20GB; on BaremetalNode'
+                                   ' %s' % baremetal_node.get('name'))
+                            message_list.append(TaskStatusMessage(msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+                    # check make sure root has been defined and boot volume > 1GB
+                    if root_set and host_partition.get('name') == 'boot':
+                        size = host_partition.get('size')
+
+                        try:
+                            cal_size = simple_bytes(size)
+                        except errors.InvalidSizeFormat as e:
+                            msg = ('Boot Storage Error: Boot volume has an invalid size format on BaremetalNode'
+                                   '%s.' % baremetal_node.get('name'))
+                            message_list.append(TaskStatusMessage(msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+                        # check if size < 1GB which = 1000000000 bytes
+                        if cal_size < 1000000000:
+                            msg = ('Boot Storage Error: Boot volume must be > 1GB; on BaremetalNode'
+                                   ' %s' % baremetal_node.get('name'))
+                            message_list.append(TaskStatusMessage(msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+            # This must be set
+            if not root_set:
+                msg = ('Boot Storage Error: Root volume has to be set and must be > 20GB; on BaremetalNode '
+                       '%s' % baremetal_node.get('name'))
+                message_list.append(TaskStatusMessage(msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+        if not message_list:
+            message_list.append(TaskStatusMessage(msg='Boot Storage', error=False, ctx_type='NA', ctx='NA'))
         return message_list
 
 
@@ -407,4 +470,35 @@ rule_set = [
     Validator.unique_network_check,
     Validator.mtu_rational,
     Validator.storage_sizing,
+    Validator.no_duplicate_IPs_check,
+    Validator.boot_storage_rational,
 ]
+
+def simple_bytes(size_str=None):
+    """
+    Calculate the size in bytes of a size_str.
+
+    #m or #M or #mb or #MB = # * 1024 * 1024
+    #g or #G or #gb or #GB = # * 1024 * 1024 * 1024
+    #t or #T or #tb or #TB = # * 1024 * 1024 * 1024 * 1024
+
+    :param size_str: A string representing the desired size
+    :return size: The calculated size in bytes
+    """
+    pattern = '(\d+)([mMbBgGtT]{1,2})'
+    regex = re.compile(pattern)
+    match = regex.match(size_str)
+
+    if not match:
+        raise errors.InvalidSizeFormat("Invalid size string format: %s" % size_str)
+
+    base_size = int(match.group(1))
+
+    if match.group(2) in ['m', 'M', 'mb', 'MB']:
+        computed_size = base_size * (1000 * 1000)
+    elif match.group(2) in ['g', 'G', 'gb', 'GB']:
+        computed_size = base_size * (1000 * 1000 * 1000)
+    elif match.group(2) in ['t', 'T', 'tb', 'TB']:
+        computed_size = base_size * (1000 * 1000 * 1000 * 1000)
+
+    return computed_size
