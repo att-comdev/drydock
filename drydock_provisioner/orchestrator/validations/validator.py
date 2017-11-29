@@ -51,21 +51,54 @@ class Validator():
 
         return result_status
 
-    # TODO: (sh8121att) actually implement validation logic
     @classmethod
-    def no_duplicate_IPs_check(cls, site_design):
+    def network_trucking_rational(cls, site_design):
+        """
+        Ensures that Network Trunking is Rational
+        """
+
         message_list = []
-        message_list.append(TaskStatusMessage(msg='Unique Ip', error=False, ctx_type='NA', ctx='NA'))
+        site_design = site_design.obj_to_simple()
+
+        network_link_list = site_design.get('network_links')
+
+        for network_link in network_link_list:
+
+            # if allowed networks > 1 trunking must be enabled
+            allowed_networks = network_link.get('allowed_networks')
+
+            if (len(allowed_networks) > 1 and network_link.get('trunk_mode') ==
+                    hd_fields.NetworkLinkTrunkingMode.Disabled):
+
+                msg = "Rational Network Trunking Error: It there is more "
+                msg += "than 1 allowed network, trunking mode must be"
+                msg += " enabled; on NetworkLink %s" % network_link.get('name')
+
+                message_list.append(
+                    TaskStatusMessage(
+                        msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+            # trunking mode is disabled, default_network must be defined
+            if (network_link.get('trunk_mode') ==
+                hd_fields.NetworkLinkTrunkingMode.Disabled and
+                    network_link.get('native_network') is None):
+
+                msg = "Rational Network Trunking Error: Trunking mode is"
+                msg += "disabled, a trunking default_network must be defined; "
+                msg += "on NetworkLink %s" % network_link.get('name')
+
+                message_list.append(
+                    TaskStatusMessage(
+                        msg=msg, error=True, ctx_type='NA', ctx='NA'))
+
+        error_msg = [m for m in message_list if m.error]
+        if len(error_msg) == 0:
+            message_list.append(
+                TaskStatusMessage(
+                    msg='Rational Network Trunking', error=False,
+                        ctx_type='NA', ctx='NA'))
 
         return message_list
 
-    # TODO: (sh8121att) actually implement validation logic
-    @classmethod
-    def no_outside_IPs_check(cls, site_design):
-        message_list = []
-        message_list.append(TaskStatusMessage(msg='No outside Ip', error=False, ctx_type='NA', ctx='NA'))
 
-        return message_list
-
-
-rule_set = [Validator.no_duplicate_IPs_check, Validator.no_outside_IPs_check]
+rule_set = [Validator.network_trucking_rational, ]
