@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04d2ba6d_e68487a3",
+        "filename": "drydock_provisioner/control/validation.py",
+        "patchSetId": 27
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1011940
+      },
+      "writtenOn": "2017-11-29T03:37:31Z",
+      "side": 1,
+      "message": "By returning this as an error, the response ends up getting buried in a layer instead of being the desired \"status\" style response.  This is from the base class:\n\n   \n```\n    def return_error(self, resp, status_code, message\u003d\"\", retry\u003dFalse):\n        resp.body \u003d json.dumps({\n            \u0027type\u0027: \u0027error\u0027,\n            \u0027message\u0027: message,\n            \u0027retry\u0027: retry\n        })\nresp.status \u003d status_code\n```\n\nAs seen here, the response ends up putting the full status message inside of the \u0027message\u0027 element.\n\nWhile this is probably good for most \"errors\", it breaks the contract of the validations: https://github.com/att-comdev/ucp-integration/blob/master/docs/api-conventions.md#status-responses\n\nSo, I think this needs to probably treat the validation failure condition much like a success condition so as to return the expected format.",
+      "revId": "9e5eab3a0f74c67c3bfae46a6968ba6c2f58f3a8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
