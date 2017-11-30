@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfa18dd1_08691bb2",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-11-30T21:54:43Z",
+      "side": 1,
+      "message": "Should this end in .yaml?",
+      "range": {
+        "startLine": 32,
+        "startChar": 57,
+        "endLine": 32,
+        "endChar": 62
+      },
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5d071cd_1818baa1",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-11-30T21:54:43Z",
+      "side": 1,
+      "message": ":returns:",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10168c19_8e54e693",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-11-30T21:54:43Z",
+      "side": 1,
+      "message": "Need space after period",
+      "range": {
+        "startLine": 56,
+        "startChar": 36,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "301f507c_8ace310e",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-11-30T21:54:43Z",
+      "side": 1,
+      "message": "yielded",
+      "range": {
+        "startLine": 57,
+        "startChar": 49,
+        "endLine": 57,
+        "endChar": 55
+      },
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0109bfd6_bd921c33",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-11-30T21:54:43Z",
+      "side": 1,
+      "message": "I take it here it\u0027s wrapped in ValueError and not below (L134, for example) because this is the first thing called?",
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d105037_ba9d45d6",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-11-30T21:54:43Z",
+      "side": 1,
+      "message": "This logic can be simplified via filters passed in to Deckhand. You can call GET /api/v1.0/revisions/{revision_id}/rendered-documents?schema\u003ddrydock",
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d3b4975_bc6b5c33",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-11-30T21:54:43Z",
+      "side": 1,
+      "message": "ctx \u003d d.get(\u0027metadata\u0027, {}).get(\u0027name\u0027)\n\nI don\u0027t think it\u0027s necessary to do this much validation though as all these attributes are mandatory Deckhand-side and will fail there if not provided.",
+      "range": {
+        "startLine": 111,
+        "startChar": 24,
+        "endLine": 111,
+        "endChar": 59
+      },
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db2d1218_9568693c",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-11-30T21:54:43Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 121,
+        "startChar": 24,
+        "endLine": 121,
+        "endChar": 59
+      },
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d60d4a4_4a9eccd2",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-11-30T21:54:43Z",
+      "side": 1,
+      "message": "[]",
+      "range": {
+        "startLine": 167,
+        "startChar": 67,
+        "endLine": 167,
+        "endChar": 71
+      },
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b686c6f_22a748a0",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-11-30T21:54:43Z",
+      "side": 1,
+      "message": "Can just be:\n\n    model.location \u003d copy.deepcopy(location)",
+      "range": {
+        "startLine": 230,
+        "startChar": 8,
+        "endLine": 233,
+        "endChar": 33
+      },
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ead44b7d_57df4baf",
+        "filename": "drydock_provisioner/statemgmt/design/resolver.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-11-30T21:54:43Z",
+      "side": 1,
+      "message": "You can\u0027t use `__class__` here?",
+      "range": {
+        "startLine": 49,
+        "startChar": 31,
+        "endLine": 49,
+        "endChar": 49
+      },
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "810deddc_23d5cf50",
+        "filename": "drydock_provisioner/statemgmt/design/resolver.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-11-30T21:54:43Z",
+      "side": 1,
+      "message": "Maybe better to make this 200-level?",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 35
+      },
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
