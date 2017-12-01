@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "56fcd9cb_145bb149",
+        "filename": "drydock_provisioner/schemas/baremetalNode.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-01T16:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "199fcea2_6131139c",
+      "revId": "cc30ba06ab74303a457e0a75becf4193ab39648a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a38da53_ee5121d4",
         "filename": "tests/yaml_samples/fullsite_networks.yaml",
         "patchSetId": 8
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "33eb17e3_fc6e6a37",
+        "filename": "tests/yaml_samples/fullsite_networks.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-01T16:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a38da53_ee5121d4",
+      "range": {
+        "startLine": 117,
+        "startChar": 98,
+        "endLine": 117,
+        "endChar": 100
+      },
+      "revId": "cc30ba06ab74303a457e0a75becf4193ab39648a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4013f9f_27f39881",
         "filename": "tests/yaml_samples/fullsite_networks.yaml",
         "patchSetId": 8
@@ -53,6 +95,24 @@
       "writtenOn": "2017-11-30T16:35:14Z",
       "side": 1,
       "message": "I think this comment is meant to go with the \"allocation\" key that is being removed.",
+      "revId": "cc30ba06ab74303a457e0a75becf4193ab39648a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d320937_2a4b95b5",
+        "filename": "tests/yaml_samples/fullsite_networks.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-01T16:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4013f9f_27f39881",
       "revId": "cc30ba06ab74303a457e0a75becf4193ab39648a",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
