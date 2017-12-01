@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe61b0d2_cae8edbc",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-01T21:49:38Z",
+      "side": 1,
+      "message": "It\u0027s safer to do:\n\n    with open(...) as file:\n       try:\n           for schema in yaml.safe_load_all(f):\n                ...\n       except yaml.YAMLError:\n\nThat, or wrap this thing in:\n\n    for schema_file in os.listdir(schema_dir):\n        try:\n            f \u003d open(...)\n            ...\n        finally:\n            f.close()",
+      "range": {
+        "startLine": 623,
+        "startChar": 16,
+        "endLine": 623,
+        "endChar": 64
+      },
+      "revId": "f368aa9fc0bd3eb1f2922cba4967441eb69df189",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
