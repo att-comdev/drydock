@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9d9b472e_6d483a66",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-01T17:34:09Z",
+      "side": 1,
+      "message": "Fixed, though all of the logging stuff is going to be refactored in the very near future.",
+      "parentUuid": "dfa18dd1_08691bb2",
+      "range": {
+        "startLine": 32,
+        "startChar": 57,
+        "endLine": 32,
+        "endChar": 62
+      },
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5d071cd_1818baa1",
         "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-30T21:54:43Z",
       "side": 1,
       "message": ":returns:",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bf38e24_61012ad9",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-01T17:34:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5d071cd_1818baa1",
       "range": {
         "startLine": 44,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "18c3f2c5_fbeb2ae4",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-01T17:34:09Z",
+      "side": 1,
+      "message": "The space is a namespace separator, not a end of sentence.",
+      "parentUuid": "10168c19_8e54e693",
+      "range": {
+        "startLine": 56,
+        "startChar": 36,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "301f507c_8ace310e",
         "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
         "patchSetId": 11
@@ -82,6 +154,30 @@
       "writtenOn": "2017-11-30T21:54:43Z",
       "side": 1,
       "message": "yielded",
+      "range": {
+        "startLine": 57,
+        "startChar": 49,
+        "endLine": 57,
+        "endChar": 55
+      },
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91bdbf69_7a2bf8a2",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-01T17:34:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "301f507c_8ace310e",
       "range": {
         "startLine": 57,
         "startChar": 49,
@@ -111,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "786e961b_4e35f365",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-01T17:34:09Z",
+      "side": 1,
+      "message": "correct, it is expected that if the split doesn\u0027t throw an Exception here, the splits downstream of this method will work.",
+      "parentUuid": "0109bfd6_bd921c33",
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d105037_ba9d45d6",
         "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
         "patchSetId": 11
@@ -128,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "3c6bd073_1eff6a5c",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-01T17:34:09Z",
+      "side": 1,
+      "message": "Once there is a deckhand api client that allows me to pass the base URL provided by the API call and then apply filters and other optional operations, I\u0027ll switch to that method. For now, I don\u0027t care to embed deckhand API URL munging into Drydock.",
+      "parentUuid": "3d105037_ba9d45d6",
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d3b4975_bc6b5c33",
         "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
         "patchSetId": 11
@@ -139,6 +271,30 @@
       "writtenOn": "2017-11-30T21:54:43Z",
       "side": 1,
       "message": "ctx \u003d d.get(\u0027metadata\u0027, {}).get(\u0027name\u0027)\n\nI don\u0027t think it\u0027s necessary to do this much validation though as all these attributes are mandatory Deckhand-side and will fail there if not provided.",
+      "range": {
+        "startLine": 111,
+        "startChar": 24,
+        "endLine": 111,
+        "endChar": 59
+      },
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22766543_5c8a745b",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-01T17:34:09Z",
+      "side": 1,
+      "message": "Probably not strictly needed, but since it is already in place I don\u0027t see a need to remove it.",
+      "parentUuid": "1d3b4975_bc6b5c33",
       "range": {
         "startLine": 111,
         "startChar": 24,
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "7485df62_8baa7b91",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-01T17:34:09Z",
+      "side": 1,
+      "message": "Same",
+      "parentUuid": "db2d1218_9568693c",
+      "range": {
+        "startLine": 121,
+        "startChar": 24,
+        "endLine": 121,
+        "endChar": 59
+      },
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d60d4a4_4a9eccd2",
         "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
         "patchSetId": 11
@@ -185,6 +365,30 @@
       "writtenOn": "2017-11-30T21:54:43Z",
       "side": 1,
       "message": "[]",
+      "range": {
+        "startLine": 167,
+        "startChar": 67,
+        "endLine": 167,
+        "endChar": 71
+      },
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0314b6bb_f3fa51b1",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-01T17:34:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d60d4a4_4a9eccd2",
       "range": {
         "startLine": 167,
         "startChar": 67,
@@ -220,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "5e275cf7_d3796b89",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-01T17:34:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b686c6f_22a748a0",
+      "range": {
+        "startLine": 230,
+        "startChar": 8,
+        "endLine": 233,
+        "endChar": 33
+      },
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ead44b7d_57df4baf",
         "filename": "drydock_provisioner/statemgmt/design/resolver.py",
         "patchSetId": 11
@@ -243,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "171a7af1_a4cfb76c",
+        "filename": "drydock_provisioner/statemgmt/design/resolver.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-01T17:34:09Z",
+      "side": 1,
+      "message": "I\u0027m working from several Google results on this, but because the class is not fully defined when the dictionary is defined below I needed to do some magic to get the methods bound to the class definition at run-time. This may not be the best way, but this is what I got to work.",
+      "parentUuid": "ead44b7d_57df4baf",
+      "range": {
+        "startLine": 49,
+        "startChar": 31,
+        "endLine": 49,
+        "endChar": 49
+      },
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "810deddc_23d5cf50",
         "filename": "drydock_provisioner/statemgmt/design/resolver.py",
         "patchSetId": 11
@@ -254,6 +506,30 @@
       "writtenOn": "2017-11-30T21:54:43Z",
       "side": 1,
       "message": "Maybe better to make this 200-level?",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 35
+      },
+      "revId": "00a0377f5c329a4872498d74b0e2b92d95acb662",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4d6f7e0_26a6eb05",
+        "filename": "drydock_provisioner/statemgmt/design/resolver.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-01T17:34:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "810deddc_23d5cf50",
       "range": {
         "startLine": 103,
         "startChar": 8,
