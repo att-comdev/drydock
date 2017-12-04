@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "866bf3dd_c905108c",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-04T21:03:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3478d36b_12c84ffa",
+      "range": {
+        "startLine": 66,
+        "startChar": 54,
+        "endLine": 66,
+        "endChar": 71
+      },
+      "revId": "77697264f8424b59d4e33e255e27691b65808c42",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb41c209_c1652d24",
         "filename": "drydock_provisioner/orchestrator/validations/validator.py",
         "patchSetId": 3
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "994ab155_649e7d93",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-04T21:03:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dba61e8_826676e0",
+      "range": {
+        "startLine": 75,
+        "startChar": 20,
+        "endLine": 78,
+        "endChar": 60
+      },
+      "revId": "77697264f8424b59d4e33e255e27691b65808c42",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0fc28e7_ffb3438b",
         "filename": "drydock_provisioner/orchestrator/validations/validator.py",
         "patchSetId": 3
@@ -82,6 +130,30 @@
       "writtenOn": "2017-12-04T20:01:14Z",
       "side": 1,
       "message": "If you combine L82 and L85 you produce:\n\n    if volume_group is not None and partitions_list is not None:\n\nWhich is identical to L74, which is a contradiction, as L79 produces an error.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 51
+      },
+      "revId": "77697264f8424b59d4e33e255e27691b65808c42",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b585de9_d8898081",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-04T21:03:43Z",
+      "side": 1,
+      "message": "So L47 checks if both or neither is defined, which produces an error.\n\nIf a volume group is defined for a \"storage_device\" then it is added to a list for a later check on L104.\n\nL100 checks for a volume_group in a \"partition\" which is different then the check on L82, which was for a storage device.\nI\u0027ll update the names to ease the confusion.",
+      "parentUuid": "c0fc28e7_ffb3438b",
       "range": {
         "startLine": 82,
         "startChar": 0,
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "180d3319_b73e3be1",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-04T21:03:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09dc53c6_04f17308",
+      "range": {
+        "startLine": 91,
+        "startChar": 28,
+        "endLine": 92,
+        "endChar": 87
+      },
+      "revId": "77697264f8424b59d4e33e255e27691b65808c42",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5910b87b_79aa41c9",
         "filename": "drydock_provisioner/orchestrator/validations/validator.py",
         "patchSetId": 3
@@ -128,6 +224,30 @@
       "writtenOn": "2017-12-04T20:01:14Z",
       "side": 1,
       "message": "Redundant: this is already true given L82.",
+      "range": {
+        "startLine": 100,
+        "startChar": 28,
+        "endLine": 100,
+        "endChar": 56
+      },
+      "revId": "77697264f8424b59d4e33e255e27691b65808c42",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea1aa3e6_948d1d66",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-04T21:03:43Z",
+      "side": 1,
+      "message": "This is a check for a partition volume group not a storage device volume group. I\u0027ve updated the names to ease confusion.",
+      "parentUuid": "5910b87b_79aa41c9",
       "range": {
         "startLine": 100,
         "startChar": 28,
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "987d2e45_d1d03790",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-04T21:03:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a5a58a5_1d86c7be",
+      "range": {
+        "startLine": 104,
+        "startChar": 47,
+        "endLine": 104,
+        "endChar": 62
+      },
+      "revId": "77697264f8424b59d4e33e255e27691b65808c42",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59fea830_79cf5e4f",
         "filename": "drydock_provisioner/orchestrator/validations/validator.py",
         "patchSetId": 3
@@ -174,6 +318,30 @@
       "writtenOn": "2017-12-04T20:01:14Z",
       "side": 1,
       "message": "Can be re-expressed more succinctly as:\n\n    if message_list:\n        ...",
+      "range": {
+        "startLine": 114,
+        "startChar": 11,
+        "endLine": 114,
+        "endChar": 34
+      },
+      "revId": "77697264f8424b59d4e33e255e27691b65808c42",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ef705ce_019b9d29",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-04T21:03:43Z",
+      "side": 1,
+      "message": "Since I only want to add a success message if no error messages are added, I need to make sure no other messages have been added because those would be error messages",
+      "parentUuid": "59fea830_79cf5e4f",
       "range": {
         "startLine": 114,
         "startChar": 11,
