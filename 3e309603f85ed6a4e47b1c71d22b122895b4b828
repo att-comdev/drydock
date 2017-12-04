@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "785c3ad0_425b36e3",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-04T20:29:15Z",
+      "side": 1,
+      "message": "duplicated_names",
+      "range": {
+        "startLine": 73,
+        "startChar": 15,
+        "endLine": 73,
+        "endChar": 40
+      },
+      "revId": "3e309603f85ed6a4e47b1c71d22b122895b4b828",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53929254_594d58d7",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-04T20:29:15Z",
+      "side": 1,
+      "message": "nit: Can be done in 1 expression.",
+      "range": {
+        "startLine": 75,
+        "startChar": 20,
+        "endLine": 77,
+        "endChar": 71
+      },
+      "revId": "3e309603f85ed6a4e47b1c71d22b122895b4b828",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7f8c0c4_27908e7c",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-04T20:29:15Z",
+      "side": 1,
+      "message": "not error_msg",
+      "range": {
+        "startLine": 83,
+        "startChar": 11,
+        "endLine": 83,
+        "endChar": 30
+      },
+      "revId": "3e309603f85ed6a4e47b1c71d22b122895b4b828",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "831d2ebf_e900f908",
+        "filename": "tests/unit/test_validation_rule_unique_network.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-04T20:29:15Z",
+      "side": 1,
+      "message": "Looking at the code for Validator.unqiue_network_check:\n\n    @classmethod\n    def unique_network_check(cls, site_design):\n        message_list \u003d []\n        site_design \u003d site_design.obj_to_simple()\n        network_link_list \u003d site_design.get(\u0027network_links\u0027, [])\n\n        for network_link in network_link_list:\n            allowed_network_list \u003d network_link.get(\u0027allowed_networks\u0027, [])\n\nYou can achieve the same amount of testing using a lot less logic and LOCs. Just define site_design using the attributes you need for your function work:\n\n    test_site_design \u003d mock.Mock()\n    test_site_design.obj_to_simple.return_value \u003d [{\n        \u0027network_links\u0027: {\n            \u0027allowed_networks\u0027: [\n                ...\n            ]\n        }]\n    }\n    message_list \u003d Validator.unique_network_check(test_site_design)\n    ...",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 79
+      },
+      "revId": "3e309603f85ed6a4e47b1c71d22b122895b4b828",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1fddfddc_1a3dcce1",
+        "filename": "tests/yaml_samples/invalid_unique_network.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-04T20:29:15Z",
+      "side": 1,
+      "message": "Is it really necessary for the test input to be 500 lines of code?",
+      "revId": "3e309603f85ed6a4e47b1c71d22b122895b4b828",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
