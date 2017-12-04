@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d00e7176_505f69ef",
+        "filename": "drydock_provisioner/control/validation.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-04T16:41:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f7b4dd8_faa60668",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 57
+      },
+      "revId": "83001a63590424a76a1e3d9b6d4daf70ae944463",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1457992a_e17baff7",
         "filename": "drydock_provisioner/control/validation.py",
         "patchSetId": 29
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-04T15:49:39Z",
       "side": 1,
       "message": "This is not a good pattern to use. Don\u0027t raise an exception and then catch it below. Instead, just instead do (on L57):\n\njson_data \u003d self.req_json(req)\nif json_data is None:\n    resp.status \u003d falcon.HTTP_400\n    self.error(req.context, err_message)\n    return self.return_error(resp, falcon.HTTP_400, err_message)\n\nAnd the same thing on L62.",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 12
+      },
+      "revId": "83001a63590424a76a1e3d9b6d4daf70ae944463",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b6ea96a_8e5592f9",
+        "filename": "drydock_provisioner/control/validation.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-04T16:41:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1457992a_e17baff7",
       "range": {
         "startLine": 54,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "12f42577_c43f3c62",
+        "filename": "drydock_provisioner/control/validation.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-04T16:41:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b18c6b3_8631f54a",
+      "range": {
+        "startLine": 57,
+        "startChar": 43,
+        "endLine": 57,
+        "endChar": 57
+      },
+      "revId": "83001a63590424a76a1e3d9b6d4daf70ae944463",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c5631f0_f307fd84",
         "filename": "drydock_provisioner/control/validation.py",
         "patchSetId": 29
@@ -82,6 +154,30 @@
       "writtenOn": "2017-12-04T15:49:39Z",
       "side": 1,
       "message": "This can be simplified to:\n\n    if not design_ref:\n        raise errors.InvalidFormat(\u0027The \"href\" key must be provided in the request body.\u0027)",
+      "range": {
+        "startLine": 61,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 52
+      },
+      "revId": "83001a63590424a76a1e3d9b6d4daf70ae944463",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5ec5af6_6c3a7aee",
+        "filename": "drydock_provisioner/control/validation.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-04T16:41:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c5631f0_f307fd84",
       "range": {
         "startLine": 61,
         "startChar": 12,
