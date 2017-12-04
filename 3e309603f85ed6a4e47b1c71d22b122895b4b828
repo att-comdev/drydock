@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e05891cf_ede296c1",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-04T21:32:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "785c3ad0_425b36e3",
+      "range": {
+        "startLine": 73,
+        "startChar": 15,
+        "endLine": 73,
+        "endChar": 40
+      },
+      "revId": "3e309603f85ed6a4e47b1c71d22b122895b4b828",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53929254_594d58d7",
         "filename": "drydock_provisioner/orchestrator/validations/validator.py",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "089fc6b5_ed6a6090",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-04T21:32:28Z",
+      "side": 1,
+      "message": "Done: I will update these on all of my ps\u0027s",
+      "parentUuid": "53929254_594d58d7",
+      "range": {
+        "startLine": 75,
+        "startChar": 20,
+        "endLine": 77,
+        "endChar": 71
+      },
+      "revId": "3e309603f85ed6a4e47b1c71d22b122895b4b828",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7f8c0c4_27908e7c",
         "filename": "drydock_provisioner/orchestrator/validations/validator.py",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2017-12-04T20:29:15Z",
       "side": 1,
       "message": "not error_msg",
+      "range": {
+        "startLine": 83,
+        "startChar": 11,
+        "endLine": 83,
+        "endChar": 30
+      },
+      "revId": "3e309603f85ed6a4e47b1c71d22b122895b4b828",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6aecc3db_6c58321e",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-04T21:32:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7f8c0c4_27908e7c",
       "range": {
         "startLine": 83,
         "startChar": 11,
