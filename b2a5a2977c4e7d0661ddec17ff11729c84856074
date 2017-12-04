@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebf9aa0b_bd0f9373",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1011948
+      },
+      "writtenOn": "2017-12-04T15:47:44Z",
+      "side": 1,
+      "message": "Where did we get the 20 Min size for the default partition. I see blogs that recommend that, but is that complying with some AT\u0026T standard ?",
+      "range": {
+        "startLine": 92,
+        "startChar": 28,
+        "endLine": 97,
+        "endChar": 86
+      },
+      "revId": "b2a5a2977c4e7d0661ddec17ff11729c84856074",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e25bdba_1d56feba",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1011948
+      },
+      "writtenOn": "2017-12-04T15:47:44Z",
+      "side": 1,
+      "message": "Why greater than 1 GB. This says https://help.ubuntu.com/community/DiskSpace for boot partition, 1 GB is a recommended MAX",
+      "range": {
+        "startLine": 99,
+        "startChar": 26,
+        "endLine": 102,
+        "endChar": 39
+      },
+      "revId": "b2a5a2977c4e7d0661ddec17ff11729c84856074",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
