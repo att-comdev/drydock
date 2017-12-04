@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "3cfb6930_3d5f27f2",
+        "filename": "tests/unit/test_validation_rule_unique_network.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-04T21:29:49Z",
+      "side": 1,
+      "message": "I prefer keeping the data in a YAML file as it is easier in my mind to validate the YAML samples match production-like data.",
+      "parentUuid": "831d2ebf_e900f908",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 79
+      },
+      "revId": "3e309603f85ed6a4e47b1c71d22b122895b4b828",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fddfddc_1a3dcce1",
         "filename": "tests/yaml_samples/invalid_unique_network.yaml",
         "patchSetId": 4
@@ -105,6 +129,24 @@
       "writtenOn": "2017-12-04T20:29:15Z",
       "side": 1,
       "message": "Is it really necessary for the test input to be 500 lines of code?",
+      "revId": "3e309603f85ed6a4e47b1c71d22b122895b4b828",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4940ac4_7d7dd483",
+        "filename": "tests/yaml_samples/invalid_unique_network.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-04T21:29:49Z",
+      "side": 1,
+      "message": "Over time we\u0027ll probably make the YAML samples more efficient and re-used across all the unit tests. But as of now I asked they create YAML files for each unit test so there is less of a chance of stepping on other unit tests\u0027 toes. The size of these YAML files is low on my list of optimizations.",
+      "parentUuid": "1fddfddc_1a3dcce1",
       "revId": "3e309603f85ed6a4e47b1c71d22b122895b4b828",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
