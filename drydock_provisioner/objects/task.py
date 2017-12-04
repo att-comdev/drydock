@@ -277,23 +277,32 @@ class Task(object):
             else:
                 self.logger.debug("Skipping subtask due to action filter.")
 
-    def align_result(self, action_filter=None):
+    def align_result(self, action_filter=None, reset_status=True):
         """Align the result of this task with the combined results of all the subtasks.
 
+        If this task has a retry counter > 0, then failure or partial_success results
+        of a subtask are only counted if the subtask retry counter is equivalent to this
+        task.
+
         :param action_filter: string action name to filter subtasks on
+        :param reset_status: Whether to reset the result status of this task before aligning
         """
+        if reset_status:
+            self.result.status = hd_fields.ActionResult.Incomplete
         for st in self.statemgr.get_complete_subtasks(self.task_id):
             if action_filter is None or (action_filter is not None
                                          and st.action == action_filter):
+                self.logger.debug(
+                    "Collecting result status from subtask %s." % str(st.task_id))
                 if st.get_result() in [
                         hd_fields.ActionResult.Success,
                         hd_fields.ActionResult.PartialSuccess
                 ]:
                     self.success()
-                if st.get_result() in [
+                if (st.get_result() in [
                         hd_fields.ActionResult.Failure,
                         hd_fields.ActionResult.PartialSuccess
-                ]:
+                ] and (self.retry == 0 or (self.retry == st.retry))):
                     self.failure()
             else:
                 self.logger.debug("Skipping subtask due to action filter.")
