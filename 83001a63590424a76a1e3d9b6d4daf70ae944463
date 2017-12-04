@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f7b4dd8_faa60668",
+        "filename": "drydock_provisioner/control/validation.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-04T15:49:39Z",
+      "side": 1,
+      "message": "It looks like this was copied from: https://github.com/att-comdev/drydock/blob/d12ef71f9f85830d047c571fb309455d7358fc27/drydock_provisioner/control/tasks.py#L39\n\nRather, this should be its own distinct name. That is because you want different levels of access for different endpoints.\n\nMaybe something like: \u0027physical_provisioner:validate_design\u0027?",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 57
+      },
+      "revId": "83001a63590424a76a1e3d9b6d4daf70ae944463",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1457992a_e17baff7",
+        "filename": "drydock_provisioner/control/validation.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-04T15:49:39Z",
+      "side": 1,
+      "message": "This is not a good pattern to use. Don\u0027t raise an exception and then catch it below. Instead, just instead do (on L57):\n\njson_data \u003d self.req_json(req)\nif json_data is None:\n    resp.status \u003d falcon.HTTP_400\n    self.error(req.context, err_message)\n    return self.return_error(resp, falcon.HTTP_400, err_message)\n\nAnd the same thing on L62.",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 12
+      },
+      "revId": "83001a63590424a76a1e3d9b6d4daf70ae944463",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b18c6b3_8631f54a",
+        "filename": "drydock_provisioner/control/validation.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-04T15:49:39Z",
+      "side": 1,
+      "message": "nit: May you provide a more descriptive error message, e.g. \u0027Request body must not be empty for validation.\u0027",
+      "range": {
+        "startLine": 57,
+        "startChar": 43,
+        "endLine": 57,
+        "endChar": 57
+      },
+      "revId": "83001a63590424a76a1e3d9b6d4daf70ae944463",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c5631f0_f307fd84",
+        "filename": "drydock_provisioner/control/validation.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-04T15:49:39Z",
+      "side": 1,
+      "message": "This can be simplified to:\n\n    if not design_ref:\n        raise errors.InvalidFormat(\u0027The \"href\" key must be provided in the request body.\u0027)",
+      "range": {
+        "startLine": 61,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 52
+      },
+      "revId": "83001a63590424a76a1e3d9b6d4daf70ae944463",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
