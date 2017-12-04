@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "341b562f_84ec5062",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-04T21:51:23Z",
+      "side": 1,
+      "message": "This is not AT\u0026T specific code, but agreed that we can look to make this configurable in a future PS.",
+      "parentUuid": "ebf9aa0b_bd0f9373",
+      "range": {
+        "startLine": 92,
+        "startChar": 28,
+        "endLine": 97,
+        "endChar": 86
+      },
+      "revId": "b2a5a2977c4e7d0661ddec17ff11729c84856074",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e25bdba_1d56feba",
         "filename": "drydock_provisioner/orchestrator/validations/validator.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-04T15:47:44Z",
       "side": 1,
       "message": "Why greater than 1 GB. This says https://help.ubuntu.com/community/DiskSpace for boot partition, 1 GB is a recommended MAX",
+      "range": {
+        "startLine": 99,
+        "startChar": 26,
+        "endLine": 102,
+        "endChar": 39
+      },
+      "revId": "b2a5a2977c4e7d0661ddec17ff11729c84856074",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4c493e5_88efb00b",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-04T21:51:23Z",
+      "side": 1,
+      "message": "My experience is that with the way apt updates and clean kernel images, it is very easy to fill up /boot as apt keeps several old revisions of the kernel. Again, we can make this configurable in a future PS, but I think 1GB is safe.",
+      "parentUuid": "5e25bdba_1d56feba",
       "range": {
         "startLine": 99,
         "startChar": 26,
