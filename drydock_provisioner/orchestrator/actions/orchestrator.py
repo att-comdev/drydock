@@ -366,10 +366,6 @@ class PrepareNodes(BaseAction):
         self.task.set_status(hd_fields.TaskStatus.Running)
         self.task.save()
 
-        # NOTE(sh8121att) Should we attempt to interrogate the node via Node
-        # Driver to see if it is in a deployed state before we
-        # start rebooting? Or do we just leverage
-        # Drydock internal state via site build data (when implemented)?
         node_driver = self.orchestrator.enabled_drivers['node']
 
         if node_driver is None:
@@ -388,8 +384,46 @@ class PrepareNodes(BaseAction):
         design_status, site_design = self.orchestrator.get_effective_site(
             self.task.design_ref)
 
+        task_futures = dict()
+
+        node_check_task = self.orchestrator.create_task(
+            design_ref=self.task.design_ref,
+            action=hd_fields.OrchestratorAction.IdentifyNode,
+            node_filter=self.task.node_filter)
+        self.task.register_subtask(node_check_task)
+
+        self.logger.info(
+            "Starting check task %s before rebooting nodes" %
+            (node_check_task.get_id()))
+
+        task_futures.update(
+            self._parallelize_subtasks(node_driver.execute_task,
+                                       [node_check_task.get_id()]))
+        self._collect_subtask_futures(
+            task_futures,
+            timeout=(config.config_mgr.conf.timeouts.drydock_timeout * 60))
+
+        node_check_task = self.state_manager.get_task(
+            node_check_task.get_id())
+        node_check_task.bubble_results()
+
+        # Build the node_filter from the failures of the node_check_task
+        # as these are the nodes that are unknown to the node provisioner
+        # and are likely save to be rebooted
+
         target_nodes = self.orchestrator.process_node_filter(
-            self.task.node_filter, site_design)
+            node_check_task.node_filter_from_failures(), site_design)
+
+        # And log the nodes that were found so they can be addressed
+
+        for n in node_check_task.result.successes:
+            self.logger.debug(
+                "Found node %s in provisioner, skipping OOB management." % (n))
+            self.task.add_status_msg(
+                msg="Node found in provisioner, skipping OOB management",
+                error=False,
+                ctx=n,
+                ctx_type='node')
 
         oob_type_partition = {}
 
@@ -699,6 +733,7 @@ class DeployNodes(BaseAction):
                         action=hd_fields.OrchestratorAction.DeployNode,
                         node_filter=node_platform_task.
                         node_filter_from_successes())
+                    self.task.register_subtask(node_deploy_task)
 
                 self.logger.info(
                     "Starting node driver task %s to deploy nodes." %
@@ -730,9 +765,9 @@ class DeployNodes(BaseAction):
             action = BootactionReport(node_bootaction_task, self.orchestrator,
                                       self.state_manager)
             action.start()
+            self.task.align_result(
+                action_filter=hd_fields.OrchestratorAction.BootactionReport)
 
-        self.task.align_result(
-            action_filter=hd_fields.OrchestratorAction.BootactionReport)
         self.task.set_status(hd_fields.TaskStatus.Complete)
         self.task.save()
         return
@@ -770,7 +805,7 @@ class BootactionReport(BaseAction):
                     break
             if still_running:
                 time.sleep(config.config_mgr.conf.poll_interval)
-                running_time = datetime.utcnow()
+                running_time = datetime.utcnow() - poll_start
 
         for n in nodelist:
             bas = self.state_manager.get_boot_actions_for_node(n)
