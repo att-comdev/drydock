@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3478d36b_12c84ffa",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-04T20:01:14Z",
+      "side": 1,
+      "message": "\u0027storage_devices\u0027, []",
+      "range": {
+        "startLine": 66,
+        "startChar": 54,
+        "endLine": 66,
+        "endChar": 71
+      },
+      "revId": "77697264f8424b59d4e33e255e27691b65808c42",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb41c209_c1652d24",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-04T20:01:14Z",
+      "side": 1,
+      "message": "This sort of thing is slightly easier to read if it\u0027s refactored to:\n\n    if all([partitions_list, volume_group]) or not any([partitions_list, volume_group]):\n        ...",
+      "range": {
+        "startLine": 73,
+        "startChar": 16,
+        "endLine": 74,
+        "endChar": 87
+      },
+      "revId": "77697264f8424b59d4e33e255e27691b65808c42",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9dba61e8_826676e0",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-04T20:01:14Z",
+      "side": 1,
+      "message": "I\u0027d suggest doing this in one expression:\n\n    msg \u003d (\u0027Storage Partitioning Error: Either a volume group \u0027\n           \u0027OR partitions must be defined for each storage \u0027\n           \u0027device; on BaremetalNode \"%s\"\u0027\n           % baremetal_node.get(\u0027name\u0027))",
+      "range": {
+        "startLine": 75,
+        "startChar": 20,
+        "endLine": 78,
+        "endChar": 60
+      },
+      "revId": "77697264f8424b59d4e33e255e27691b65808c42",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0fc28e7_ffb3438b",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-04T20:01:14Z",
+      "side": 1,
+      "message": "If you combine L82 and L85 you produce:\n\n    if volume_group is not None and partitions_list is not None:\n\nWhich is identical to L74, which is a contradiction, as L79 produces an error.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 51
+      },
+      "revId": "77697264f8424b59d4e33e255e27691b65808c42",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09dc53c6_04f17308",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-04T20:01:14Z",
+      "side": 1,
+      "message": "See comment above on L73.",
+      "range": {
+        "startLine": 91,
+        "startChar": 28,
+        "endLine": 92,
+        "endChar": 87
+      },
+      "revId": "77697264f8424b59d4e33e255e27691b65808c42",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5910b87b_79aa41c9",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-04T20:01:14Z",
+      "side": 1,
+      "message": "Redundant: this is already true given L82.",
+      "range": {
+        "startLine": 100,
+        "startChar": 28,
+        "endLine": 100,
+        "endChar": 56
+      },
+      "revId": "77697264f8424b59d4e33e255e27691b65808c42",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a5a58a5_1d86c7be",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-04T20:01:14Z",
+      "side": 1,
+      "message": "\u0027volume_groups\u0027, []",
+      "range": {
+        "startLine": 104,
+        "startChar": 47,
+        "endLine": 104,
+        "endChar": 62
+      },
+      "revId": "77697264f8424b59d4e33e255e27691b65808c42",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59fea830_79cf5e4f",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-04T20:01:14Z",
+      "side": 1,
+      "message": "Can be re-expressed more succinctly as:\n\n    if message_list:\n        ...",
+      "range": {
+        "startLine": 114,
+        "startChar": 11,
+        "endLine": 114,
+        "endChar": 34
+      },
+      "revId": "77697264f8424b59d4e33e255e27691b65808c42",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
