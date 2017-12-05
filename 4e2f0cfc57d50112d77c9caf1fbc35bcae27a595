@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "577cef26_c109b70d",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-05T16:34:00Z",
+      "side": 1,
+      "message": "If you prefer, this can be made more readable via:\n\n    if any([baremetal_node.get(x) for x in [\n           \u0027bonding_peer_rate\u0027, \u0027bonding_xmit_hash\u0027, \n           \u0027bonding_mon_rate\u0027, \u0027bonding_up_delay\u0027, \u0027bonding_down_delay\u0027]):",
+      "range": {
+        "startLine": 68,
+        "startChar": 19,
+        "endLine": 70,
+        "endChar": 69
+      },
+      "revId": "4e2f0cfc57d50112d77c9caf1fbc35bcae27a595",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0904a502_cc8ea0ad",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-05T16:34:00Z",
+      "side": 1,
+      "message": "mon_rate and bonding_up_delay may need default values. What if they\u0027e both None?",
+      "revId": "4e2f0cfc57d50112d77c9caf1fbc35bcae27a595",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2d0c064_1c22d02a",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-05T16:34:00Z",
+      "side": 1,
+      "message": "bonding_mode in [\u0027active-backup, \u0027balanced-rr\u0027]:",
+      "range": {
+        "startLine": 94,
+        "startChar": 16,
+        "endLine": 94,
+        "endChar": 82
+      },
+      "revId": "4e2f0cfc57d50112d77c9caf1fbc35bcae27a595",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
