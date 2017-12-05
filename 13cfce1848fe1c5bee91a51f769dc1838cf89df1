@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0db6a412_04ad45cb",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-05T16:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b49469e_a3509d7e",
+      "range": {
+        "startLine": 54,
+        "startChar": 16,
+        "endLine": 54,
+        "endChar": 24
+      },
+      "revId": "13cfce1848fe1c5bee91a51f769dc1838cf89df1",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e28e301f_d8ca3cdc",
         "filename": "drydock_provisioner/orchestrator/validations/validator.py",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-05T16:21:25Z",
       "side": 1,
       "message": "Is \u0027network_links\u0027 always provided? If not, this should be:\n\n    site_design.get(\u0027network_links\u0027, [])\n\nas the default for \u0027get\u0027 is None.",
+      "range": {
+        "startLine": 62,
+        "startChar": 44,
+        "endLine": 62,
+        "endChar": 59
+      },
+      "revId": "13cfce1848fe1c5bee91a51f769dc1838cf89df1",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "543ab1a4_3b09988a",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-05T16:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e28e301f_d8ca3cdc",
       "range": {
         "startLine": 62,
         "startChar": 44,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "aca3b1d9_b80026e3",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-05T16:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4ff42c3_f187e310",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 62
+      },
+      "revId": "13cfce1848fe1c5bee91a51f769dc1838cf89df1",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "903903fd_e67d966a",
         "filename": "drydock_provisioner/orchestrator/validations/validator.py",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2017-12-05T16:21:25Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 67,
+        "startChar": 48,
+        "endLine": 67,
+        "endChar": 66
+      },
+      "revId": "13cfce1848fe1c5bee91a51f769dc1838cf89df1",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7b9a65c_4f693bf2",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-05T16:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "903903fd_e67d966a",
       "range": {
         "startLine": 67,
         "startChar": 48,
@@ -111,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "a47a4224_3c672273",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-05T16:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c7c8a39_8aadbc95",
+      "revId": "13cfce1848fe1c5bee91a51f769dc1838cf89df1",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c76436a9_ba3d41b2",
         "filename": "drydock_provisioner/orchestrator/validations/validator.py",
         "patchSetId": 4
@@ -122,6 +236,30 @@
       "writtenOn": "2017-12-05T16:21:25Z",
       "side": 1,
       "message": "trunking",
+      "range": {
+        "startLine": 96,
+        "startChar": 22,
+        "endLine": 96,
+        "endChar": 30
+      },
+      "revId": "13cfce1848fe1c5bee91a51f769dc1838cf89df1",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d66c6d45_d8465e86",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-05T16:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c76436a9_ba3d41b2",
       "range": {
         "startLine": 96,
         "startChar": 22,
