@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "770e7c3a_ba47879b",
+        "filename": "tests/unit/test_validation_rule_unique_network.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-05T16:08:01Z",
+      "side": 1,
+      "message": "Yes, I\u0027ll add notes to the yaml files.",
+      "parentUuid": "11e913e4_bb6023a3",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 79
+      },
+      "revId": "3e309603f85ed6a4e47b1c71d22b122895b4b828",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fddfddc_1a3dcce1",
         "filename": "tests/yaml_samples/invalid_unique_network.yaml",
         "patchSetId": 4
