@@ -207,9 +207,47 @@ class Validator():
             message_list.append(TaskStatusMessage(msg='Storage Partitioning', error=False, ctx_type='NA', ctx='NA'))
         return message_list
 
+    @classmethod
+    def no_duplicate_IPs_check(cls, site_design):
+        found_ips = {}  # Dictionary Format - IP address: BaremetalNode name
+        message_list = []
+
+        site_design = site_design.obj_to_simple()
+        baremetal_nodes_list = site_design.get('baremetal_nodes')
+
+        if baremetal_nodes_list is None:
+            msg = 'No BaremetalNodes Found. Addressing Field may be missing.'
+            message_list.append(
+                TaskStatusMessage(
+                    msg=msg, error=False, ctx_type='NA', ctx='NA'))
+        else:
+            for node in baremetal_nodes_list:
+                addressing_list = node.get('addressing')
+
+                for ip_address in addressing_list:
+                    address = ip_address.get('address')
+                    node_name = node.get('name')
+
+                    if address in found_ips and address is not None:
+                        msg = 'Error! Duplicate IP Address Found: ' + address \
+                              + ' is in use by both ' + found_ips[address] + ' and ' + node_name + '.'
+                        message_list.append(
+                            TaskStatusMessage(
+                                msg=msg, error=True, ctx_type='NA', ctx='NA'))
+                    elif address is not None:
+                        found_ips[address] = node_name
+
+        if len(message_list) == 0:
+            msg = 'No Duplicate IP Addresses.'
+            message_list.append(
+                TaskStatusMessage(
+                    msg=msg, error=False, ctx_type='NA', ctx='NA'))
+        return message_list
+
 
 rule_set = [
     Validator.rational_network_bond,
     Validator.network_trunking_rational,
     Validator.storage_partitioning,
+    Validator.no_duplicate_IPs_check,
 ]
