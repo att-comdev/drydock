@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4401b4f7_376f65e4",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-12-07T15:10:05Z",
+      "side": 1,
+      "message": "This can probably be simplify to not load collections.Counter, likely an overkill since you don\u0027t care how many time it replicates, just that it duplicates.  Would something like this work?\n\n   seen \u003d set()\n   dup \u003d [x for x in allowed_network_list if x in seen or seen.add(x)]\n\n(^ not quite tested) Or something simply rely on the uniqueness of set?  I suspect it is probably a bit more efficient.",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 75
+      },
+      "revId": "46e857a898d12d6a25d7ff6b04f48b61f14ad408",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
