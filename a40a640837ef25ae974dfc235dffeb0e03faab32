@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f298312d_4758e7aa",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-07T18:14:48Z",
+      "side": 1,
+      "message": "Since this is O(n^2) when you have duplicates you\u0027ll produce the same error twice.\n\nExample:\n\n    compare \u003d {\n        \u0027foo\u0027: [\u0027a\u0027, \u0027b\u0027],\n        \u0027bar\u0027: [\u0027a\u0027, \u0027b\u0027]\n    }\n\nYou\u0027ll then emit 4 error messages, because \u0027foo\u0027 has duplicate network links with \u0027bar\u0027 and \u0027bar\u0027 has duplicate network links with \u0027foo\u0027. (You could actually just generate 2 error messages if you simply printed out duplicate_names directly, rather than iterating over it on L238).\n\nOne way to maybe avoid that is to initialize something like:\n\n    seen_errors \u003d []\n    ...\n    for network_link_name_2 in compare:\n        if network_link_name is not network_link_name_2 and sorted([network_link_name_1, network_link_name_2]) not in seen_errors:\n            if network_link_name is not network_link_name_2:\n                seen_errors.append(sorted([network_link_name_1, network_link_name_2]))",
+      "revId": "a40a640837ef25ae974dfc235dffeb0e03faab32",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
