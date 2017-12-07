@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "405604d3_43d6e0f7",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-07T17:17:28Z",
+      "side": 1,
+      "message": "I\u0027e updated the test to fix this.",
+      "parentUuid": "6283ef55_e0bb931d",
+      "revId": "46e857a898d12d6a25d7ff6b04f48b61f14ad408",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4401b4f7_376f65e4",
         "filename": "drydock_provisioner/orchestrator/validations/validator.py",
         "patchSetId": 7
@@ -54,6 +72,30 @@
       "side": 1,
       "message": "Not even sure  you would need a set since you are already checking for membership in the list comprehension.",
       "parentUuid": "4401b4f7_376f65e4",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 75
+      },
+      "revId": "46e857a898d12d6a25d7ff6b04f48b61f14ad408",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8008b8_fe3f2e3b",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-07T17:17:28Z",
+      "side": 1,
+      "message": "The test has changed so i ended up not needing a set or counter. Thanks",
+      "parentUuid": "80bb0e86_86196807",
       "range": {
         "startLine": 225,
         "startChar": 0,
