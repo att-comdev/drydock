@@ -22,6 +22,30 @@
       "revId": "2997b18e4c6d606be88a6a1a096925b083126398",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5c028af_a8531fba",
+        "filename": "tests/yaml_samples/invalid_storage_partitioning.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-07T14:26:19Z",
+      "side": 1,
+      "message": "I\u0027ll fix this in a different ps for another validation rule.",
+      "parentUuid": "f218b996_fa000480",
+      "range": {
+        "startLine": 258,
+        "startChar": 34,
+        "endLine": 258,
+        "endChar": 35
+      },
+      "revId": "2997b18e4c6d606be88a6a1a096925b083126398",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
