@@ -34,6 +34,24 @@
       "revId": "a40a640837ef25ae974dfc235dffeb0e03faab32",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78036409_a5383092",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-07T19:32:55Z",
+      "side": 1,
+      "message": "I would suggest something like below, but Felipe\u0027s works as well. Whatever is most clear to you.\n\nnet_ref \u003d dict()\n\nfor nl in network_links:\n  an \u003d nl.get(\u0027allowed_networks\u0027, [])\n  for n in an:\n    if n in net_ref:\n      net_ref[n].append(nl.get(\u0027name\u0027))\n    else:\n      net_ref[n]\u003d[nl.get(\u0027name\u0027)\n\nerr_nets \u003d [n for n in net_ref.keys() if len(net_ref[n]) \u003e 1]\n\nfor n in err_nets:\n  add_msg(\"Network %s found on multiple links: %s\" % (n, \",\".join(net_ref[n]))",
+      "parentUuid": "f298312d_4758e7aa",
+      "revId": "a40a640837ef25ae974dfc235dffeb0e03faab32",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
