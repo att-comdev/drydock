@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3219855b_75f58370",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-07T23:15:37Z",
+      "side": 1,
+      "message": "Would be nice to have a docstring here explaining what this validator does, kind of like what Krysta has been doing.",
+      "range": {
+        "startLine": 211,
+        "startChar": 8,
+        "endLine": 211,
+        "endChar": 25
+      },
+      "revId": "bcfeba4ef868e5f94a0d529b29d6ba91453d5f36",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f1fd5bb_edcfbf44",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-07T23:15:37Z",
+      "side": 1,
+      "message": "Better to provide [] as default value for these lists:\n\n    \u0027baremetal_nodes\u0027, []",
+      "range": {
+        "startLine": 216,
+        "startChar": 47,
+        "endLine": 216,
+        "endChar": 64
+      },
+      "revId": "bcfeba4ef868e5f94a0d529b29d6ba91453d5f36",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3549289e_c6b25669",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-07T23:15:37Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 217,
+        "startChar": 39,
+        "endLine": 217,
+        "endChar": 49
+      },
+      "revId": "bcfeba4ef868e5f94a0d529b29d6ba91453d5f36",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cc9bb4f_737fa5ef",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-07T23:15:37Z",
+      "side": 1,
+      "message": "not network_list",
+      "range": {
+        "startLine": 219,
+        "startChar": 11,
+        "endLine": 219,
+        "endChar": 31
+      },
+      "revId": "bcfeba4ef868e5f94a0d529b29d6ba91453d5f36",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9893eba8_51c8b398",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-07T23:15:37Z",
+      "side": 1,
+      "message": "Would be better to include the name of the actual key, as it appears to be \u0027networks\u0027 as opposed to \u0027NetworkList\u0027.",
+      "range": {
+        "startLine": 220,
+        "startChar": 22,
+        "endLine": 220,
+        "endChar": 33
+      },
+      "revId": "bcfeba4ef868e5f94a0d529b29d6ba91453d5f36",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01e9e41d_37362473",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-07T23:15:37Z",
+      "side": 1,
+      "message": "\u0027routes\u0027, []",
+      "range": {
+        "startLine": 228,
+        "startChar": 33,
+        "endLine": 228,
+        "endChar": 41
+      },
+      "revId": "bcfeba4ef868e5f94a0d529b29d6ba91453d5f36",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffb7eb04_1d8077fc",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-07T23:15:37Z",
+      "side": 1,
+      "message": "not routes",
+      "range": {
+        "startLine": 230,
+        "startChar": 18,
+        "endLine": 230,
+        "endChar": 31
+      },
+      "revId": "bcfeba4ef868e5f94a0d529b29d6ba91453d5f36",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dee705c6_73388539",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-07T23:15:37Z",
+      "side": 1,
+      "message": "Again, better to be a bit more descriptive so that people know that gateway is in a route, so something like \u0027No gateway found for route %s\u0027 % route",
+      "range": {
+        "startLine": 238,
+        "startChar": 34,
+        "endLine": 238,
+        "endChar": 53
+      },
+      "revId": "bcfeba4ef868e5f94a0d529b29d6ba91453d5f36",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84a872a9_2dd8c529",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-07T23:15:37Z",
+      "side": 1,
+      "message": "It\u0027s more readable to do:\n\n    msg \u003d (\u0027IP Locality Error: The gateway IP Address %s \u0027\n           \u0027gateway is not within the defined CIDR: %s of name %s.\u0027\n            % gateway, cidr, name)",
+      "range": {
+        "startLine": 246,
+        "startChar": 38,
+        "endLine": 247,
+        "endChar": 104
+      },
+      "revId": "bcfeba4ef868e5f94a0d529b29d6ba91453d5f36",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "289f56bd_f7788052",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-07T23:15:37Z",
+      "side": 1,
+      "message": "not baremetal_nodes_list",
+      "range": {
+        "startLine": 254,
+        "startChar": 11,
+        "endLine": 254,
+        "endChar": 39
+      },
+      "revId": "bcfeba4ef868e5f94a0d529b29d6ba91453d5f36",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13f8ffb1_b525b54b",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-07T23:15:37Z",
+      "side": 1,
+      "message": "Sorry if I misunderstand, but isn\u0027t the addressing field included below on L261? Why does an attribute contained within a baremetal object have to do with the list of baremetal objects being empty?",
+      "range": {
+        "startLine": 255,
+        "startChar": 44,
+        "endLine": 255,
+        "endChar": 54
+      },
+      "revId": "bcfeba4ef868e5f94a0d529b29d6ba91453d5f36",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "850f5588_03e834ee",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-07T23:15:37Z",
+      "side": 1,
+      "message": "\u0027addressing\u0027, []",
+      "range": {
+        "startLine": 261,
+        "startChar": 43,
+        "endLine": 261,
+        "endChar": 55
+      },
+      "revId": "bcfeba4ef868e5f94a0d529b29d6ba91453d5f36",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a37844b_6f8cf907",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-07T23:15:37Z",
+      "side": 1,
+      "message": "Better to avoid built-in variable names, maybe ip_type instead?",
+      "range": {
+        "startLine": 266,
+        "startChar": 20,
+        "endLine": 266,
+        "endChar": 24
+      },
+      "revId": "bcfeba4ef868e5f94a0d529b29d6ba91453d5f36",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b245aa37_878942f8",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-07T23:15:37Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 277,
+        "startChar": 32,
+        "endLine": 280,
+        "endChar": 74
+      },
+      "revId": "bcfeba4ef868e5f94a0d529b29d6ba91453d5f36",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13126a64_1d0e17c0",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-07T23:15:37Z",
+      "side": 1,
+      "message": "not message_list",
+      "range": {
+        "startLine": 284,
+        "startChar": 11,
+        "endLine": 284,
+        "endChar": 34
+      },
+      "revId": "bcfeba4ef868e5f94a0d529b29d6ba91453d5f36",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
