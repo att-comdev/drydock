@@ -16,6 +16,24 @@
       "revId": "a40a640837ef25ae974dfc235dffeb0e03faab32",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edc02e59_55a694d6",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-07T19:32:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f298312d_4758e7aa",
+      "revId": "a40a640837ef25ae974dfc235dffeb0e03faab32",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
