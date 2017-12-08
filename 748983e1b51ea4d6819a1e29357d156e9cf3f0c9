@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "89a6ea42_20c422c1",
+        "filename": "docs/source/topology.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-08T15:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe5f6222_081001f4",
+      "range": {
+        "startLine": 155,
+        "startChar": 61,
+        "endLine": 155,
+        "endChar": 66
+      },
+      "revId": "748983e1b51ea4d6819a1e29357d156e9cf3f0c9",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16810575_1285ea67",
         "filename": "drydock_provisioner/drivers/node/maasdriver/actions/node.py",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-08T05:43:37Z",
       "side": 1,
       "message": "Should this be \u0027subnet\u0027? Is the route not always a dict?",
+      "range": {
+        "startLine": 545,
+        "startChar": 19,
+        "endLine": 545,
+        "endChar": 25
+      },
+      "revId": "748983e1b51ea4d6819a1e29357d156e9cf3f0c9",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d21d398_9684b77a",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/actions/node.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-08T15:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16810575_1285ea67",
       "range": {
         "startLine": 545,
         "startChar": 19,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a50de9e7_1b48160f",
+        "filename": "drydock_provisioner/orchestrator/orchestrator.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-08T15:21:51Z",
+      "side": 1,
+      "message": "This doesn\u0027t work with oslo.versioned_objects because baremetal_nodes is not a python list, but some time of iterable list object. It can exist and be none. So I\u0027m not sure how this is an improvement as I\u0027d still have to check if it is None.",
+      "parentUuid": "8345e531_b15431c9",
+      "range": {
+        "startLine": 251,
+        "startChar": 21,
+        "endLine": 251,
+        "endChar": 64
+      },
+      "revId": "748983e1b51ea4d6819a1e29357d156e9cf3f0c9",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10472e10_1444f3b3",
         "filename": "drydock_provisioner/orchestrator/orchestrator.py",
         "patchSetId": 9
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "9f9241d0_396f2010",
+        "filename": "drydock_provisioner/orchestrator/orchestrator.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-08T15:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10472e10_1444f3b3",
+      "range": {
+        "startLine": 566,
+        "startChar": 23,
+        "endLine": 566,
+        "endChar": 69
+      },
+      "revId": "748983e1b51ea4d6819a1e29357d156e9cf3f0c9",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8418f4b_eb69a200",
         "filename": "tests/unit/test_render_routedomain.py",
         "patchSetId": 9
@@ -105,6 +201,24 @@
       "writtenOn": "2017-12-08T14:09:01Z",
       "side": 1,
       "message": "Not that it matters greatly here, but this name is kinda generic.",
+      "revId": "748983e1b51ea4d6819a1e29357d156e9cf3f0c9",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79b014de_aec27a2e",
+        "filename": "tests/unit/test_render_routedomain.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-08T15:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8418f4b_eb69a200",
       "revId": "748983e1b51ea4d6819a1e29357d156e9cf3f0c9",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
