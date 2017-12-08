@@ -58,6 +58,34 @@ class BaseAction(object):
 
         return task_futures
 
+    def _split_action(self):
+        """Start a parallel action for each node in scope.
+
+        Start a threaded instance of this action for each node in
+        scope of this action's task. A subtask will be created for each
+        action. Returns all a list of concurrent.futures managed
+        threads running the actions.
+
+        :returns: dictionary of subtask_id.bytes => Future instance
+        """
+        target_nodes = self.orchestrator.get_target_nodes(self.task)
+
+        if len(target_nodes) > 1:
+            self.logger.info("Found multiple target nodes in task %s, splitting..." % str(self.task.get_id()))
+            split_tasks = dict()
+
+            with concurrent.futures.ThreadPoolExecutor(max_workers=len(target_nodes)) as te:
+                for n in target_nodes:
+                    split_task = self.orchestrator.create_task(
+                        design_ref=self.task.design_ref,
+                        action=hd_fields.OrchestratorAction.PrepareNodes,
+                        node_filter=self.orchestrator.create_nodefilter_from_nodelist([n]))
+                    self.task.register_subtask(split_task)
+                    action = self.__class__(split_task, self.orchestrator, self.state_manager)
+                    split_tasks[split_task.bytes] = te.submit(action.start)
+
+            return split_tasks
+
     def _collect_subtask_futures(self, subtask_futures, timeout=300):
         """Collect Futures executing on subtasks or timeout.
 
@@ -386,240 +414,251 @@ class PrepareNodes(BaseAction):
 
         task_futures = dict()
 
-        node_check_task = self.orchestrator.create_task(
-            design_ref=self.task.design_ref,
-            action=hd_fields.OrchestratorAction.IdentifyNode,
-            node_filter=self.task.node_filter)
+        target_nodes = self.orchestrator.get_target_nodes(self.task)
 
-        self.logger.info(
-            "Starting check task %s before rebooting nodes" %
-            (node_check_task.get_id()))
-
-        task_futures.update(
-            self._parallelize_subtasks(node_driver.execute_task,
-                                       [node_check_task.get_id()]))
-        self._collect_subtask_futures(
-            task_futures,
-            timeout=(config.config_mgr.conf.timeouts.drydock_timeout * 60))
-
-        node_check_task = self.state_manager.get_task(
-            node_check_task.get_id())
-        node_check_task.bubble_results()
-
-        # Build the node_filter from the failures of the node_check_task
-        # as these are the nodes that are unknown to the node provisioner
-        # and are likely save to be rebooted
-
-        target_nodes = self.orchestrator.process_node_filter(
-            node_check_task.node_filter_from_failures(), site_design)
-
-        # And log the nodes that were found so they can be addressed
-
-        for n in node_check_task.result.successes:
-            self.logger.debug(
-                "Found node %s in provisioner, skipping OOB management." % (n))
-            self.task.add_status_msg(
-                msg="Node found in provisioner, skipping OOB management",
-                error=False,
-                ctx=n,
-                ctx_type='node')
-
-        oob_type_partition = {}
-
-        for n in target_nodes:
-            if n.oob_type not in oob_type_partition.keys():
-                oob_type_partition[n.oob_type] = []
-
-            oob_type_partition[n.oob_type].append(n)
-
-        task_futures = dict()
-        oob_type_filters = dict()
-
-        for oob_type, oob_nodes in oob_type_partition.items():
-            oob_driver = None
-            for d in self.orchestrator.enabled_drivers['oob']:
-                if d.oob_type_support(oob_type):
-                    oob_driver = d
-                    break
-
-            if oob_driver is None:
-                self.logger.warning(
-                    "Node OOB type %s has no enabled driver." % oob_type)
-                self.task.failure()
-                for n in oob_nodes:
-                    self.task.add_status_msg(
-                        msg="Node %s OOB type %s is not supported." %
-                        (n.get_name(), oob_type),
-                        error=True,
-                        ctx=n.get_name(),
-                        ctx_type='node')
-                continue
-
-            oob_type_filters[
-                oob_type] = self.orchestrator.create_nodefilter_from_nodelist(
-                    oob_nodes)
-
-            setboot_task = self.orchestrator.create_task(
+        # Parallelize this task so that node progression is
+        # not interlinked
+        if len(target_nodes) > 1:
+            self.logger.info("Found multiple target nodes in task %s, splitting..." % str(self.task.get_id()))
+            action_timeout = config.config_mgrconf.timeouts.identify_node + \
+                config.config_mgrconf.timeouts.configure_hardware
+            split_tasks = self._split_action()
+            self._collect_subtask_futures(split_tasks, timeout=action_timeout * 60)
+        else:
+            node_check_task = self.orchestrator.create_task(
                 design_ref=self.task.design_ref,
-                action=hd_fields.OrchestratorAction.SetNodeBoot,
-                node_filter=oob_type_filters[oob_type])
-            self.task.register_subtask(setboot_task)
+                action=hd_fields.OrchestratorAction.IdentifyNode,
+                node_filter=self.task.node_filter)
 
             self.logger.info(
-                "Starting OOB driver task %s to set PXE boot for OOB type %s" %
-                (setboot_task.get_id(), oob_type))
-            task_futures.update(
-                self._parallelize_subtasks(oob_driver.execute_task,
-                                           [setboot_task.get_id()]))
+                "Starting check task %s before rebooting nodes" %
+                (node_check_task.get_id()))
 
-        try:
+            task_futures.update(
+                self._parallelize_subtasks(node_driver.execute_task,
+                                           [node_check_task.get_id()]))
             self._collect_subtask_futures(
                 task_futures,
                 timeout=(config.config_mgr.conf.timeouts.drydock_timeout * 60))
-            # Get successful nodes and add it to the node filter
-            # so the next step only happens for successfully configured nodes
-            self.task.bubble_results(
-                action_filter=hd_fields.OrchestratorAction.SetNodeBoot)
-            for t, f in oob_type_filters.items():
-                oob_type_filters[t]['filter_set'].append(
-                    dict(
-                        filter_type='union',
-                        node_names=self.task.result.successes))
-            self.logger.debug(
-                "Collected subtasks for task %s" % str(self.task.get_id()))
-        except errors.CollectSubtaskTimeout as ex:
-            self.logger.warning(str(ex))
 
-        task_futures = dict()
+            node_check_task = self.state_manager.get_task(
+                node_check_task.get_id())
+            node_check_task.bubble_results()
 
-        for oob_type, oob_nodes in oob_type_partition.items():
-            oob_driver = None
-            for d in self.orchestrator.enabled_drivers['oob']:
-                if d.oob_type_support(oob_type):
-                    oob_driver = d
-                    break
+            # Build the node_filter from the failures of the node_check_task
+            # as these are the nodes that are unknown to the node provisioner
+            # and are likely save to be rebooted
 
-            if oob_driver is None:
-                self.logger.warning(
-                    "Node OOB type %s has no enabled driver." % oob_type)
-                self.task.failure()
-                for n in oob_nodes:
-                    self.task.add_status_msg(
-                        msg="Node %s OOB type %s is not supported." %
-                        (n.get_name(), oob_type),
-                        error=True,
-                        ctx=n.get_name(),
-                        ctx_type='node')
-                continue
+            target_nodes = self.orchestrator.process_node_filter(
+                node_check_task.node_filter_from_failures(), site_design)
 
-            cycle_task = self.orchestrator.create_task(
-                design_ref=self.task.design_ref,
-                action=hd_fields.OrchestratorAction.PowerCycleNode,
-                node_filter=oob_type_filters[oob_type])
-            self.task.register_subtask(cycle_task)
+            # And log the nodes that were found so they can be addressed
 
-            self.logger.info(
-                "Starting OOB driver task %s to power cycle nodes for OOB type %s"
-                % (cycle_task.get_id(), oob_type))
+            for n in node_check_task.result.successes:
+                self.logger.debug(
+                    "Found node %s in provisioner, skipping OOB management." % (n))
+                self.task.add_status_msg(
+                    msg="Node found in provisioner, skipping OOB management",
+                    error=False,
+                    ctx=n,
+                    ctx_type='node')
 
-            task_futures.update(
-                self._parallelize_subtasks(oob_driver.execute_task,
-                                           [cycle_task.get_id()]))
+            oob_type_partition = {}
 
-        try:
-            self._collect_subtask_futures(
-                task_futures,
-                timeout=(config.config_mgr.conf.timeouts.drydock_timeout * 60))
-            # Get successful nodes and add it to the node filter
-            # so the next step only happens for successfully configured nodes
-            self.task.bubble_results(
-                action_filter=hd_fields.OrchestratorAction.PowerCycleNode)
-            for t, f in oob_type_filters.items():
-                oob_type_filters[t]['filter_set'].append(
-                    dict(
-                        filter_type='union',
-                        node_names=self.task.result.successes))
-            self.logger.debug(
-                "Collected subtasks for task %s" % str(self.task.get_id()))
-        except errors.CollectSubtaskTimeout as ex:
-            self.logger.warning(str(ex))
+            for n in target_nodes:
+                if n.oob_type not in oob_type_partition.keys():
+                    oob_type_partition[n.oob_type] = []
 
-        # IdentifyNode success will take some time after PowerCycleNode finishes
-        # Retry the operation a few times if it fails before considering it a final failure
-        # Each attempt is a new task which might make the final task tree a bit confusing
+                oob_type_partition[n.oob_type].append(n)
 
-        max_attempts = config.config_mgr.conf.timeouts.identify_node * (
-            60 / config.config_mgr.conf.poll_interval)
+            task_futures = dict()
+            oob_type_filters = dict()
 
-        self.logger.debug(
-            "Will make max of %d attempts to complete the identify_node task."
-            % max_attempts)
-        nf = self.task.node_filter_from_successes()
-        node_identify_task = None
+            for oob_type, oob_nodes in oob_type_partition.items():
+                oob_driver = None
+                for d in self.orchestrator.enabled_drivers['oob']:
+                    if d.oob_type_support(oob_type):
+                        oob_driver = d
+                        break
 
-        while True:
-            if node_identify_task is None:
-                node_identify_task = self.orchestrator.create_task(
+                if oob_driver is None:
+                    self.logger.warning(
+                        "Node OOB type %s has no enabled driver." % oob_type)
+                    self.task.failure()
+                    for n in oob_nodes:
+                        self.task.add_status_msg(
+                            msg="Node %s OOB type %s is not supported." %
+                            (n.get_name(), oob_type),
+                            error=True,
+                            ctx=n.get_name(),
+                            ctx_type='node')
+                    continue
+
+                oob_type_filters[
+                    oob_type] = self.orchestrator.create_nodefilter_from_nodelist(
+                        oob_nodes)
+
+                setboot_task = self.orchestrator.create_task(
                     design_ref=self.task.design_ref,
-                    action=hd_fields.OrchestratorAction.IdentifyNode,
-                    node_filter=nf)
-                self.task.register_subtask(node_identify_task)
-
-            self.logger.info(
-                "Starting node driver task %s to identify nodes." %
-                (node_identify_task.get_id()))
-
-            node_driver.execute_task(node_identify_task.get_id())
-
-            node_identify_task = self.state_manager.get_task(
-                node_identify_task.get_id())
-            node_identify_task.bubble_results()
-
-            try:
-                if not node_identify_task.retry_task(
-                        max_attempts=max_attempts):
-                    break
-
-                time.sleep(config.config_mgr.conf.poll_interval)
-            except errors.MaxRetriesReached:
-                self.task.failure()
-                break
-
-        # We can only commission nodes that were successfully identified in the provisioner
-        if len(node_identify_task.result.successes) > 0:
-            target_nf = node_identify_task.node_filter_from_successes()
-            self.logger.info(
-                "Found %s successfully identified nodes, starting commissioning."
-                % (len(node_identify_task.result.successes)))
-
-            node_commission_task = None
-            while True:
-                if node_commission_task is None:
-                    node_commission_task = self.orchestrator.create_task(
-                        design_ref=self.task.design_ref,
-                        action=hd_fields.OrchestratorAction.ConfigureHardware,
-                        node_filter=target_nf)
-                    self.task.register_subtask(node_commission_task)
+                    action=hd_fields.OrchestratorAction.SetNodeBoot,
+                    node_filter=oob_type_filters[oob_type])
+                self.task.register_subtask(setboot_task)
 
                 self.logger.info(
-                    "Starting node driver task %s to commission nodes." %
-                    (node_commission_task.get_id()))
+                    "Starting OOB driver task %s to set PXE boot for OOB type %s" %
+                    (setboot_task.get_id(), oob_type))
+                task_futures.update(
+                    self._parallelize_subtasks(oob_driver.execute_task,
+                                               [setboot_task.get_id()]))
 
-                node_driver.execute_task(node_commission_task.get_id())
+            try:
+                self._collect_subtask_futures(
+                    task_futures,
+                    timeout=(config.config_mgr.conf.timeouts.drydock_timeout * 60))
+                # Get successful nodes and add it to the node filter
+                # so the next step only happens for successfully configured nodes
+                self.task.bubble_results(
+                    action_filter=hd_fields.OrchestratorAction.SetNodeBoot)
+                for t, f in oob_type_filters.items():
+                    oob_type_filters[t]['filter_set'].append(
+                        dict(
+                            filter_type='union',
+                            node_names=self.task.result.successes))
+                self.logger.debug(
+                    "Collected subtasks for task %s" % str(self.task.get_id()))
+            except errors.CollectSubtaskTimeout as ex:
+                self.logger.warning(str(ex))
 
-                node_commission_task = self.state_manager.get_task(
-                    node_commission_task.get_id())
-                try:
-                    if not node_commission_task.retry_task(max_attempts=3):
+            task_futures = dict()
+
+            for oob_type, oob_nodes in oob_type_partition.items():
+                oob_driver = None
+                for d in self.orchestrator.enabled_drivers['oob']:
+                    if d.oob_type_support(oob_type):
+                        oob_driver = d
                         break
+
+                if oob_driver is None:
+                    self.logger.warning(
+                        "Node OOB type %s has no enabled driver." % oob_type)
+                    self.task.failure()
+                    for n in oob_nodes:
+                        self.task.add_status_msg(
+                            msg="Node %s OOB type %s is not supported." %
+                            (n.get_name(), oob_type),
+                            error=True,
+                            ctx=n.get_name(),
+                            ctx_type='node')
+                    continue
+
+                cycle_task = self.orchestrator.create_task(
+                    design_ref=self.task.design_ref,
+                    action=hd_fields.OrchestratorAction.PowerCycleNode,
+                    node_filter=oob_type_filters[oob_type])
+                self.task.register_subtask(cycle_task)
+
+                self.logger.info(
+                    "Starting OOB driver task %s to power cycle nodes for OOB type %s"
+                    % (cycle_task.get_id(), oob_type))
+
+                task_futures.update(
+                    self._parallelize_subtasks(oob_driver.execute_task,
+                                               [cycle_task.get_id()]))
+
+            try:
+                self._collect_subtask_futures(
+                    task_futures,
+                    timeout=(config.config_mgr.conf.timeouts.drydock_timeout * 60))
+                # Get successful nodes and add it to the node filter
+                # so the next step only happens for successfully configured nodes
+                self.task.bubble_results(
+                    action_filter=hd_fields.OrchestratorAction.PowerCycleNode)
+                for t, f in oob_type_filters.items():
+                    oob_type_filters[t]['filter_set'].append(
+                        dict(
+                            filter_type='union',
+                            node_names=self.task.result.successes))
+                self.logger.debug(
+                    "Collected subtasks for task %s" % str(self.task.get_id()))
+            except errors.CollectSubtaskTimeout as ex:
+                self.logger.warning(str(ex))
+
+            # IdentifyNode success will take some time after PowerCycleNode finishes
+            # Retry the operation a few times if it fails before considering it a final failure
+            # Each attempt is a new task which might make the final task tree a bit confusing
+
+            max_attempts = config.config_mgr.conf.timeouts.identify_node * (
+                60 / config.config_mgr.conf.poll_interval)
+
+            self.logger.debug(
+                "Will make max of %d attempts to complete the identify_node task."
+                % max_attempts)
+            nf = self.task.node_filter_from_successes()
+            node_identify_task = None
+
+            while True:
+                if node_identify_task is None:
+                    node_identify_task = self.orchestrator.create_task(
+                        design_ref=self.task.design_ref,
+                        action=hd_fields.OrchestratorAction.IdentifyNode,
+                        node_filter=nf)
+                    self.task.register_subtask(node_identify_task)
+
+                self.logger.info(
+                    "Starting node driver task %s to identify nodes." %
+                    (node_identify_task.get_id()))
+
+                node_driver.execute_task(node_identify_task.get_id())
+
+                node_identify_task = self.state_manager.get_task(
+                    node_identify_task.get_id())
+                node_identify_task.bubble_results()
+
+                try:
+                    if not node_identify_task.retry_task(
+                            max_attempts=max_attempts):
+                        break
+
+                    time.sleep(config.config_mgr.conf.poll_interval)
                 except errors.MaxRetriesReached:
                     self.task.failure()
                     break
 
-        else:
-            self.logger.warning(
-                "No nodes successfully identified, skipping commissioning subtask"
-            )
+            # We can only commission nodes that were successfully identified in the provisioner
+            if len(node_identify_task.result.successes) > 0:
+                target_nf = node_identify_task.node_filter_from_successes()
+                self.logger.info(
+                    "Found %s successfully identified nodes, starting commissioning."
+                    % (len(node_identify_task.result.successes)))
+
+                node_commission_task = None
+                while True:
+                    if node_commission_task is None:
+                        node_commission_task = self.orchestrator.create_task(
+                            design_ref=self.task.design_ref,
+                            action=hd_fields.OrchestratorAction.ConfigureHardware,
+                            node_filter=target_nf)
+                        self.task.register_subtask(node_commission_task)
+
+                    self.logger.info(
+                        "Starting node driver task %s to commission nodes." %
+                        (node_commission_task.get_id()))
+
+                    node_driver.execute_task(node_commission_task.get_id())
+
+                    node_commission_task = self.state_manager.get_task(
+                        node_commission_task.get_id())
+                    try:
+                        if not node_commission_task.retry_task(max_attempts=3):
+                            break
+                    except errors.MaxRetriesReached:
+                        self.task.failure()
+                        break
+
+            else:
+                self.logger.warning(
+                    "No nodes successfully identified, skipping commissioning subtask"
+                )
 
         self.task.align_result()
         self.task.set_status(hd_fields.TaskStatus.Complete)
