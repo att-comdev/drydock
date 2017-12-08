@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8a97e837_321e324b",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-08T21:40:22Z",
+      "side": 1,
+      "message": "That is a good idea, I will add that check for negative values as well.",
+      "parentUuid": "045756de_f5d916bf",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 24
+      },
+      "revId": "ac5de9bc812ff972dddbf609cb3f820051848705",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc970237_a7e24b62",
         "filename": "drydock_provisioner/orchestrator/validations/validator.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bc2f3076_8dba9b47",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-08T21:40:22Z",
+      "side": 1,
+      "message": "yes it would!",
+      "parentUuid": "dc970237_a7e24b62",
+      "range": {
+        "startLine": 79,
+        "startChar": 61,
+        "endLine": 79,
+        "endChar": 62
+      },
+      "revId": "ac5de9bc812ff972dddbf609cb3f820051848705",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0f9cfd7_e29f509a",
         "filename": "drydock_provisioner/orchestrator/validations/validator.py",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-12-05T21:37:52Z",
       "side": 1,
       "message": "Would be helfpul to specify whether the storage size issue is with volume or partition.",
+      "range": {
+        "startLine": 94,
+        "startChar": 66,
+        "endLine": 94,
+        "endChar": 67
+      },
+      "revId": "ac5de9bc812ff972dddbf609cb3f820051848705",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42f9fc40_5ddbe37d",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-08T21:40:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0f9cfd7_e29f509a",
       "range": {
         "startLine": 94,
         "startChar": 66,
