@@ -17,6 +17,7 @@ import uuid
 import json
 import time
 import logging
+import copy
 
 from datetime import datetime
 
@@ -62,7 +63,7 @@ class Task(object):
         self.retry = retry
         self.parent_task_id = parent_task_id
         self.created = datetime.utcnow()
-        self.node_filter = node_filter
+        self.node_filter = copy.deepcopy(node_filter)
         self.created_by = None
         self.updated = None
         self.terminated = None
@@ -82,7 +83,10 @@ class Task(object):
         return self.task_id
 
     def retry_task(self, max_attempts=None):
-        """Check if this task should be retried and update attributes if so."""
+        """Check if this task should be retried and update attributes if so.
+
+        :param max_attempts: The maximum number of retries for this task
+        """
         if (self.result.status != hd_fields.ActionResult.Success) and (len(
                 self.result.failures) > 0):
             if not max_attempts or (max_attempts
@@ -237,12 +241,15 @@ class Task(object):
         nf['filter_set'].append(
             dict(node_names=self.result.successes, filter_type='union'))
 
+        return nf
+
     def node_filter_from_failures(self):
         """Create a node filter from failure entities in this task's result."""
         nf = dict(filter_set_type='intersection', filter_set=[])
         nf['filter_set'].append(
             dict(node_names=self.result.failures, filter_type='union'))
 
+        return nf
     def bubble_results(self, action_filter=None):
         """Combine successes and failures of subtasks and update this task with the result.
 
@@ -372,6 +379,7 @@ class Task(object):
             'request_context':
             json.dumps(self.request_context.to_dict())
             if self.request_context is not None else None,
+            'node_filter': self.node_filter,
             'action':
             self.action,
             'terminated':
@@ -458,6 +466,7 @@ class Task(object):
             'terminate',
             'updated',
             'retry',
+            'node_filter',
         ]
 
         for f in simple_fields:
