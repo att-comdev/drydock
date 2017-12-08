@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98f7d43b_8d587d87",
+        "filename": "docs/source/topology.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-08T05:43:37Z",
+      "side": 1,
+      "message": "can be",
+      "range": {
+        "startLine": 174,
+        "startChar": 25,
+        "endLine": 174,
+        "endChar": 28
+      },
+      "revId": "fd18f87d0486dd8ffa6543bc2c21e3ea98e7b789",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
