@@ -82,7 +82,10 @@ class Task(object):
         return self.task_id
 
     def retry_task(self, max_attempts=None):
-        """Check if this task should be retried and update attributes if so."""
+        """Check if this task should be retried and update attributes if so.
+
+        :param max_attempts: The maximum number of retries for this task
+        """
         if (self.result.status != hd_fields.ActionResult.Success) and (len(
                 self.result.failures) > 0):
             if not max_attempts or (max_attempts

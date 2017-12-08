@@ -71,7 +71,7 @@ class PyghmiBaseAction(BaseAction):
                 ipmi_session = self.get_ipmi_session(node)
             except (IpmiException, errors.DriverError) as iex:
                 self.logger.error("Error initializing IPMI session for node %s"
-                                  % self.node.name)
+                                  % node.name)
                 self.logger.debug("IPMI Exception: %s" % str(iex))
                 self.logger.warning(
                     "IPMI command failed, retrying after 15 seconds...")
@@ -400,10 +400,12 @@ class InterrogateOob(PyghmiBaseAction):
             try:
                 self.logger.debug(
                     "Interrogating node %s IPMI interface." % n.name)
-                mci_id = self.exec_ipmi_command(n, Command.get_mci)
+                powerstate = self.exec_ipmi_command(n, Command.get_power)
+                if powerstate is None:
+                    raise errors.DriverError()
                 self.task.add_status_msg(
-                    msg="IPMI interface interrogation yielded MCI ID %s" %
-                    mci_id,
+                    msg="IPMI interface interrogation yielded powerstate %s" %
+                    powerstate.get('powerstate'),
                     error=False,
                     ctx=n.name,
                     ctx_type='node')
