@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ef7ad58_fa86dada",
+        "filename": "drydock_provisioner/orchestrator/orchestrator.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1013049
+      },
+      "writtenOn": "2017-12-11T14:39:35Z",
+      "side": 1,
+      "message": "Should this be render_routedomains since the variable is routedomains instead of route_domains?",
+      "revId": "c592acf2c2e3cb5084c5c9a2ac3da48c73abb9c6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
