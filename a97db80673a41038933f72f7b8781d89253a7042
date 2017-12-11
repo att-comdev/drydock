@@ -22,6 +22,30 @@
       "revId": "a97db80673a41038933f72f7b8781d89253a7042",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94db0830_a1fad6f4",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-11T14:09:09Z",
+      "side": 1,
+      "message": "That would also be invalid.",
+      "parentUuid": "fdede85f_647c8547",
+      "range": {
+        "startLine": 333,
+        "startChar": 22,
+        "endLine": 333,
+        "endChar": 41
+      },
+      "revId": "a97db80673a41038933f72f7b8781d89253a7042",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
