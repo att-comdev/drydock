@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ef266d4_5c50398a",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-11T17:51:42Z",
+      "side": 1,
+      "message": "This dead code should be removed.",
+      "range": {
+        "startLine": 331,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 104
+      },
+      "revId": "a1bf684fb095ae09fdb279413a3b0cbc19ff300e",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57f4ad51_db1352ac",
+        "filename": "tests/unit/test_no_duplicate_IPs.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-11T17:51:42Z",
+      "side": 1,
+      "message": "You should assert that (\n\u0027Error! Duplicate IP Address Found: %s is in use by both %s and %s.\u0027) is contained in the msg.",
+      "revId": "a1bf684fb095ae09fdb279413a3b0cbc19ff300e",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
