@@ -63,6 +63,24 @@
       "revId": "a97db80673a41038933f72f7b8781d89253a7042",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb844da0_acbbd679",
+        "filename": "tests/unit/test_validation_rule_storage_sizing.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-11T18:59:05Z",
+      "side": 1,
+      "message": "So this test fails for the partition values that are greater then 99%, which is assigned to two nodes so that is two of the error messages. It also fails because the volume size is \u003c 0, which is assigned to two nodes so those are the other 2 failures. So from what I can tell it is checking both. Unless you mean including test for negative partition size and \u003e 99% on volume also.\n\nI will check with Scott about the schema validation.",
+      "parentUuid": "9687fa1f_a9b8a7c0",
+      "revId": "a97db80673a41038933f72f7b8781d89253a7042",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
