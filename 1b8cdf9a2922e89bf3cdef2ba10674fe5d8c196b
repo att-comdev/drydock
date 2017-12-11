@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e4991631_552b600e",
+        "filename": "tests/unit/test_validation_rule_storage_sizing.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-11T21:20:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3d07997_954df8b3",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "1b8cdf9a2922e89bf3cdef2ba10674fe5d8c196b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b80f0ab_4abbf65d",
         "filename": "tests/unit/test_validation_rule_storage_sizing.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-11T20:49:05Z",
       "side": 1,
       "message": "See above.",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 58
+      },
+      "revId": "1b8cdf9a2922e89bf3cdef2ba10674fe5d8c196b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15699ef1_cea34eb8",
+        "filename": "tests/unit/test_validation_rule_storage_sizing.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-11T21:20:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b80f0ab_4abbf65d",
       "range": {
         "startLine": 55,
         "startChar": 12,
