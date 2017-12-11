@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7129092f_a85ff482",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-11T18:58:57Z",
+      "side": 1,
+      "message": "You can also do string substitution with this one too",
+      "range": {
+        "startLine": 367,
+        "startChar": 33,
+        "endLine": 368,
+        "endChar": 62
+      },
+      "revId": "cb6e3bd7d979b7a55f8e032fcc0e6a954629c4e6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ad70390_3461a211",
+        "filename": "tests/unit/test_ip_locality.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-11T18:58:57Z",
+      "side": 1,
+      "message": "Uncomment this out.\n\nIf there\u0027s a bug somewhere, that should be documented with a FIXME and then this test should be skipped with an appropriate decorator and comment.",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 58
+      },
+      "revId": "cb6e3bd7d979b7a55f8e032fcc0e6a954629c4e6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "091c030e_034925c3",
+        "filename": "tests/unit/test_ip_locality.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-11T18:58:57Z",
+      "side": 1,
+      "message": "Assuming this corresponds to L342 in the code, you should validate that this error message is thrown:\n\n msg \u003d (\u0027IP Locality Error: The gateway IP Address %s \u0027\n                                       \u0027gateway is not within the defined CIDR: %s of %s.\u0027\n                                       % (gateway, cidr, name))\n\nOr else this test could be a false positive that fails on a separate condition, not the one you expect to be validating.",
+      "revId": "cb6e3bd7d979b7a55f8e032fcc0e6a954629c4e6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a135c2ba_807aa467",
+        "filename": "tests/unit/test_ip_locality.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-11T18:58:57Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "cb6e3bd7d979b7a55f8e032fcc0e6a954629c4e6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82f2885a_dcbc726e",
+        "filename": "tests/unit/test_ip_locality.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-11T18:58:57Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "cb6e3bd7d979b7a55f8e032fcc0e6a954629c4e6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
