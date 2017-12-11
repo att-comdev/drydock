@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3d07997_954df8b3",
+        "filename": "tests/unit/test_validation_rule_storage_sizing.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-11T20:49:05Z",
+      "side": 1,
+      "message": "I\u0027ve seen this pattern used a lot and it\u0027s not ideal because this is where regular expressions are a lot better.\n\nimport re\n\ndef test_invalid_storage_sizing_negitive(...):\n     assert len(message_list) \u003d\u003d 4\n        for msg in message_list:\n            msg \u003d msg.to_dict()\n\n         regex \u003d re.compile(\u0027Storage Sizing Error: Storage volume size is \u003c 0 on Baremetal Node .+\u0027)\n         assert regex.match(test_str) is not None\n\nYou could even create a helper in a utils file that does this for you:\n\nimport re\n\ndef assert_regex_matches(regex, test_str):\n    assert re.match(regex, test_str) is not None\n\nTo use:\n\n    assert_regex_matches(r\u0027Storage Sizing Error: Storage volume size is \u003c 0 on Baremetal Node .+\u0027, msg.get(\u0027message\u0027))",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "1b8cdf9a2922e89bf3cdef2ba10674fe5d8c196b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b80f0ab_4abbf65d",
+        "filename": "tests/unit/test_validation_rule_storage_sizing.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-11T20:49:05Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 58
+      },
+      "revId": "1b8cdf9a2922e89bf3cdef2ba10674fe5d8c196b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
