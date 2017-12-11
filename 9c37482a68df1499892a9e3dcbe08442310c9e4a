@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c06094f9_78c954b0",
+        "filename": "tests/unit/test_ip_locality.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-11T20:52:24Z",
+      "side": 1,
+      "message": "See: https://review.gerrithub.io/#/c/390471/3/tests/unit/test_validation_rule_storage_sizing.py\n\nHere you only do 1 assert so it\u0027s more readable, but all this can very easily be handled via a regex too.",
+      "revId": "9c37482a68df1499892a9e3dcbe08442310c9e4a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
