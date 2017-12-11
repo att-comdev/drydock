@@ -81,6 +81,24 @@
       "revId": "a97db80673a41038933f72f7b8781d89253a7042",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89fc2595_e83e2d0b",
+        "filename": "tests/unit/test_validation_rule_storage_sizing.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-11T19:32:59Z",
+      "side": 1,
+      "message": "I checked with Scott and he said it is fine to check it here.",
+      "parentUuid": "9687fa1f_a9b8a7c0",
+      "revId": "a97db80673a41038933f72f7b8781d89253a7042",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
