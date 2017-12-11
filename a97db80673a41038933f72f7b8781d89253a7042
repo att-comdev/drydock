@@ -46,6 +46,23 @@
       "revId": "a97db80673a41038933f72f7b8781d89253a7042",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9687fa1f_a9b8a7c0",
+        "filename": "tests/unit/test_validation_rule_storage_sizing.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-11T17:28:38Z",
+      "side": 1,
+      "message": "In the input file you fail on 2 different things, but you should fail on the size being negative. That being said, maybe the negative integer value should be validated using a schema? I would check with Scott on that.\n\nSo, I\u0027m making 2 points:\n1) Maybe it\u0027s better to do the negative check via schema validation.\n2) If that is not possible (for whatever reason), then this test is only verifying 1 of the 2 points of failure.",
+      "revId": "a97db80673a41038933f72f7b8781d89253a7042",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
