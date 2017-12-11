@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdede85f_647c8547",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-12-11T02:01:38Z",
+      "side": 1,
+      "message": "What if the partition_sum \u003d\u003d 100, would that just be full? or is that also invalid by this code?",
+      "range": {
+        "startLine": 333,
+        "startChar": 22,
+        "endLine": 333,
+        "endChar": 41
+      },
+      "revId": "a97db80673a41038933f72f7b8781d89253a7042",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
