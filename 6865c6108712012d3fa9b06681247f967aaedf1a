@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f306f1fd_7fcf390f",
+        "filename": "docs/source/topology.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-12T16:20:14Z",
+      "side": 1,
+      "message": "nit: This doesn\u0027t need to be wrapped in quotes, does it? Also does vlan above need to be in quotes too?",
+      "range": {
+        "startLine": 125,
+        "startChar": 18,
+        "endLine": 125,
+        "endChar": 28
+      },
+      "revId": "6865c6108712012d3fa9b06681247f967aaedf1a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffdaf099_be0a8f75",
+        "filename": "drydock_provisioner/cli/task/actions.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-12T16:20:14Z",
+      "side": 1,
+      "message": "Maybe these should be consts? I think elsewhere you use consts for this sort of thing.",
+      "range": {
+        "startLine": 102,
+        "startChar": 43,
+        "endLine": 102,
+        "endChar": 51
+      },
+      "revId": "6865c6108712012d3fa9b06681247f967aaedf1a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00a57521_701c3ebd",
+        "filename": "drydock_provisioner/orchestrator/orchestrator.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-12T16:20:14Z",
+      "side": 1,
+      "message": "From __getattr__ docs (https://docs.python.org/2/library/functions.html#getattr):\n\n\"If the named attribute does not exist, default is returned if provided, otherwise AttributeError is raised.\"\n\nSo, this condition can throw an AttributeError, whereas 251 will not. If you are worried about the AttributeError then this check needs to come after the check on L251. That\u0027ll require a refactor like this though:\n\n    if hasattr(site_design, \u0027baremetal_nodes\u0027, None) and site_design.baremetal_nodes is not None:\n        # copy/paste L251/252 here",
+      "range": {
+        "startLine": 250,
+        "startChar": 8,
+        "endLine": 250,
+        "endChar": 51
+      },
+      "revId": "6865c6108712012d3fa9b06681247f967aaedf1a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
