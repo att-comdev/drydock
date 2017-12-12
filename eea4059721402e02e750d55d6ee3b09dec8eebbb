@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5e18162_cdf8c100",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-12T01:32:52Z",
+      "side": 1,
+      "message": "You should be able to use the size calculation method in [0] to make this easier. We might need to pull it out of the MaaS driver and move it to the orchestrator as a utility method.\n\n[0] https://github.com/att-comdev/drydock/blob/4fb8f130238c3ebf80ca7f31586890be5ea5cfec/drydock_provisioner/drivers/node/maasdriver/actions/node.py#L1585",
+      "revId": "eea4059721402e02e750d55d6ee3b09dec8eebbb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac02ff87_3a3ec7fe",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-12T01:32:52Z",
+      "side": 1,
+      "message": "I think I misstated requirements. We don\u0027t require a discrete /boot volume, only that if it is set it should \u003e1GB.",
+      "revId": "eea4059721402e02e750d55d6ee3b09dec8eebbb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e9616a8_43d80ba6",
+        "filename": "tests/unit/test_validate_design.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-12T01:32:52Z",
+      "side": 1,
+      "message": "If you use the Deckhand-format YAML file, you\u0027ll need to use the Deckhand ingester plugin below. You can also just use the deckhand_ingester (defined in conftest.py) pytest fixture in your method arguments and use that.",
+      "revId": "eea4059721402e02e750d55d6ee3b09dec8eebbb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4779bac3_22dbd77e",
+        "filename": "tests/unit/test_validation_rule_boot_storage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-12T01:32:52Z",
+      "side": 1,
+      "message": "You can just \u0027assert \u003csome statement that should be True\u003e\u0027",
+      "revId": "eea4059721402e02e750d55d6ee3b09dec8eebbb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
