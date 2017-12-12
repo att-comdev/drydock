@@ -12,8 +12,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 """Generic testing for the orchestrator."""
-import pytest
-
 import drydock_provisioner.orchestrator.orchestrator as orch
 import drydock_provisioner.objects.fields as hd_fields
 
@@ -21,7 +19,6 @@ from drydock_provisioner.orchestrator.actions.orchestrator import PrepareSite
 
 
 class TestActionPrepareSite(object):
-    @pytest.mark.skip(reason="test failure fixed in next PS")
     def test_preparesite(self, input_files, deckhand_ingester, setup,
                          drydock_state):
         input_file = input_files.join("deckhand_fullsite.yaml")
