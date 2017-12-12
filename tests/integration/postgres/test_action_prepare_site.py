@@ -21,7 +21,6 @@ from drydock_provisioner.orchestrator.actions.orchestrator import PrepareSite
 
 
 class TestActionPrepareSite(object):
-    @pytest.mark.skip(reason="test failure fixed in next PS")
     def test_preparesite(self, input_files, deckhand_ingester, setup,
                          drydock_state):
         input_file = input_files.join("deckhand_fullsite.yaml")
