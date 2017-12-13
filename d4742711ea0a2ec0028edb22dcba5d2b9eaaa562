@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99aa56aa_0d9d1ef6",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-13T20:20:39Z",
+      "side": 1,
+      "message": "Just noticed this can probably be computed also using: simple_bytes(\u00271GB\u0027)",
+      "range": {
+        "startLine": 410,
+        "startChar": 22,
+        "endLine": 410,
+        "endChar": 32
+      },
+      "revId": "d4742711ea0a2ec0028edb22dcba5d2b9eaaa562",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03be1c8a_1443262b",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-13T20:20:39Z",
+      "side": 1,
+      "message": "nit: don\u0027t need semicolon here",
+      "range": {
+        "startLine": 430,
+        "startChar": 86,
+        "endLine": 430,
+        "endChar": 87
+      },
+      "revId": "d4742711ea0a2ec0028edb22dcba5d2b9eaaa562",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14ecace3_d6b2c1d5",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-13T20:20:39Z",
+      "side": 1,
+      "message": "Scott a few patches ago said: \"move [this function] to the orchestrator as a utility method.\" So my interpretation of that is that this should be in a utility module, not as a helper here.",
+      "range": {
+        "startLine": 477,
+        "startChar": 4,
+        "endLine": 477,
+        "endChar": 16
+      },
+      "revId": "d4742711ea0a2ec0028edb22dcba5d2b9eaaa562",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
