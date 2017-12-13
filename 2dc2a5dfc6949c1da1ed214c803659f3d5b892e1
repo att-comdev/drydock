@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d0b85ab_8d3ff8c4",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-13T14:37:52Z",
+      "side": 1,
+      "message": "no_duplicate_ips_check from your last ps was not added here. The function is not being called.",
+      "range": {
+        "startLine": 486,
+        "startChar": 0,
+        "endLine": 487,
+        "endChar": 12
+      },
+      "revId": "2dc2a5dfc6949c1da1ed214c803659f3d5b892e1",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
