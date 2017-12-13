@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a80090a0_acb88f60",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-13T14:59:07Z",
+      "side": 1,
+      "message": "That functions seemed to have a lot of over head for what I needed. I made a simplified version and put it at the end of the file. Should I move it to a util file instead?",
+      "parentUuid": "a5e18162_cdf8c100",
+      "revId": "eea4059721402e02e750d55d6ee3b09dec8eebbb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac02ff87_3a3ec7fe",
         "filename": "drydock_provisioner/orchestrator/validations/validator.py",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2017-12-12T01:32:52Z",
       "side": 1,
       "message": "I think I misstated requirements. We don\u0027t require a discrete /boot volume, only that if it is set it should \u003e1GB.",
+      "revId": "eea4059721402e02e750d55d6ee3b09dec8eebbb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51c0a2ba_9d17861f",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-13T14:59:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac02ff87_3a3ec7fe",
       "revId": "eea4059721402e02e750d55d6ee3b09dec8eebbb",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "4c9350dd_c1d1f684",
+        "filename": "tests/unit/test_validate_design.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-13T14:59:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e9616a8_43d80ba6",
+      "revId": "eea4059721402e02e750d55d6ee3b09dec8eebbb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4779bac3_22dbd77e",
         "filename": "tests/unit/test_validation_rule_boot_storage.py",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2017-12-12T01:32:52Z",
       "side": 1,
       "message": "You can just \u0027assert \u003csome statement that should be True\u003e\u0027",
+      "revId": "eea4059721402e02e750d55d6ee3b09dec8eebbb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d0d2d83_fbc37549",
+        "filename": "tests/unit/test_validation_rule_boot_storage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-13T14:59:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4779bac3_22dbd77e",
       "revId": "eea4059721402e02e750d55d6ee3b09dec8eebbb",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
