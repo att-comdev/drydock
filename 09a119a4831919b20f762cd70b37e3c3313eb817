@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d9960b7_aa935ff3",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-13T21:00:11Z",
+      "side": 1,
+      "message": "defined is repeated",
+      "range": {
+        "startLine": 189,
+        "startChar": 36,
+        "endLine": 189,
+        "endChar": 43
+      },
+      "revId": "09a119a4831919b20f762cd70b37e3c3313eb817",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe7d16f1_92e80cf9",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-13T21:00:11Z",
+      "side": 1,
+      "message": "This is strangely formatted. Should instead be:\n\n    msg \u003d (\u0027Storage Partitioning Error: A volume group must be assigned to a storage device or partition; \u0027\n           \u0027volume group %s on BaremetalNode %s\u0027 % (volume_group.get(\u0027name\u0027), baremetal_node.get(\u0027name\u0027)))",
+      "range": {
+        "startLine": 205,
+        "startChar": 56,
+        "endLine": 206,
+        "endChar": 78
+      },
+      "revId": "09a119a4831919b20f762cd70b37e3c3313eb817",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
