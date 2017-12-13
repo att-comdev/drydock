@@ -183,12 +183,11 @@ class Validator():
                         partition_volume_group = partition.get('volume_group')
                         fstype = partition.get('fstype')
 
-                        # error if both or neither is defined
-                        if all([fstype, partition_volume_group]) or not any([fstype, partition_volume_group]):
-                            msg = ('Storage Partitioning Error: Either a '
-                                   'volume group OR file system must be '
-                                   'defined defined in a sigle partition; on '
-                                   'BaremetalNode %s' % baremetal_node.get('name'))
+                        # error if both are defined
+                        if all([fstype, partition_volume_group]):
+                            msg = ('Storage Partitioning Error: Both a volume group AND file system cannot be '
+                                   'defined defined in a sigle partition; on BaremetalNode '
+                                   '%s' % baremetal_node.get('name'))
 
                             message_list.append(TaskStatusMessage(msg=msg, error=True, ctx_type='NA', ctx='NA'))
 
@@ -202,9 +201,8 @@ class Validator():
             for volume_group in all_volume_groups:
                 if volume_group.get('name') not in volume_group_check_list:
 
-                    msg = ('Storage Partitioning Error: A volume group must be '
-                           'assigned to a storage device or partition; '
-                           'volume group %s ' % volume_group.get('name') + ''
+                    msg = ('Storage Partitioning Error: A volume group must be assigned to a storage device or '
+                           'partition; volume group %s ' % volume_group.get('name') + ''
                            'on BaremetalNode %s' % baremetal_node.get('name'))
 
                     message_list.append(TaskStatusMessage(msg=msg, error=True, ctx_type='NA', ctx='NA'))
