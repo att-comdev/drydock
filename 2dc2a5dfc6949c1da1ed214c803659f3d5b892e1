@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "f06b3d95_644d64b3",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-13T14:38:22Z",
+      "side": 1,
+      "message": "I think this can be pulled out of the if blocks since you have the same thing on line 448. Even if you find a network with a bad route, it should show up in this list for the node IP address check below.",
+      "range": {
+        "startLine": 425,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 51
+      },
+      "revId": "2dc2a5dfc6949c1da1ed214c803659f3d5b892e1",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81b969c5_fa05eb6f",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-13T14:38:22Z",
+      "side": 1,
+      "message": "Since you are checking and messaging about this, lets make it an error. A static route w/o a gateway is useless.",
+      "revId": "2dc2a5dfc6949c1da1ed214c803659f3d5b892e1",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61fb4c2e_ed2b6380",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-13T14:38:22Z",
+      "side": 1,
+      "message": "I think this is extraneous",
+      "range": {
+        "startLine": 442,
+        "startChar": 40,
+        "endLine": 442,
+        "endChar": 47
+      },
+      "revId": "2dc2a5dfc6949c1da1ed214c803659f3d5b892e1",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d0b85ab_8d3ff8c4",
         "filename": "drydock_provisioner/orchestrator/validations/validator.py",
         "patchSetId": 5
