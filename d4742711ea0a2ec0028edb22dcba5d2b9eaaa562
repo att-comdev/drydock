@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3edbfaf7_b795a906",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-13T20:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99aa56aa_0d9d1ef6",
+      "range": {
+        "startLine": 410,
+        "startChar": 22,
+        "endLine": 410,
+        "endChar": 32
+      },
+      "revId": "d4742711ea0a2ec0028edb22dcba5d2b9eaaa562",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03be1c8a_1443262b",
         "filename": "drydock_provisioner/orchestrator/validations/validator.py",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-13T20:20:39Z",
       "side": 1,
       "message": "nit: don\u0027t need semicolon here",
+      "range": {
+        "startLine": 430,
+        "startChar": 86,
+        "endLine": 430,
+        "endChar": 87
+      },
+      "revId": "d4742711ea0a2ec0028edb22dcba5d2b9eaaa562",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "916d79e1_68eddf3b",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-13T20:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03be1c8a_1443262b",
       "range": {
         "startLine": 430,
         "startChar": 86,
@@ -83,6 +131,30 @@
       "side": 1,
       "message": "Krysta, if you\u0027d rather not get into another part of the codebase that you aren\u0027t familiar with, we can merge this repeated method and I can offer a future PS that collapses the copies togather and I can update the references to use the central copy.",
       "parentUuid": "14ecace3_d6b2c1d5",
+      "range": {
+        "startLine": 477,
+        "startChar": 4,
+        "endLine": 477,
+        "endChar": 16
+      },
+      "revId": "d4742711ea0a2ec0028edb22dcba5d2b9eaaa562",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7179de38_b2c9d58b",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-13T20:52:50Z",
+      "side": 1,
+      "message": "That would probably be the best idea for now. I am going to move it to a util file in the orchestrator also.",
+      "parentUuid": "f960d419_90b45604",
       "range": {
         "startLine": 477,
         "startChar": 4,
