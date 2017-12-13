@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f2b54d51_737bfb0a",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-13T19:57:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aba9201_120f98d7",
+      "revId": "fdcfe491d09dc1a2f91fed86d21c446a33124277",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f81d7ddb_8fde6c24",
         "filename": "drydock_provisioner/orchestrator/validations/validator.py",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2017-12-13T17:12:40Z",
       "side": 1,
       "message": "Also, not sure if this is an issue, but if L426 fails, then it\u0027s possible that L433 will also fail, causing a double-whammy for the same failure.\n\nThis behavior is also replicated below on L443 and L450.",
+      "revId": "fdcfe491d09dc1a2f91fed86d21c446a33124277",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bf5b6f2_c3ba8445",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-13T19:57:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f81d7ddb_8fde6c24",
       "revId": "fdcfe491d09dc1a2f91fed86d21c446a33124277",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "2cfefa99_1fb7183a",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-13T19:57:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80fd124c_f2d291c1",
+      "range": {
+        "startLine": 433,
+        "startChar": 38,
+        "endLine": 433,
+        "endChar": 49
+      },
+      "revId": "fdcfe491d09dc1a2f91fed86d21c446a33124277",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf4400a4_52981aec",
         "filename": "drydock_provisioner/orchestrator/validations/validator.py",
         "patchSetId": 6
@@ -70,6 +130,30 @@
       "writtenOn": "2017-12-13T17:12:40Z",
       "side": 1,
       "message": "BYTES_IN_GB",
+      "range": {
+        "startLine": 450,
+        "startChar": 38,
+        "endLine": 450,
+        "endChar": 48
+      },
+      "revId": "fdcfe491d09dc1a2f91fed86d21c446a33124277",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db64a06d_4a11ca00",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-13T19:57:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf4400a4_52981aec",
       "range": {
         "startLine": 450,
         "startChar": 38,
