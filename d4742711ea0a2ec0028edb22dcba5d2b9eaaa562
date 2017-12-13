@@ -68,6 +68,30 @@
       "revId": "d4742711ea0a2ec0028edb22dcba5d2b9eaaa562",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f960d419_90b45604",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-13T20:38:49Z",
+      "side": 1,
+      "message": "Krysta, if you\u0027d rather not get into another part of the codebase that you aren\u0027t familiar with, we can merge this repeated method and I can offer a future PS that collapses the copies togather and I can update the references to use the central copy.",
+      "parentUuid": "14ecace3_d6b2c1d5",
+      "range": {
+        "startLine": 477,
+        "startChar": 4,
+        "endLine": 477,
+        "endChar": 16
+      },
+      "revId": "d4742711ea0a2ec0028edb22dcba5d2b9eaaa562",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
