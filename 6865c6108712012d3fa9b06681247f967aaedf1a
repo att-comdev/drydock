@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "26c5949c_426c66d2",
+        "filename": "docs/source/topology.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-13T15:18:19Z",
+      "side": 1,
+      "message": "Fixed (though I prefer strings to always be wrapped in quotes, I\u0027m just very bad at doing it consistently). VLAN has to be wrapped in quotes as it is a string value. My test for whether numerics should be strings is does it make sense to add them togather. VLAN IDs do not make sense to be added togather.",
+      "parentUuid": "f306f1fd_7fcf390f",
+      "range": {
+        "startLine": 125,
+        "startChar": 18,
+        "endLine": 125,
+        "endChar": 28
+      },
+      "revId": "6865c6108712012d3fa9b06681247f967aaedf1a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ffdaf099_be0a8f75",
         "filename": "drydock_provisioner/cli/task/actions.py",
         "patchSetId": 12
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7b0d4711_6322a460",
+        "filename": "drydock_provisioner/cli/task/actions.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-13T15:18:19Z",
+      "side": 1,
+      "message": "Yes, was attempting to minimize interaction between the client stuff and the other stuff, but you are correct. I\u0027ll create a client enumerations module.",
+      "parentUuid": "ffdaf099_be0a8f75",
+      "range": {
+        "startLine": 102,
+        "startChar": 43,
+        "endLine": 102,
+        "endChar": 51
+      },
+      "revId": "6865c6108712012d3fa9b06681247f967aaedf1a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00a57521_701c3ebd",
         "filename": "drydock_provisioner/orchestrator/orchestrator.py",
         "patchSetId": 12
@@ -59,6 +107,30 @@
       "writtenOn": "2017-12-12T16:20:14Z",
       "side": 1,
       "message": "From __getattr__ docs (https://docs.python.org/2/library/functions.html#getattr):\n\n\"If the named attribute does not exist, default is returned if provided, otherwise AttributeError is raised.\"\n\nSo, this condition can throw an AttributeError, whereas 251 will not. If you are worried about the AttributeError then this check needs to come after the check on L251. That\u0027ll require a refactor like this though:\n\n    if hasattr(site_design, \u0027baremetal_nodes\u0027, None) and site_design.baremetal_nodes is not None:\n        # copy/paste L251/252 here",
+      "range": {
+        "startLine": 250,
+        "startChar": 8,
+        "endLine": 250,
+        "endChar": 51
+      },
+      "revId": "6865c6108712012d3fa9b06681247f967aaedf1a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcc94e1f_f8093b73",
+        "filename": "drydock_provisioner/orchestrator/orchestrator.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-13T15:18:19Z",
+      "side": 1,
+      "message": "Thanks for the guidance, updates made with a slightly different solution that I think addresses this still.",
+      "parentUuid": "00a57521_701c3ebd",
       "range": {
         "startLine": 250,
         "startChar": 8,
