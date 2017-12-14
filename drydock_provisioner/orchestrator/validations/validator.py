@@ -24,11 +24,9 @@ from drydock_provisioner.objects.task import TaskStatus, TaskStatusMessage
 class Validator():
     def validate_design(self, site_design, result_status=None):
         """Validate the design in site_design passes all validation rules.
-
         Apply all validation rules to the design in site_design. If result_status is
         defined, update it with validation messages. Otherwise a new status instance
         will be created and returned.
-
         :param site_design: instance of objects.SiteDesign
         :param result_status: instance of objects.TaskStatus
         """
@@ -256,7 +254,6 @@ class Validator():
         """
         Ensure that the MTU for each network is equal or less than the MTU defined
         for the parent NetworkLink for that network.
-
         Ensure that each defined MTU is a rational size, say > 1400 and < 64000
         """
         message_list = []
