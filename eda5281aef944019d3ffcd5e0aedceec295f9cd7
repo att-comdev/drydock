@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61cf77ab_7026e848",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-14T20:12:40Z",
+      "side": 1,
+      "message": "coverage",
+      "range": {
+        "startLine": 11,
+        "startChar": 16,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "eda5281aef944019d3ffcd5e0aedceec295f9cd7",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ff1325f_43d0dc96",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-14T20:12:40Z",
+      "side": 1,
+      "message": "Why is this file being changed? Are the changes manual or automatic? If YAPF is doing this then that makes no sense. These changes directly contradict changes in Scott\u0027s more recent YAPF PS:\n\nhttps://review.gerrithub.io/#/c/391039/7/drydock_provisioner/orchestrator/validations/validator.py",
+      "revId": "eda5281aef944019d3ffcd5e0aedceec295f9cd7",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3930e91e_30f77ddc",
+        "filename": "tests/unit/test_validation_rule_mtu_rational.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-14T20:12:40Z",
+      "side": 1,
+      "message": "This concerns me. It was 1 before, but now it\u0027s 4? How is this passing if no framework changes have been made and the same input YAML file is being used?",
+      "range": {
+        "startLine": 56,
+        "startChar": 36,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "eda5281aef944019d3ffcd5e0aedceec295f9cd7",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7616d273_c7d33bb5",
+        "filename": "tests/unit/test_validation_rule_storage_partitioning.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-14T20:12:40Z",
+      "side": 1,
+      "message": "Nice catch",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "eda5281aef944019d3ffcd5e0aedceec295f9cd7",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
