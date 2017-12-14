@@ -203,8 +203,8 @@ class Validator():
                 if volume_group.get('name') not in volume_group_check_list:
 
                     msg = ('Storage Partitioning Error: A volume group must be assigned to a storage device or '
-                           'partition; volume group %s on BaremetalNode %s' %
-                           (volume_group.get('name'), baremetal_node.get('name')))
+                           'partition; volume group %s on BaremetalNode %s' % (volume_group.get('name'),
+                                                                               baremetal_node.get('name')))
 
                     message_list.append(TaskStatusMessage(msg=msg, error=True, ctx_type='NA', ctx='NA'))
 
@@ -369,9 +369,7 @@ class Validator():
 
         if not baremetal_nodes_list:
             msg = 'No BaremetalNodes Found.'
-            message_list.append(
-                TaskStatusMessage(
-                    msg=msg, error=False, ctx_type='NA', ctx='NA'))
+            message_list.append(TaskStatusMessage(msg=msg, error=False, ctx_type='NA', ctx='NA'))
         else:
             for node in baremetal_nodes_list:
                 addressing_list = node.get('addressing', [])
@@ -382,19 +380,14 @@ class Validator():
 
                     if address in found_ips and address is not None:
                         msg = ('Error! Duplicate IP Address Found: %s '
-                               'is in use by both %s and %s.'
-                               % (address, found_ips[address], node_name))
-                        message_list.append(
-                            TaskStatusMessage(
-                                msg=msg, error=True, ctx_type='NA', ctx='NA'))
+                               'is in use by both %s and %s.' % (address, found_ips[address], node_name))
+                        message_list.append(TaskStatusMessage(msg=msg, error=True, ctx_type='NA', ctx='NA'))
                     elif address is not None:
                         found_ips[address] = node_name
 
         if not message_list:
             msg = 'No Duplicate IP Addresses.'
-            message_list.append(
-                TaskStatusMessage(
-                    msg=msg, error=False, ctx_type='NA', ctx='NA'))
+            message_list.append(TaskStatusMessage(msg=msg, error=False, ctx_type='NA', ctx='NA'))
 
         return message_list
 
@@ -473,9 +466,7 @@ class Validator():
 
         if not network_list:
             msg = 'No networks found.'
-            message_list.append(
-                TaskStatusMessage(
-                    msg=msg, error=False, ctx_type='NA', ctx='NA'))
+            message_list.append(TaskStatusMessage(msg=msg, error=False, ctx_type='NA', ctx='NA'))
         else:
             for net in network_list:
                 name = net.get('name')
@@ -491,23 +482,16 @@ class Validator():
 
                         if not gateway:
                             msg = 'No gateway found for route %s.' % routes
-                            message_list.append(
-                                TaskStatusMessage(
-                                    msg=msg, error=True, ctx_type='NA', ctx='NA'))
+                            message_list.append(TaskStatusMessage(msg=msg, error=True, ctx_type='NA', ctx='NA'))
                         else:
                             ip = IPAddress(gateway)
                             if ip not in cidr_range:
                                 msg = ('IP Locality Error: The gateway IP Address %s '
-                                       'is not within the defined CIDR: %s of %s.'
-                                       % (gateway, cidr, name))
-                                message_list.append(
-                                    TaskStatusMessage(
-                                        msg=msg, error=True, ctx_type='NA', ctx='NA'))
+                                       'is not within the defined CIDR: %s of %s.' % (gateway, cidr, name))
+                                message_list.append(TaskStatusMessage(msg=msg, error=True, ctx_type='NA', ctx='NA'))
         if not baremetal_nodes_list:
             msg = 'No baremetal_nodes found.'
-            message_list.append(
-                TaskStatusMessage(
-                    msg=msg, error=False, ctx_type='NA', ctx='NA'))
+            message_list.append(TaskStatusMessage(msg=msg, error=False, ctx_type='NA', ctx='NA'))
         else:
             for node in baremetal_nodes_list:
                 addressing_list = node.get('addressing', [])
@@ -521,23 +505,16 @@ class Validator():
                         if ip_address_network_name not in network_dict:
                             msg = 'IP Locality Error: %s is not a valid network.' \
                                   % (ip_address_network_name)
-                            message_list.append(
-                                TaskStatusMessage(
-                                    msg=msg, error=True, ctx_type='NA', ctx='NA'))
+                            message_list.append(TaskStatusMessage(msg=msg, error=True, ctx_type='NA', ctx='NA'))
                         else:
                             if IPAddress(address) not in IPNetwork(network_dict[ip_address_network_name]):
                                 msg = ('IP Locality Error: The IP Address %s '
-                                       'is not within the defined CIDR: %s of %s .'
-                                       % (address, network_dict[ip_address_network_name],
-                                          ip_address_network_name))
-                                message_list.append(
-                                    TaskStatusMessage(
-                                        msg=msg, error=True, ctx_type='NA', ctx='NA'))
+                                       'is not within the defined CIDR: %s of %s .' %
+                                       (address, network_dict[ip_address_network_name], ip_address_network_name))
+                                message_list.append(TaskStatusMessage(msg=msg, error=True, ctx_type='NA', ctx='NA'))
         if not message_list:
             msg = 'IP Locality Success'
-            message_list.append(
-                TaskStatusMessage(
-                    msg=msg, error=False, ctx_type='NA', ctx='NA'))
+            message_list.append(TaskStatusMessage(msg=msg, error=False, ctx_type='NA', ctx='NA'))
         return message_list
 
 
