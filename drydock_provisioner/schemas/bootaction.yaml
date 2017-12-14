@@ -11,6 +11,8 @@ data:
   type: 'object'
   additionalProperties: false
   properties:
+    signalling:
+      type: 'boolean'
     assets:
       type: 'array'
       items:
