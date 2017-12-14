@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1e3c43c0_576247cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-14T20:17:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61cf77ab_7026e848",
+      "range": {
+        "startLine": 11,
+        "startChar": 16,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "eda5281aef944019d3ffcd5e0aedceec295f9cd7",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ff1325f_43d0dc96",
         "filename": "drydock_provisioner/orchestrator/validations/validator.py",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "46ef9284_ed48a057",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-14T20:17:41Z",
+      "side": 1,
+      "message": "I didn\u0027t realize this.",
+      "parentUuid": "6ff1325f_43d0dc96",
+      "revId": "eda5281aef944019d3ffcd5e0aedceec295f9cd7",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3930e91e_30f77ddc",
         "filename": "tests/unit/test_validation_rule_mtu_rational.py",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2017-12-14T20:12:40Z",
       "side": 1,
       "message": "This concerns me. It was 1 before, but now it\u0027s 4? How is this passing if no framework changes have been made and the same input YAML file is being used?",
+      "range": {
+        "startLine": 56,
+        "startChar": 36,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "eda5281aef944019d3ffcd5e0aedceec295f9cd7",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59034d21_44d78c08",
+        "filename": "tests/unit/test_validation_rule_mtu_rational.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-14T20:17:41Z",
+      "side": 1,
+      "message": "There have been changes to this yaml to make it fail in more places to check that all the failure checks are working correctly.",
+      "parentUuid": "3930e91e_30f77ddc",
       "range": {
         "startLine": 56,
         "startChar": 36,
