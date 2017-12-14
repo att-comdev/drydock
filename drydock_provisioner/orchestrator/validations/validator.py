@@ -256,7 +256,7 @@ class Validator():
         """
         Ensure that the MTU for each network is equal or less than the MTU defined
         for the parent NetworkLink for that network.
-
+        
         Ensure that each defined MTU is a rational size, say > 1400 and < 64000
         """
         message_list = []
