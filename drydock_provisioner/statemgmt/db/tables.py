@@ -96,3 +96,14 @@ class BootActionStatus(ExtendTable):
         Column('identity_key', pg.BYTEA(32)),
         Column('action_status', String(32)),
     ]
+
+
+class BuildData(ExtendTable):
+    """Table for persisting node build data."""
+
+    __tablename__ = 'build_data'
+
+    __schema__ = [
+        Column('node_name', String(32)),
+        Column('task_id', pg.BYTEA(16)),
+    ]
