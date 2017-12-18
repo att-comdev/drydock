@@ -641,7 +641,8 @@ class DrydockState(object):
                             'SELECT DISTINCT ON (generator) build_data.* '
                             'FROM build_data '
                             'WHERE build_data.node_name = :nodename '
-                            'ORDER BY generator, build_data.collected_date DESC')
+                            'ORDER BY generator, build_data.collected_date DESC'
+                        )
                         rs = conn.execute(query, nodename=node_name)
                     else:
                         query = self.build_data_tbl.select().where(
@@ -656,7 +657,8 @@ class DrydockState(object):
                         query = sql.text(
                             'SELECT DISTINCT ON (generator), build_data.* '
                             'FROM build_data '
-                            'ORDER BY generator, build_data.collected.date DESC')
+                            'ORDER BY generator, build_data.collected.date DESC'
+                        )
                         rs = conn.execute(query)
                     else:
                         query = self.build_data_tbl.select()
