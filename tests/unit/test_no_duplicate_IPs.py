@@ -22,8 +22,8 @@ class TestDuplicateIPs(object):
         input_file = input_files.join("no_duplicate_IPs.yaml")
         design_ref = "file://%s" % str(input_file)
 
-        orch = Orchestrator(state_manager=drydock_state,
-                            ingester=deckhand_ingester)
+        orch = Orchestrator(
+            state_manager=drydock_state, ingester=deckhand_ingester)
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
@@ -39,8 +39,8 @@ class TestDuplicateIPs(object):
             "no_duplicate_IPs_no_baremetal_node.yaml")
         design_ref = "file://%s" % str(input_file)
 
-        orch = Orchestrator(state_manager=drydock_state,
-                            ingester=deckhand_ingester)
+        orch = Orchestrator(
+            state_manager=drydock_state, ingester=deckhand_ingester)
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
@@ -50,13 +50,13 @@ class TestDuplicateIPs(object):
         assert msg.get('message') == 'No BaremetalNodes Found.'
         assert msg.get('error') is False
 
-    def test_no_duplicate_IPs_no_addressing(
-            self, input_files, drydock_state, deckhand_ingester):
+    def test_no_duplicate_IPs_no_addressing(self, input_files, drydock_state,
+                                            deckhand_ingester):
         input_file = input_files.join("no_duplicate_IPs_no_addressing.yaml")
         design_ref = "file://%s" % str(input_file)
 
-        orch = Orchestrator(state_manager=drydock_state,
-                            ingester=deckhand_ingester)
+        orch = Orchestrator(
+            state_manager=drydock_state, ingester=deckhand_ingester)
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
@@ -66,14 +66,14 @@ class TestDuplicateIPs(object):
         assert msg.get('message') == 'No BaremetalNodes Found.'
         assert msg.get('error') is False
 
-    def test_invalid_no_duplicate_IPs(
-            self, input_files, drydock_state, deckhand_ingester):
+    def test_invalid_no_duplicate_IPs(self, input_files, drydock_state,
+                                      deckhand_ingester):
         input_file = input_files.join(
             "invalid_no_duplicate_IPs_addresses_duplicated.yaml")
         design_ref = "file://%s" % str(input_file)
 
-        orch = Orchestrator(state_manager=drydock_state,
-                            ingester=deckhand_ingester)
+        orch = Orchestrator(
+            state_manager=drydock_state, ingester=deckhand_ingester)
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
