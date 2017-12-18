@@ -252,7 +252,9 @@ class Orchestrator(object):
             for n in nodes or []:
                 n.compile_applied_model(site_design)
         except AttributeError:
-            self.logger.debug("Model inheritance skipped, no node definitions in site design.")
+            self.logger.debug(
+                "Model inheritance skipped, no node definitions in site design."
+            )
 
         return
 
