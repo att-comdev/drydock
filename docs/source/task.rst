@@ -144,4 +144,24 @@ consist of the below::
     "ts": iso8601 UTC timestamp,
   }
 
+Task Build Data
+~~~~~~~~~~~~~~~
 
+When querying the detail state of an existing task, adding the parameter ``builddata=true``
+in the query string will add one additional field with a list of build data elements
+collected by this task.::
+
+    {
+      "Kind": "Task",
+      "apiVersion": "v1",
+      ....
+      "build_data": [
+        {
+          "node_name": "foo",
+          "task_id": "uuid",
+          "collected_data": iso8601 UTC timestamp,
+          "generator": "lshw",
+          "data_format": "application/json",
+          "data_element": "{ \"id\": \"foo\", \"class\": \"system\" ...}"
+        }
+      ]
