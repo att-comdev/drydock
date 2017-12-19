@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af172d69_7421b5a6",
+        "filename": "docs/source/API.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-19T23:48:38Z",
+      "side": 1,
+      "message": "documents",
+      "range": {
+        "startLine": 80,
+        "startChar": 46,
+        "endLine": 80,
+        "endChar": 59
+      },
+      "revId": "5f91392e5705ffd31e03c37ad84cfb07df0b6ea8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "deaf04e1_afff82fe",
+        "filename": "docs/source/validatedesign.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-19T23:48:38Z",
+      "side": 1,
+      "message": "YAMLs",
+      "range": {
+        "startLine": 6,
+        "startChar": 104,
+        "endLine": 6,
+        "endChar": 109
+      },
+      "revId": "5f91392e5705ffd31e03c37ad84cfb07df0b6ea8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c515aa86_78de48f6",
+        "filename": "docs/source/validatedesign.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-19T23:48:38Z",
+      "side": 1,
+      "message": "POSTed",
+      "range": {
+        "startLine": 13,
+        "startChar": 21,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "5f91392e5705ffd31e03c37ad84cfb07df0b6ea8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db5ed924_b4229813",
+        "filename": "docs/source/validatedesign.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-19T23:48:38Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right to me. The end user shouldn\u0027t care what internal endpoint (which I think is incorrect anyway as rendered-documents is a GET, not a POST) Drydock uses to do the validation. This should return application/json and POST to Drydock\u0027s validate API, not Deckhand\u0027s API.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 5
+      },
+      "revId": "5f91392e5705ffd31e03c37ad84cfb07df0b6ea8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "591818ac_3e322a87",
+        "filename": "docs/source/validatedesign.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-19T23:48:38Z",
+      "side": 1,
+      "message": "This applies to the entire section below this and is a comment aimed at efficiency and maintainability, not content.\n\nSphinx gives you some great tools to dynamically build out this documentation.\n\nRecall that each of the validation checks has (or should) contain a docstring with a brief description as to what the validation is responsible for validating.\n\nSo, this sections can be refactored to:\n\nValidation Checks\n-----------------\n\n.. autoclass:: drydock_provisioner.orchestrator.validations.validator.Validator\n  :members:\n\n\nThat\u0027ll include documentation for all docstrings in public methods; for example, the \"Rational Network Bond\" section will use the docstring contained in:\n\n    https://github.com/att-comdev/drydock/blob/master/drydock_provisioner/orchestrator/validations/validator.py#L56\n\nIf the docstring in the code itself is deficient, then it can be updated there.\n\nThis way, you knock out 2 birds with one stone: have good documentation in the codebase itself, and documentation that doesn\u0027t need to be maintained when the code itself changes. Plus, this way developers can also easily find where stuff is implemented when they look at the documentation too.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "5f91392e5705ffd31e03c37ad84cfb07df0b6ea8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "004de665_ccfd01b0",
+        "filename": "docs/source/validatedesign.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-19T23:48:38Z",
+      "side": 1,
+      "message": "s/This/These\ns/send/sent",
+      "revId": "5f91392e5705ffd31e03c37ad84cfb07df0b6ea8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0f03957_4c3ac058",
+        "filename": "docs/source/validatedesign.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-19T23:48:38Z",
+      "side": 1,
+      "message": "ensures",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "5f91392e5705ffd31e03c37ad84cfb07df0b6ea8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
