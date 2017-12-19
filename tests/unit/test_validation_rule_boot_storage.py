@@ -57,7 +57,7 @@ class TestRationalBootStorage(object):
 
     def test_invalid_boot_storage_root_not_set(self, deckhand_ingester, drydock_state, input_files):
 
-        input_file = input_files.join("invalid_boot_storage_root_not_set.yaml")
+        input_file = input_files.join("invalid_validation.yaml")
         design_ref = "file://%s" % str(input_file)
 
         orch = Orchestrator(state_manager=drydock_state, ingester=deckhand_ingester)
