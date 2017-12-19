@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a294eb1_ed63ffbf",
+        "filename": "docs/source/blueprints/build_data.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-19T23:58:36Z",
+      "side": 1,
+      "message": "nit: this is one character too long",
+      "range": {
+        "startLine": 19,
+        "startChar": 18,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "59e17366d5136fed6054df871442a27e38df0287",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4233e83_1c8bae31",
+        "filename": "docs/source/blueprints/build_data.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-19T23:58:36Z",
+      "side": 1,
+      "message": "including",
+      "range": {
+        "startLine": 48,
+        "startChar": 59,
+        "endLine": 48,
+        "endChar": 67
+      },
+      "revId": "59e17366d5136fed6054df871442a27e38df0287",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67ac658c_18effbf0",
+        "filename": "docs/source/blueprints/build_data.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-19T23:58:36Z",
+      "side": 1,
+      "message": "nit: Should specify that this thing is to be added to ``/api/v1.0/tasks/{task_id}/`` request because I had to read this all the way to the end before understanding",
+      "revId": "59e17366d5136fed6054df871442a27e38df0287",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d333c62_31c79cf0",
+        "filename": "docs/source/blueprints/build_data.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-19T23:58:36Z",
+      "side": 1,
+      "message": "WS",
+      "range": {
+        "startLine": 63,
+        "startChar": 75,
+        "endLine": 63,
+        "endChar": 76
+      },
+      "revId": "59e17366d5136fed6054df871442a27e38df0287",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64830dc3_21c81ad1",
+        "filename": "docs/source/blueprints/build_data.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-19T23:58:36Z",
+      "side": 1,
+      "message": "an",
+      "range": {
+        "startLine": 73,
+        "startChar": 61,
+        "endLine": 73,
+        "endChar": 62
+      },
+      "revId": "59e17366d5136fed6054df871442a27e38df0287",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c31dde03_9ef2f3ae",
+        "filename": "docs/source/blueprints/index.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-19T23:58:36Z",
+      "side": 1,
+      "message": "This stuff is too long.\n\nWhen you later add warning-is-error\u003dTrue check to your setup.py file (or setup.cfg) then all this stuff will cause your docs job to fail.",
+      "range": {
+        "startLine": 17,
+        "startChar": 18,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "59e17366d5136fed6054df871442a27e38df0287",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c19e0912_fc719218",
+        "filename": "docs/source/blueprints/index.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-19T23:58:36Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "59e17366d5136fed6054df871442a27e38df0287",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd1904c6_2bc939d7",
+        "filename": "docs/source/blueprints/index.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-19T23:58:36Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "59e17366d5136fed6054df871442a27e38df0287",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
