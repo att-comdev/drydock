@@ -36,7 +36,7 @@ class TestMtu(object):
 
     def test_invalid_mtu(self, mocker, deckhand_ingester, drydock_state, input_files):
 
-        input_file = input_files.join("invalid_mtu.yaml")
+        input_file = input_files.join("invalid_validation.yaml")
         design_ref = "file://%s" % str(input_file)
 
         orch = Orchestrator(state_manager=drydock_state, ingester=deckhand_ingester)
