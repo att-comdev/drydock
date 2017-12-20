@@ -45,6 +45,30 @@
       "revId": "be4b53714ef59c333309945bda90b074c891d802",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6df7a8d2_7c8f45d5",
+        "filename": "tests/unit/test_validation_rule_no_duplicate_IPs.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-20T02:46:54Z",
+      "side": 1,
+      "message": "yapf formats to 119 line length and tox.ini will be left at 119 line length.",
+      "parentUuid": "be59880a_2aab1471",
+      "range": {
+        "startLine": 81,
+        "startChar": 68,
+        "endLine": 81,
+        "endChar": 83
+      },
+      "revId": "be4b53714ef59c333309945bda90b074c891d802",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
