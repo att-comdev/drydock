@@ -16,6 +16,24 @@
       "revId": "225c417c6b6079478d8d5f084172d6cbf4b45c9e",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9a583a2_b06ae57b",
+        "filename": "docs/source/validatedesign.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-20T15:46:58Z",
+      "side": 1,
+      "message": "okay",
+      "parentUuid": "4dfb7d99_9f385054",
+      "revId": "225c417c6b6079478d8d5f084172d6cbf4b45c9e",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
