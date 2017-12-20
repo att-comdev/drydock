@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e9968d3_4f8bd59f",
+        "filename": "drydock_provisioner/orchestrator/orchestrator.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2017-12-20T22:11:02Z",
+      "side": 1,
+      "message": "Reverse these",
+      "range": {
+        "startLine": 552,
+        "startChar": 25,
+        "endLine": 552,
+        "endChar": 43
+      },
+      "revId": "0814e1e81e0c45891f559a5f369aa0fe0f16e601",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
