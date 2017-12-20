@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "e1c83d5d_a76509c7",
+        "filename": "docs/source/validatedesign.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2017-12-20T15:38:08Z",
+      "side": 1,
+      "message": "This is correct per the UCP API conventions at [0].\n\n[0] https://github.com/att-comdev/ucp-integration/blob/master/docs/api-conventions.md",
+      "parentUuid": "b28ee873_e728c001",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 5
+      },
+      "revId": "5f91392e5705ffd31e03c37ad84cfb07df0b6ea8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "591818ac_3e322a87",
         "filename": "docs/source/validatedesign.rst",
         "patchSetId": 3
