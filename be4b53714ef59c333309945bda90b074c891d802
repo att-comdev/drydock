@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cbbf3de6_7934142d",
+        "filename": "tests/unit/test_validation_rule_no_duplicate_IPs.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2017-12-20T15:37:16Z",
+      "side": 1,
+      "message": "I plan on uploading another ps to reduce the size for all the valid yamls as well so I will include it there and update all of the other unit tests too.",
+      "parentUuid": "8c134aa1_30e249f0",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 9
+      },
+      "revId": "be4b53714ef59c333309945bda90b074c891d802",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be59880a_2aab1471",
         "filename": "tests/unit/test_validation_rule_no_duplicate_IPs.py",
         "patchSetId": 2
