@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c134aa1_30e249f0",
+        "filename": "tests/unit/test_validation_rule_no_duplicate_IPs.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-12-20T02:35:49Z",
+      "side": 1,
+      "message": "can this move to section in front of the module import?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 9
+      },
+      "revId": "be4b53714ef59c333309945bda90b074c891d802",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be59880a_2aab1471",
+        "filename": "tests/unit/test_validation_rule_no_duplicate_IPs.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-12-20T02:35:49Z",
+      "side": 1,
+      "message": "because the tox.ini allows line length \u003e 80, this isn\u0027t failing pep8, but it is likely to be changed if you run yapf.  Instead of periodically running yapf, you might well do this now or update tox.ini.",
+      "range": {
+        "startLine": 81,
+        "startChar": 68,
+        "endLine": 81,
+        "endChar": 83
+      },
+      "revId": "be4b53714ef59c333309945bda90b074c891d802",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
