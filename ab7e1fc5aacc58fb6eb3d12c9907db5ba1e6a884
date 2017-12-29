@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b915a6a3_7a19ee51",
+        "filename": "charts/drydock/templates/deployment.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1011947
+      },
+      "writtenOn": "2017-12-29T03:20:11Z",
+      "side": 1,
+      "message": "Agree. Will update in next p.s.",
+      "parentUuid": "7ab80461_6723361d",
+      "range": {
+        "startLine": 19,
+        "startChar": 28,
+        "endLine": 19,
+        "endChar": 35
+      },
+      "revId": "ab7e1fc5aacc58fb6eb3d12c9907db5ba1e6a884",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5b53ea8_321a5df3",
         "filename": "charts/drydock/templates/job-drydock-db-init.yaml",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2017-12-29T03:11:29Z",
       "side": 1,
       "message": "After reading this, I\u0027d clarify my comments with another post.  The file name is -db-init, the serviceAccountName is init - but everywhere else it is db_sync.  The opposite hods for -db-sync.  Should something be swapped so the two files are consistent?",
+      "revId": "ab7e1fc5aacc58fb6eb3d12c9907db5ba1e6a884",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe0c1b84_bc5beab2",
+        "filename": "charts/drydock/templates/job-drydock-db-init.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1011947
+      },
+      "writtenOn": "2017-12-29T03:20:11Z",
+      "side": 1,
+      "message": "Good point. I am not sure why is this the case too. I will keep the file names and swapped sync/init instead in the next p.s.",
+      "parentUuid": "f5b53ea8_321a5df3",
       "revId": "ab7e1fc5aacc58fb6eb3d12c9907db5ba1e6a884",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
