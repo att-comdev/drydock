@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "05066be1_d54e8930",
+        "filename": "charts/drydock/templates/job-drydock-db-init.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1011947
+      },
+      "writtenOn": "2017-12-29T03:45:27Z",
+      "side": 1,
+      "message": "Agree. Will make the necessary updates.",
+      "parentUuid": "e0aae167_9d22fda2",
+      "range": {
+        "startLine": 45,
+        "startChar": 20,
+        "endLine": 45,
+        "endChar": 34
+      },
+      "revId": "8caf5840edca7f1e89254b4708741865cc94efbf",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6fcac8b_0b58a596",
         "filename": "charts/drydock/templates/job-drydock-db-sync.yaml",
         "patchSetId": 3
@@ -174,6 +198,30 @@
       "writtenOn": "2017-12-29T03:29:35Z",
       "side": 1,
       "message": "check env to see if you need all this for db_sync",
+      "range": {
+        "startLine": 44,
+        "startChar": 10,
+        "endLine": 44,
+        "endChar": 13
+      },
+      "revId": "8caf5840edca7f1e89254b4708741865cc94efbf",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee9979c1_62da9a46",
+        "filename": "charts/drydock/templates/job-drydock-db-sync.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1011947
+      },
+      "writtenOn": "2017-12-29T03:45:27Z",
+      "side": 1,
+      "message": "Agree. Will make the necessary updates.",
+      "parentUuid": "a73fcf9c_15ec369c",
       "range": {
         "startLine": 44,
         "startChar": 10,
