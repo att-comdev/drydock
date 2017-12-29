@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ee6a930_eb0618cb",
+        "filename": "charts/drydock/templates/job-drydock-db-init.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-12-29T03:29:35Z",
+      "side": 1,
+      "message": "s/sync/init",
+      "range": {
+        "startLine": 17,
+        "startChar": 39,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "8caf5840edca7f1e89254b4708741865cc94efbf",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2c176d_02392094",
+        "filename": "charts/drydock/templates/job-drydock-db-init.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-12-29T03:29:35Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 19,
+        "startChar": 42,
+        "endLine": 19,
+        "endChar": 49
+      },
+      "revId": "8caf5840edca7f1e89254b4708741865cc94efbf",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e37f3808_e75a8ee0",
+        "filename": "charts/drydock/templates/job-drydock-db-init.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-12-29T03:29:35Z",
+      "side": 1,
+      "message": "ditto?",
+      "range": {
+        "startLine": 43,
+        "startChar": 51,
+        "endLine": 43,
+        "endChar": 66
+      },
+      "revId": "8caf5840edca7f1e89254b4708741865cc94efbf",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0aae167_9d22fda2",
+        "filename": "charts/drydock/templates/job-drydock-db-init.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-12-29T03:29:35Z",
+      "side": 1,
+      "message": "the init might need more than DB_URL.  You might need to double check",
+      "range": {
+        "startLine": 45,
+        "startChar": 20,
+        "endLine": 45,
+        "endChar": 34
+      },
+      "revId": "8caf5840edca7f1e89254b4708741865cc94efbf",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6fcac8b_0b58a596",
+        "filename": "charts/drydock/templates/job-drydock-db-sync.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-12-29T03:29:35Z",
+      "side": 1,
+      "message": "sync",
+      "range": {
+        "startLine": 17,
+        "startChar": 25,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "8caf5840edca7f1e89254b4708741865cc94efbf",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "008735dc_8b42a9e1",
+        "filename": "charts/drydock/templates/job-drydock-db-sync.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-12-29T03:29:35Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 19,
+        "startChar": 42,
+        "endLine": 19,
+        "endChar": 49
+      },
+      "revId": "8caf5840edca7f1e89254b4708741865cc94efbf",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c85c0a9_5320253e",
+        "filename": "charts/drydock/templates/job-drydock-db-sync.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-12-29T03:29:35Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 43,
+        "startChar": 51,
+        "endLine": 43,
+        "endChar": 66
+      },
+      "revId": "8caf5840edca7f1e89254b4708741865cc94efbf",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a73fcf9c_15ec369c",
+        "filename": "charts/drydock/templates/job-drydock-db-sync.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-12-29T03:29:35Z",
+      "side": 1,
+      "message": "check env to see if you need all this for db_sync",
+      "range": {
+        "startLine": 44,
+        "startChar": 10,
+        "endLine": 44,
+        "endChar": 13
+      },
+      "revId": "8caf5840edca7f1e89254b4708741865cc94efbf",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
