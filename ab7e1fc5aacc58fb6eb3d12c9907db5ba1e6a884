@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ab80461_6723361d",
+        "filename": "charts/drydock/templates/deployment.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-12-29T02:57:15Z",
+      "side": 1,
+      "message": "drydock-api",
+      "range": {
+        "startLine": 19,
+        "startChar": 28,
+        "endLine": 19,
+        "endChar": 35
+      },
+      "revId": "ab7e1fc5aacc58fb6eb3d12c9907db5ba1e6a884",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c2ba14d_89bc4325",
+        "filename": "charts/drydock/templates/job-drydock-db-init.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-12-29T02:57:15Z",
+      "side": 1,
+      "message": "init",
+      "range": {
+        "startLine": 26,
+        "startChar": 19,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "ab7e1fc5aacc58fb6eb3d12c9907db5ba1e6a884",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50086912_b4efb2de",
+        "filename": "charts/drydock/templates/job-drydock-db-init.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-12-29T02:57:15Z",
+      "side": 1,
+      "message": "init?",
+      "range": {
+        "startLine": 31,
+        "startChar": 31,
+        "endLine": 31,
+        "endChar": 35
+      },
+      "revId": "ab7e1fc5aacc58fb6eb3d12c9907db5ba1e6a884",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1bf06a1c_803f36c8",
+        "filename": "charts/drydock/templates/job-drydock-db-sync.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-12-29T02:57:15Z",
+      "side": 1,
+      "message": "sync",
+      "range": {
+        "startLine": 26,
+        "startChar": 19,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "ab7e1fc5aacc58fb6eb3d12c9907db5ba1e6a884",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8292d3da_69cde04b",
+        "filename": "charts/drydock/templates/job-drydock-db-sync.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2017-12-29T02:57:15Z",
+      "side": 1,
+      "message": "sync?",
+      "range": {
+        "startLine": 31,
+        "startChar": 31,
+        "endLine": 31,
+        "endChar": 35
+      },
+      "revId": "ab7e1fc5aacc58fb6eb3d12c9907db5ba1e6a884",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
