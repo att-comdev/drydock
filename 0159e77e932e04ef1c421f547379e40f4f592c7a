@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "ae50a84f_a8e34f83",
+        "filename": "drydock_provisioner/policy.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-02T22:27:27Z",
+      "side": 1,
+      "message": "build",
+      "range": {
+        "startLine": 100,
+        "startChar": 18,
+        "endLine": 100,
+        "endChar": 22
+      },
+      "revId": "0159e77e932e04ef1c421f547379e40f4f592c7a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e2b5bb4_1aa403e8",
+        "filename": "tests/integration/postgres/test_api_builddata.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-02T22:27:27Z",
+      "side": 1,
+      "message": "Would be good to add a test for \n\n        resp \u003d falcontest.simulate_get(\n            url, headers\u003dreq_hdr, query_string\u003d\"builddata\u003dtrue\")\n\nas well",
+      "revId": "0159e77e932e04ef1c421f547379e40f4f592c7a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0138c657_2b914ad5",
+        "filename": "tests/integration/postgres/test_api_builddata.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-02T22:27:27Z",
+      "side": 1,
+      "message": "More succinct:\n\n    for i in range(count):",
+      "range": {
+        "startLine": 110,
+        "startChar": 16,
+        "endLine": 111,
+        "endChar": 32
+      },
+      "revId": "0159e77e932e04ef1c421f547379e40f4f592c7a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "990d1ef5_62b37bbb",
         "filename": "tests/integration/postgres/test_api_builddata.py",
         "patchSetId": 6
@@ -18,6 +81,29 @@
         "startChar": 65,
         "endLine": 114,
         "endChar": 28
+      },
+      "revId": "0159e77e932e04ef1c421f547379e40f4f592c7a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "181174f2_d8fd3300",
+        "filename": "tests/integration/postgres/test_api_builddata.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-02T22:27:27Z",
+      "side": 1,
+      "message": "Unused",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 19
       },
       "revId": "0159e77e932e04ef1c421f547379e40f4f592c7a",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
