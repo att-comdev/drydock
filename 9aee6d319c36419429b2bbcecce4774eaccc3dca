@@ -34,6 +34,24 @@
       "revId": "9aee6d319c36419429b2bbcecce4774eaccc3dca",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db4ca162_6bc240b1",
+        "filename": "charts/drydock/templates/job-ks-user.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1010324
+      },
+      "writtenOn": "2018-01-02T22:36:24Z",
+      "side": 1,
+      "message": "yes - in follow-on work we will be using the rc name for both the service account and network policy for the pods it owns.\n\nThe rc (and most object names) will also be receiving an update to allow concurrent deployments of charts - at which point we will consolidate this into a single variable.",
+      "parentUuid": "92c42ac3_72d8c069",
+      "revId": "9aee6d319c36419429b2bbcecce4774eaccc3dca",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
