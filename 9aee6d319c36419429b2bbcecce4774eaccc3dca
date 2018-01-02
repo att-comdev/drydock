@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a0cc198_c6525229",
+        "filename": "charts/drydock/templates/job-ks-user.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-02T15:12:24Z",
+      "side": 1,
+      "message": "It seems to me these account names should be centralized in the values.yaml to allow overrides if needed.",
+      "revId": "9aee6d319c36419429b2bbcecce4774eaccc3dca",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
