@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6c0ba551_e2f243d3",
+        "filename": "drydock_provisioner/policy.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-03T15:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae50a84f_a8e34f83",
+      "range": {
+        "startLine": 100,
+        "startChar": 18,
+        "endLine": 100,
+        "endChar": 22
+      },
+      "revId": "0159e77e932e04ef1c421f547379e40f4f592c7a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e2b5bb4_1aa403e8",
         "filename": "tests/integration/postgres/test_api_builddata.py",
         "patchSetId": 6
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "fe772d32_d8bc2eec",
+        "filename": "tests/integration/postgres/test_api_builddata.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-03T15:41:32Z",
+      "side": 1,
+      "message": "Done in test_api_tasks.py",
+      "parentUuid": "1e2b5bb4_1aa403e8",
+      "revId": "0159e77e932e04ef1c421f547379e40f4f592c7a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0138c657_2b914ad5",
         "filename": "tests/integration/postgres/test_api_builddata.py",
         "patchSetId": 6
@@ -53,6 +95,30 @@
       "writtenOn": "2018-01-02T22:27:27Z",
       "side": 1,
       "message": "More succinct:\n\n    for i in range(count):",
+      "range": {
+        "startLine": 110,
+        "startChar": 16,
+        "endLine": 111,
+        "endChar": 32
+      },
+      "revId": "0159e77e932e04ef1c421f547379e40f4f592c7a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c884a3de_e0cd12be",
+        "filename": "tests/integration/postgres/test_api_builddata.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-03T15:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0138c657_2b914ad5",
       "range": {
         "startLine": 110,
         "startChar": 16,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "2fc21d52_5ae62ab0",
+        "filename": "tests/integration/postgres/test_api_builddata.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-03T15:41:32Z",
+      "side": 1,
+      "message": "I\u0027m not really sure, I\u0027m guessing this was a YAPF formatting decision as I doubt I would have split the line in an empty call.",
+      "parentUuid": "990d1ef5_62b37bbb",
+      "range": {
+        "startLine": 113,
+        "startChar": 65,
+        "endLine": 114,
+        "endChar": 28
+      },
+      "revId": "0159e77e932e04ef1c421f547379e40f4f592c7a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "181174f2_d8fd3300",
         "filename": "tests/integration/postgres/test_api_builddata.py",
         "patchSetId": 6
@@ -99,6 +189,30 @@
       "writtenOn": "2018-01-02T22:27:27Z",
       "side": 1,
       "message": "Unused",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 19
+      },
+      "revId": "0159e77e932e04ef1c421f547379e40f4f592c7a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "267b8e82_c024eb14",
+        "filename": "tests/integration/postgres/test_api_builddata.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-03T15:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "181174f2_d8fd3300",
       "range": {
         "startLine": 151,
         "startChar": 0,
