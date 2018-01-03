@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "47821963_a10ee174",
+        "filename": "docs/source/blueprints/build_data.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-03T15:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40362741_179c00c0",
+      "range": {
+        "startLine": 43,
+        "startChar": 69,
+        "endLine": 43,
+        "endChar": 70
+      },
+      "revId": "c82e09562c904e413169afd9364f2200c652db0b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4eaeaa8c_4c99d181",
         "filename": "docs/source/blueprints/build_data.rst",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-12-27T22:08:51Z",
       "side": 1,
       "message": "Is this a space? Not sure what a red highlight means.",
+      "range": {
+        "startLine": 63,
+        "startChar": 75,
+        "endLine": 63,
+        "endChar": 76
+      },
+      "revId": "c82e09562c904e413169afd9364f2200c652db0b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7cc3c25_e03c9db6",
+        "filename": "docs/source/blueprints/build_data.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-03T15:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eaeaa8c_4c99d181",
       "range": {
         "startLine": 63,
         "startChar": 75,
