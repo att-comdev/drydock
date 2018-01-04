@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ceb582b5_ec6ca3db",
+        "filename": "docs/source/API.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-04T01:26:12Z",
+      "side": 1,
+      "message": "they",
+      "range": {
+        "startLine": 80,
+        "startChar": 63,
+        "endLine": 80,
+        "endChar": 65
+      },
+      "revId": "e20e8ed0d972d66a55d105a26c05a6ed797dbda9",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ecb0bba_7769c5ed",
+        "filename": "docs/source/validatedesign.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-04T01:26:12Z",
+      "side": 1,
+      "message": "This won\u0027t render correctly.\n\nIs v1.0 the parent header of Validation Checks?\n\nIf so:\n\nv1.0\n----\n\nValidation Checks\n^^^^^^^^^^^^^^^^^\n\nSee: http://www.sphinx-doc.org/en/stable/rest.html#sections",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "e20e8ed0d972d66a55d105a26c05a6ed797dbda9",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
