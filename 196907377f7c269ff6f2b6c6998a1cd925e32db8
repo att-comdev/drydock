@@ -22,6 +22,30 @@
       "revId": "196907377f7c269ff6f2b6c6998a1cd925e32db8",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ccd0d8b8_1f4fb148",
+        "filename": "docs/source/bootaction.rst",
+        "patchSetId": 16
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-05T19:11:49Z",
+      "side": 1,
+      "message": "It is in [0] along with supportive changes elsewhere.\n\n[0] https://review.gerrithub.io/#/c/391815/17/drydock_provisioner/orchestrator/orchestrator.py",
+      "parentUuid": "290c8dc7_c3e0bc8d",
+      "range": {
+        "startLine": 40,
+        "startChar": 21,
+        "endLine": 41,
+        "endChar": 70
+      },
+      "revId": "196907377f7c269ff6f2b6c6998a1cd925e32db8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
