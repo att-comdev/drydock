@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1ac1361_65f50a5f",
+        "filename": "drydock_provisioner/objects/builddata.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-05T03:57:16Z",
+      "side": 1,
+      "message": "You can group these two drydock imports together",
+      "revId": "69f5e84c8dcf51351438e827800a52a41fc9a398",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3f91ca7_5f601c31",
+        "filename": "drydock_provisioner/objects/builddata.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-05T03:57:16Z",
+      "side": 1,
+      "message": "date",
+      "range": {
+        "startLine": 29,
+        "startChar": 20,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "69f5e84c8dcf51351438e827800a52a41fc9a398",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34d19bb7_8982283f",
+        "filename": "drydock_provisioner/objects/builddata.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-05T03:57:16Z",
+      "side": 1,
+      "message": "Won\u0027t ever be None because you default to datetime.utcnow() on L58",
+      "range": {
+        "startLine": 81,
+        "startChar": 12,
+        "endLine": 81,
+        "endChar": 47
+      },
+      "revId": "69f5e84c8dcf51351438e827800a52a41fc9a398",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "873b8330_3ac44676",
+        "filename": "drydock_provisioner/objects/builddata.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-05T03:57:16Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 106,
+        "endChar": 47
+      },
+      "revId": "69f5e84c8dcf51351438e827800a52a41fc9a398",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09d3df44_f1417b59",
+        "filename": "drydock_provisioner/statemgmt/state.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-05T03:57:16Z",
+      "side": 1,
+      "message": "Could probably add LIMIT 1 here",
+      "revId": "69f5e84c8dcf51351438e827800a52a41fc9a398",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8eed7d5e_f4c24661",
+        "filename": "drydock_provisioner/statemgmt/state.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-05T03:57:16Z",
+      "side": 1,
+      "message": "Could probably add LIMIT 1 here",
+      "revId": "69f5e84c8dcf51351438e827800a52a41fc9a398",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cfb4068e_6111275f",
+        "filename": "tests/integration/postgres/test_postgres_builddata.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-05T03:57:16Z",
+      "side": 1,
+      "message": "with",
+      "range": {
+        "startLine": 41,
+        "startChar": 31,
+        "endLine": 41,
+        "endChar": 35
+      },
+      "revId": "69f5e84c8dcf51351438e827800a52a41fc9a398",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
