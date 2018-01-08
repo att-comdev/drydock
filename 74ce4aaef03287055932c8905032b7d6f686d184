@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e92be60a_e5e9203b",
+        "filename": "docs/source/task.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-08T22:52:37Z",
+      "side": 1,
+      "message": "This is not inconsistent with L123,156",
+      "range": {
+        "startLine": 91,
+        "startChar": 21,
+        "endLine": 91,
+        "endChar": 26
+      },
+      "revId": "74ce4aaef03287055932c8905032b7d6f686d184",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
