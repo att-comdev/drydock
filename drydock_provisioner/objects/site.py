@@ -99,6 +99,11 @@ class Repository(base.DrydockObject):
 
     fields = {
         'name': ovo_fields.StringField(),
+        'url': ovo_fields.StringField(),
+        'distributions': ovo_fields.ListOfStringsField(default=['xenial','xenial-updates','xenial-security']),
+        'components': ovo_fields.ListOfStringsField(default=['main','restricted']),
+        'arches': ovo_fields.ListOfStringsField(nullable=True),
+        'gpgkey': ovo_fields.StringField(),
     }
 
     def __init__(self, **kwargs):
