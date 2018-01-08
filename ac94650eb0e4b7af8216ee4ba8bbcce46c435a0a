@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de077695_59251948",
+        "filename": "tests/integration/postgres/test_api_builddata.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1013049
+      },
+      "writtenOn": "2018-01-08T21:05:24Z",
+      "side": 1,
+      "message": "Shoud TODOs be committed to master?",
+      "range": {
+        "startLine": 136,
+        "startChar": 6,
+        "endLine": 136,
+        "endChar": 21
+      },
+      "revId": "ac94650eb0e4b7af8216ee4ba8bbcce46c435a0a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
