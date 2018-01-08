@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce42a8b9_89dca894",
+        "filename": "docs/source/task.rst",
+        "patchSetId": 13
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1011940
+      },
+      "writtenOn": "2018-01-08T19:55:14Z",
+      "side": 1,
+      "message": "would this be v1.0?",
+      "revId": "58437409a86a5cc1dad023a1018ee563af57e2c9",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d47e27b5_44ef546f",
+        "filename": "drydock_provisioner/control/nodes.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1011940
+      },
+      "writtenOn": "2018-01-08T19:55:14Z",
+      "side": 1,
+      "message": "Move to separate source module?",
+      "revId": "58437409a86a5cc1dad023a1018ee563af57e2c9",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
