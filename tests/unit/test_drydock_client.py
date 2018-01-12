@@ -52,9 +52,9 @@ def test_session_init_uuid_token():
 
 def test_session_init_fernet_token():
     host = 'foo.bar.baz'
-    token = 'gAAAAABU7roWGiCuOvgFcckec-0ytpGnMZDBLG9hA7Hr9qfvdZDHjsak39YN98HXxoYLIqVm' \
-            '19Egku5YR3wyI7heVrOmPNEtmr-fIM1rtahudEdEAPM4HCiMrBmiA1Lw6SU8jc2rPLC7FK7n' \
-            'BCia_BGhG17NVHuQu0S7waA306jyKNhHwUnpsBQ'
+    token = 'gAAAAABU7roWGiCuOvgFcckec-0ytpGnMZDBLG9hA7Hr9qfvdZDHjsak39YN9' \
+            '8HXxoYLIqVm19Egku5YR3wyI7heVrOmPNEtmr-fIM1rtahudEdEAPM4HCiMrB' \
+            'miA1Lw6SU8jc2rPLC7FK7nBCia_BGhG17NVHuQu0S7waA306jyKNhHwUnpsBQ'
 
     dd_ses = dc_session.DrydockSession(host, token=token)
 
