@@ -29,12 +29,21 @@ class DrydockSession(object):
     """
 
     def __init__(self, host, port=None, scheme='http', token=None,
-                 marker=None):
+                 marker=None, os_project_domain_name=None,
+                 os_user_domain_name=None, os_project_name=None,
+                 os_username=None, os_password=None, os_auth_url=None):
         self.__session = requests.Session()
-        self.__session.headers.update({
-            'X-Auth-Token': token,
-            'X-Context-Marker': marker
-        })
+
+        if token:
+            self.__session.headers.update({
+                'X-Auth-Token': token,
+                'X-Context-Marker': marker
+            })
+        else:
+            self.__session.headers.update({
+                'X-Context-Marker': marker
+            })
+
         self.host = host
         self.scheme = scheme
 
@@ -51,6 +60,17 @@ class DrydockSession(object):
 
         self.logger = logging.getLogger(__name__)
 
+        self.num_retry = 3
+
+        self. keystone_env = {
+            'project_domain_name': os_project_domain_name,
+            'user_domain_name': os_user_domain_name,
+            'project_name': os_project_name,
+            'username': os_username,
+            'password': os_password,
+            'auth_url': os_auth_url,
+        }
+
     def get(self, endpoint, query=None):
         """
         Send a GET request to Drydock.
@@ -59,8 +79,21 @@ class DrydockSession(object):
         :param dict query: A dict of k, v pairs to add to the query string
         :return: A requests.Response object
         """
-        resp = self.__session.get(
-            self.base_url + endpoint, params=query, timeout=10)
+        try:
+            for index in range(self.num_retry):
+
+                resp = self.__session.get(
+                    self.base_url + endpoint, params=query, timeout=10)
+
+                if resp.status_code == 401:
+                    self.refresh_token()
+                else:
+                    return resp
+
+            raise RetriesExceeded('Retries Exceeded, resp.status_code = 401')
+
+        except RetriesExceeded as e:
+            e.print_exception()
 
         return resp
 
@@ -75,19 +108,35 @@ class DrydockSession(object):
         :param data: Something json.dumps(s) can serialize. Result will be used as the request body
         :return: A requests.Response object
         """
+        try:
+            for index in range(self.num_retry):
+                self.logger.debug("Sending POST with drydock_client session")
+                if body is not None:
+                    self.logger.debug("Sending POST with explicit body: \n%s" % body)
+                    resp = self.__session.post(
+                        self.base_url + endpoint, params=query, data=body, timeout=10)
+                else:
+                    self.logger.debug("Sending POST with JSON body: \n%s" % str(data))
+                    resp = self.__session.post(
+                        self.base_url + endpoint, params=query, json=data, timeout=10)
 
-        self.logger.debug("Sending POST with drydock_client session")
-        if body is not None:
-            self.logger.debug("Sending POST with explicit body: \n%s" % body)
-            resp = self.__session.post(
-                self.base_url + endpoint, params=query, data=body, timeout=10)
-        else:
-            self.logger.debug("Sending POST with JSON body: \n%s" % str(data))
-            resp = self.__session.post(
-                self.base_url + endpoint, params=query, json=data, timeout=10)
+                if resp.status_code == 401:
+                    self.refresh_token()
+                else:
+                    return resp
+
+            raise RetriesExceeded('Retries Exceeded, resp.status_code = 401')
+
+        except RetriesExceeded as e:
+            e.print_exception()
 
         return resp
 
+    def refresh_token(self):
+        self.logger.debug('401 status code received, refreshing token. Current token = %s' % str(self.token))
+        self.token = KeystoneClient.get_token(auth_info=self.keystone_env)
+        self.__session.headers.update({'X-Auth-Token': self.token})
+        return
 
 class KeystoneClient(object):
     @staticmethod
@@ -126,3 +175,10 @@ class KeystoneClient(object):
         else:
             auth = v3.Password(**kwargs)
         return session.Session(auth=auth)
+
+class RetriesExceeded(Exception):
+    def __init__(self, msg):
+        self.msg = msg
+
+    def print_exception(self):
+        print(self.msg)
