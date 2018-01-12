@@ -13,6 +13,7 @@
 # limitations under the License.
 import pytest
 import responses
+import falcon
 
 import drydock_provisioner.drydock_client.session as dc_session
 import drydock_provisioner.drydock_client.client as dc_client
