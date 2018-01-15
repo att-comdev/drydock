@@ -12,21 +12,35 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+from unittest.mock import MagicMock
+
+import drydock_provisioner.objects as objects
+
 import drydock_provisioner.objects.fields as hd_fields
 from drydock_provisioner.orchestrator.orchestrator import Orchestrator
 from drydock_provisioner.orchestrator.validations.validator import Validator
 
 
 class TestDesignValidator(object):
-    def test_validate_design(self, deckhand_ingester, drydock_state,
+    def test_validate_design(self, deckhand_ingester, drydock_state_mock,
                              input_files):
         """Test the basic validation engine."""
+        def side_effect(**kwargs):
+            build_data = objects.BuildData(
+                node_name="test",
+                task_id="tid",
+                generator="lshw",
+                data_format="text/plain",
+                data_element="<mocktest></mocktest>")
+            return [build_data]
+
+        drydock_state_mock.get_build_data = MagicMock(side_effect=side_effect)
 
         input_file = input_files.join("deckhand_fullsite.yaml")
         design_ref = "file://%s" % str(input_file)
 
         orch = Orchestrator(
-            state_manager=drydock_state, ingester=deckhand_ingester)
+            state_manager=drydock_state_mock, ingester=deckhand_ingester)
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
@@ -37,3 +51,5 @@ class TestDesignValidator(object):
             assert msg.error is False
         assert response.error_count == 0
         assert response.status == hd_fields.ValidationResult.Success
+
+        drydock_state_mock.get_build_data = MagicMock(side_effect=None)

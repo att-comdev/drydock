@@ -12,13 +12,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 """Test postgres integration for task management."""
+from unittest.mock import MagicMock
+
+import drydock_provisioner.objects as objects
 
 from drydock_provisioner.objects import fields as hd_fields
 
 
 class TestBootActionSignal(object):
     def test_bootaction_signal_disable(self, deckhand_orchestrator,
-                                       drydock_state, input_files):
+                                       drydock_state_mock, input_files):
         """Test that disabled signaling omits a status entry in the DB."""
         input_file = input_files.join("deckhand_fullsite.yaml")
         design_ref = "file://%s" % str(input_file)
@@ -32,7 +35,18 @@ class TestBootActionSignal(object):
         # bootactions - one with signaling enabled, one disabled.
         # Validate these counts
 
-        bootactions = drydock_state.get_boot_actions_for_node('compute01')
+        def side_effect(**kwargs):
+            build_data = objects.BuildData(
+                node_name="test",
+                task_id="tid",
+                generator="lshw",
+                data_format="text/plain",
+                data_element="<mocktest></mocktest>")
+            return [build_data]
+
+        drydock_state_mock.get_build_data = MagicMock(side_effect=side_effect)
+
+        bootactions = drydock_state_mock.get_boot_actions_for_node('compute01')
 
         assert len(bootactions) == 1
 
@@ -40,3 +54,5 @@ class TestBootActionSignal(object):
             design_ref=design_ref)
 
         assert len(design_data.bootactions) == 2
+
+        drydock_state_mock.get_build_data = MagicMock(side_effect=None)

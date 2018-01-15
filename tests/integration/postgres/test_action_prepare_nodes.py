@@ -12,6 +12,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 """Generic testing for the orchestrator."""
+from unittest.mock import MagicMock
+
+import drydock_provisioner.objects as objects
+
 import drydock_provisioner.orchestrator.orchestrator as orch
 import drydock_provisioner.objects.fields as hd_fields
 
@@ -20,7 +24,7 @@ from drydock_provisioner.orchestrator.actions.orchestrator import PrepareNodes
 
 class TestActionPrepareNodes(object):
     def test_preparenodes(self, input_files, deckhand_ingester, setup,
-                          drydock_state):
+                          drydock_state_mock):
         input_file = input_files.join("deckhand_fullsite.yaml")
 
         design_ref = "file://%s" % str(input_file)
@@ -32,19 +36,30 @@ class TestActionPrepareNodes(object):
             node_driver = 'drydock_provisioner.drivers.node.driver.NodeDriver'
             network_driver = None
 
+        def side_effect(**kwargs):
+            build_data = objects.BuildData(
+                node_name="test",
+                task_id="tid",
+                generator="lshw",
+                data_format="text/plain",
+                data_element="<mocktest></mocktest>")
+            return [build_data]
+
+        drydock_state_mock.get_build_data = MagicMock(side_effect=side_effect)
+
         orchestrator = orch.Orchestrator(
             enabled_drivers=DummyConf(),
-            state_manager=drydock_state,
+            state_manager=drydock_state_mock,
             ingester=deckhand_ingester)
 
         task = orchestrator.create_task(
             design_ref=design_ref,
             action=hd_fields.OrchestratorAction.PrepareNodes)
 
-        action = PrepareNodes(task, orchestrator, drydock_state)
+        action = PrepareNodes(task, orchestrator, drydock_state_mock)
         action.start()
 
-        task = drydock_state.get_task(task.get_id())
+        task = drydock_state_mock.get_task(task.get_id())
 
         assert task.result.status == hd_fields.ActionResult.Success
 
@@ -53,5 +68,7 @@ class TestActionPrepareNodes(object):
         assert len(task.subtask_id_list) == 2
 
         for st_id in task.subtask_id_list:
-            st = drydock_state.get_task(st_id)
+            st = drydock_state_mock.get_task(st_id)
             assert st.action == hd_fields.OrchestratorAction.PrepareNodes
+
+        drydock_state_mock.get_build_data = MagicMock(side_effect=None)

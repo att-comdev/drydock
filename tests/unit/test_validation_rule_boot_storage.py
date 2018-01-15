@@ -14,20 +14,34 @@
 """Test Validation Rule Rational Boot Storage"""
 
 import re
+from unittest.mock import MagicMock
+
+import drydock_provisioner.objects as objects
 
 from drydock_provisioner.orchestrator.orchestrator import Orchestrator
 from drydock_provisioner.orchestrator.validations.validator import Validator
 
 
 class TestRationalBootStorage(object):
-    def test_boot_storage_rational(self, deckhand_ingester, drydock_state,
+    def test_boot_storage_rational(self, deckhand_ingester, drydock_state_mock,
                                    input_files):
+
+        def side_effect(**kwargs):
+            build_data = objects.BuildData(
+                node_name="test",
+                task_id="tid",
+                generator="lshw",
+                data_format="text/plain",
+                data_element="<mocktest></mocktest>")
+            return [build_data]
+
+        drydock_state_mock.get_build_data = MagicMock(side_effect=side_effect)
 
         input_file = input_files.join("validation.yaml")
         design_ref = "file://%s" % str(input_file)
 
         orch = Orchestrator(
-            state_manager=drydock_state, ingester=deckhand_ingester)
+            state_manager=drydock_state_mock, ingester=deckhand_ingester)
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
@@ -38,14 +52,14 @@ class TestRationalBootStorage(object):
         assert msg.get('error') is False
         assert len(message_list) == 1
 
-    def test_invalid_boot_storage_small(self, deckhand_ingester, drydock_state,
+    def test_invalid_boot_storage_small(self, deckhand_ingester, drydock_state_mock,
                                         input_files):
 
         input_file = input_files.join("invalid_boot_storage_small.yaml")
         design_ref = "file://%s" % str(input_file)
 
         orch = Orchestrator(
-            state_manager=drydock_state, ingester=deckhand_ingester)
+            state_manager=drydock_state_mock, ingester=deckhand_ingester)
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
@@ -60,6 +74,8 @@ class TestRationalBootStorage(object):
             assert msg.get('error')
 
         assert len(message_list) == 4
+
+        drydock_state_mock.get_build_data = MagicMock(side_effect=None)
 
     def test_invalid_boot_storage_root_not_set(self, deckhand_ingester,
                                                drydock_state, input_files):

@@ -12,18 +12,31 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+from unittest.mock import MagicMock
+
 import drydock_provisioner.objects as objects
 
 
 class TestClass(object):
     def test_bootaction_scoping_blankfilter(self, input_files,
-                                            deckhand_orchestrator):
+                                            deckhand_orchestrator_mock, drydock_state_mock):
         """Test a boot action with no node filter scopes correctly."""
+        def side_effect(**kwargs):
+            build_data = objects.BuildData(
+                node_name="test",
+                task_id="tid",
+                generator="lshw",
+                data_format="text/plain",
+                data_element="<mocktest></mocktest>")
+            return [build_data]
+
+        drydock_state_mock.get_build_data = MagicMock(side_effect=side_effect)
+
         input_file = input_files.join("deckhand_fullsite.yaml")
 
         design_ref = "file://%s" % str(input_file)
 
-        design_status, design_data = deckhand_orchestrator.get_effective_site(
+        design_status, design_data = deckhand_orchestrator_mock.get_effective_site(
             design_ref)
 
         assert design_status.status == objects.fields.ActionResult.Success
@@ -36,13 +49,14 @@ class TestClass(object):
                 assert 'controller01' in ba.target_nodes
 
     def test_bootaction_scoping_unionfilter(self, input_files,
-                                            deckhand_orchestrator):
+                                            deckhand_orchestrator_mock, drydock_state_mock):
         """Test a boot action with a union node filter scopes correctly."""
+
         input_file = input_files.join("deckhand_fullsite.yaml")
 
         design_ref = "file://%s" % str(input_file)
 
-        design_status, design_data = deckhand_orchestrator.get_effective_site(
+        design_status, design_data = deckhand_orchestrator_mock.get_effective_site(
             design_ref)
 
         assert design_status.status == objects.fields.ActionResult.Success
@@ -53,3 +67,5 @@ class TestClass(object):
             if ba.get_id() == 'hw_filtered':
                 assert 'compute01' in ba.target_nodes
                 assert 'controller01' not in ba.target_nodes
+
+        drydock_state_mock.get_build_data = MagicMock(side_effect=None)

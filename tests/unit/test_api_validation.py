@@ -14,8 +14,12 @@
 """Test Validation API"""
 from falcon import testing
 
+from unittest.mock import MagicMock
+
 import pytest
 import json
+
+import drydock_provisioner.objects as objects
 
 from drydock_provisioner import policy
 from drydock_provisioner.control.api import start_api
@@ -24,7 +28,18 @@ import falcon
 
 
 class TestValidationApi(object):
-    def test_post_validation_resp(self, input_files, falcontest):
+    def test_post_validation_resp(self, input_files, falcontest, drydock_state_mock):
+
+        def side_effect(**kwargs):
+            build_data = objects.BuildData(
+                node_name="test",
+                task_id="tid",
+                generator="lshw",
+                data_format="text/plain",
+                data_element="<mocktest></mocktest>")
+            return [build_data]
+
+        drydock_state_mock.get_build_data = MagicMock(side_effect=side_effect)
 
         input_file = input_files.join("deckhand_fullsite.yaml")
         design_ref = "file://%s" % str(input_file)
@@ -81,7 +96,7 @@ class TestValidationApi(object):
 
         assert result.status == falcon.HTTP_400
 
-    def test_invalid_post_resp(self, input_files, falcontest):
+    def test_invalid_post_resp(self, input_files, falcontest, drydock_state_mock):
         input_file = input_files.join("invalid_validation.yaml")
         design_ref = "file://%s" % str(input_file)
 
@@ -103,15 +118,30 @@ class TestValidationApi(object):
 
         assert result.status == falcon.HTTP_400
 
+        drydock_state_mock.get_build_data = MagicMock(side_effect=None)
+
     @pytest.fixture()
-    def falcontest(self, drydock_state, deckhand_ingester,
-                   deckhand_orchestrator):
+    def falcontest(self, drydock_state_mock, deckhand_ingester,
+                   deckhand_orchestrator_mock):
         """Create a test harness for the the Falcon API framework."""
+        def side_effect(**kwargs):
+            build_data = objects.BuildData(
+                node_name="test",
+                task_id="tid",
+                generator="lshw",
+                data_format="text/plain",
+                data_element="<mocktest></mocktest>")
+            return [build_data]
+
+        drydock_state_mock.get_build_data = MagicMock(side_effect=side_effect)
+
         policy.policy_engine = policy.DrydockPolicy()
         policy.policy_engine.register_policy()
 
         return testing.TestClient(
             start_api(
-                state_manager=drydock_state,
+                state_manager=drydock_state_mock,
                 ingester=deckhand_ingester,
-                orchestrator=deckhand_orchestrator))
+                orchestrator=deckhand_orchestrator_mock))
+
+        drydock_state_mock.get_build_data = MagicMock(side_effect=None)
