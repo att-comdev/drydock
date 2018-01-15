@@ -26,6 +26,10 @@ from drydock_provisioner.control.api import start_api
 
 import falcon
 
+import logging
+
+logger = logging.getLogger('drydock')
+
 
 class TestNodeBuildDataApi():
     def test_read_builddata_all(self, falcontest, seeded_builddata):
@@ -50,6 +54,8 @@ class TestNodeBuildDataApi():
         assert resp.status == falcon.HTTP_200
 
         resp_body = resp.json
+        logger(resp.json)
+        logger(resp)
 
         assert len(resp_body) == count
 
