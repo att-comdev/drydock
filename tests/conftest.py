@@ -15,6 +15,7 @@
 import logging
 import os
 import shutil
+from unittest.mock import MagicMock
 
 import drydock_provisioner.config as config
 import drydock_provisioner.objects as objects
@@ -22,6 +23,7 @@ import drydock_provisioner.objects as objects
 from drydock_provisioner.statemgmt.state import DrydockState
 from drydock_provisioner.ingester.ingester import Ingester
 from drydock_provisioner.orchestrator.orchestrator import Orchestrator
+from drydock_provisioner import objects
 
 import pytest
 
@@ -66,6 +68,14 @@ def blank_state(drydock_state):
 def drydock_state(setup):
     state_mgr = DrydockState()
     state_mgr.connect_db()
+
+    build_data = objects.BuildData(
+        node_name="test",
+        task_id="tid",
+        generator="lshw",
+        data_format="text/plain",
+        data_element="<test></test>")
+    state_mgr.get_build_data = MagicMock(return_value=[build_data])
     return state_mgr
 
 
