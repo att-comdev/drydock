@@ -14,6 +14,8 @@
 """Test nodes build data API with Postgres backend."""
 import pytest
 from falcon import testing
+from unittest.mock import MagicMock
+from unittest.mock import DEFAULT
 
 import uuid
 import datetime
@@ -138,6 +140,8 @@ class TestNodeBuildDataApi():
     def falcontest(self, drydock_state, deckhand_ingester,
                    deckhand_orchestrator):
         """Create a test harness for the the Falcon API framework."""
+        drydock_state.get_build_data = MagicMock(return_value=DEFAULT)
+
         policy.policy_engine = policy.DrydockPolicy()
         policy.policy_engine.register_policy()
 
