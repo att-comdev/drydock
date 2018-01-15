@@ -20,7 +20,7 @@ from drydock_provisioner.orchestrator.actions.orchestrator import PrepareNodes
 
 class TestActionPrepareNodes(object):
     def test_preparenodes(self, input_files, deckhand_ingester, setup,
-                          drydock_state):
+                          drydock_state, mock_get_build_data):
         input_file = input_files.join("deckhand_fullsite.yaml")
 
         design_ref = "file://%s" % str(input_file)
