@@ -913,7 +913,6 @@ class DeployNodes(BaseAction):
         self.task.save()
         return
 
-
 class BootactionReport(BaseAction):
     """Wait for nodes to report status of boot action."""
 
