@@ -59,14 +59,21 @@ def yaml_orchestrator(drydock_state, yaml_ingester):
 @pytest.fixture()
 def blank_state(drydock_state):
     drydock_state.tabularasa()
+
     return drydock_state
 
 
 @pytest.fixture(scope='session')
-def drydock_state(setup):
+def drydock_state_setup(setup):
     state_mgr = DrydockState()
     state_mgr.connect_db()
+
     return state_mgr
+
+
+@pytest.fixture()
+def drydock_state(drydock_state_setup):
+    return drydock_state_setup
 
 
 @pytest.fixture(scope='module')
