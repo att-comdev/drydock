@@ -135,17 +135,17 @@ class TestNodeBuildDataApi():
 
     # TODO(sh8121att) Make this a general fixture in conftest.py
     @pytest.fixture()
-    def falcontest(self, drydock_state, deckhand_ingester,
-                   deckhand_orchestrator):
+    def falcontest(self, drydock_state_session, deckhand_ingester,
+                   deckhand_orchestrator_session):
         """Create a test harness for the the Falcon API framework."""
         policy.policy_engine = policy.DrydockPolicy()
         policy.policy_engine.register_policy()
 
         return testing.TestClient(
             start_api(
-                state_manager=drydock_state,
+                state_manager=drydock_state_session,
                 ingester=deckhand_ingester,
-                orchestrator=deckhand_orchestrator))
+                orchestrator=deckhand_orchestrator_session))
 
     @policy.ApiEnforcer('physical_provisioner:read_task')
     def target_function(self, req, resp):
