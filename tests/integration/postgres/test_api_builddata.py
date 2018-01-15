@@ -26,6 +26,8 @@ from drydock_provisioner.control.api import start_api
 
 import falcon
 
+import logging
+
 
 class TestNodeBuildDataApi():
     def test_read_builddata_all(self, falcontest, seeded_builddata):
@@ -50,6 +52,9 @@ class TestNodeBuildDataApi():
         assert resp.status == falcon.HTTP_200
 
         resp_body = resp.json
+        logger = logging.getLogger('drydock.test')
+        logger.info(resp.json)
+        logger.info(resp)
 
         assert len(resp_body) == count
 
@@ -127,8 +132,12 @@ class TestNodeBuildDataApi():
                         generator=generator,
                         data_format='text/plain',
                         collected_date=collected_date,
-                        data_element='Hello World!')
+                        data_element='<root><builddata>Hello World!</builddata></root>')
                     blank_state.post_build_data(bd)
+                    logger = logging.getLogger('drydock.test_setup')
+                    logger.info('post_build_data')
+                    logger.info(bd)
+                    logger.info(blank_state.get_build_data(node_name='foo', latest=False))
                     i = i + 1
 
         return seed_build_data
