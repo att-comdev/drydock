@@ -1046,7 +1046,7 @@ class ApplyNodeNetworking(BaseMaasAction):
                                     hw_iface = i.get_hw_slaves()[0]
                                     # TODO(sh8121att): HardwareProfile device alias integration
                                     iface = machine.get_network_interface(
-                                        hw_iface)
+                                        n.get_logicalname(hw_iface))
                                     self.task.success(focus=n.name)
 
                             if iface is None:
@@ -1435,7 +1435,7 @@ class ApplyNodeStorage(BaseMaasAction):
                 storage_layout = dict()
                 if isinstance(root_block, hostprofile.HostPartition):
                     storage_layout['layout_type'] = 'flat'
-                    storage_layout['root_device'] = root_dev.name
+                    storage_layout['root_device'] = n.get_logicalname(root_dev.name)
                     storage_layout['root_size'] = root_block.size
                 elif isinstance(root_block, hostprofile.HostVolume):
                     storage_layout['layout_type'] = 'lvm'
@@ -1447,8 +1447,7 @@ class ApplyNodeStorage(BaseMaasAction):
                             msg=msg, error=True, ctx=n.name, ctx_type='node')
                         self.task.failure(focus=n.get_id())
                         continue
-                    storage_layout['root_device'] = root_dev.physical_devices[
-                        0]
+                    storage_layout['root_device'] = n.get_logicalname(root_dev.physical_devices[0])
                     storage_layout['root_lv_size'] = root_block.size
                     storage_layout['root_lv_name'] = root_block.name
                     storage_layout['root_vg_name'] = root_dev.name
@@ -1466,24 +1465,24 @@ class ApplyNodeStorage(BaseMaasAction):
 
                 for d in n.storage_devices:
                     maas_dev = machine.block_devices.singleton({
-                        'name': d.name
+                        'name': n.get_logicalname(d.name)
                     })
                     if maas_dev is None:
-                        self.logger.warning("Dev %s not found on node %s" %
-                                            (d.name, n.name))
+                        self.logger.warning("Dev %s (%s) not found on node %s" %
+                                            (d.name, n.get_logicalname(d.name), n.name))
                         continue
 
                     if d.volume_group is not None:
-                        self.logger.debug("Adding dev %s to volume group %s" %
-                                          (d.name, d.volume_group))
+                        self.logger.debug("Adding dev %s (%s) to volume group %s" %
+                                          (d.name, n.get_logicalname(d.name), d.volume_group))
                         if d.volume_group not in vg_devs:
                             vg_devs[d.volume_group] = {'b': [], 'p': []}
                         vg_devs[d.volume_group]['b'].append(
                             maas_dev.resource_id)
                         continue
 
-                    self.logger.debug("Partitioning dev %s on node %s" %
-                                      (d.name, n.name))
+                    self.logger.debug("Partitioning dev %s (%s) on node %s" %
+                                      (d.name, n.get_logicalname(d.name), n.name))
                     for p in d.partitions:
                         if p.is_sys():
                             self.logger.debug(
@@ -1497,8 +1496,9 @@ class ApplyNodeStorage(BaseMaasAction):
                             self.maas_client, size=size, bootable=p.bootable)
                         if p.part_uuid is not None:
                             part.uuid = p.part_uuid
-                        msg = "Creating partition %s on dev %s" % (p.name,
-                                                                   d.name)
+                        msg = "Creating partition %s on dev %s (%s)" % (p.name,
+                                                                        d.name,
+                                                                        n.get_logicalname(d.name))
                         self.logger.debug(msg)
                         part = maas_dev.create_partition(part)
                         self.task.add_status_msg(
