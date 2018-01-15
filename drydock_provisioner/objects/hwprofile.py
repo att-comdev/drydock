@@ -93,6 +93,7 @@ class HardwareDeviceAlias(base.DrydockObject):
         'address': ovo_fields.StringField(),
         'bus_type': ovo_fields.StringField(),
         'dev_type': ovo_fields.StringField(nullable=True),
+        'logicalname': ovo_fields.StringField(nullable=True),
     }
 
     def __init__(self, **kwargs):
