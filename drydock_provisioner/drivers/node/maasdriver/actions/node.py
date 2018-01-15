@@ -1047,6 +1047,7 @@ class ApplyNodeNetworking(BaseMaasAction):
                                     # TODO(sh8121att): HardwareProfile device alias integration
                                     iface = machine.get_network_interface(
                                         hw_iface)
+                                    iface.name = n.get_logicalname(iface.name)
                                     self.task.success(focus=n.name)
 
                             if iface is None:
@@ -1435,7 +1436,7 @@ class ApplyNodeStorage(BaseMaasAction):
                 storage_layout = dict()
                 if isinstance(root_block, hostprofile.HostPartition):
                     storage_layout['layout_type'] = 'flat'
-                    storage_layout['root_device'] = root_dev.name
+                    storage_layout['root_device'] = n.get_logicalname(root_dev.name)
                     storage_layout['root_size'] = root_block.size
                 elif isinstance(root_block, hostprofile.HostVolume):
                     storage_layout['layout_type'] = 'lvm'
@@ -1451,7 +1452,7 @@ class ApplyNodeStorage(BaseMaasAction):
                         0]
                     storage_layout['root_lv_size'] = root_block.size
                     storage_layout['root_lv_name'] = root_block.name
-                    storage_layout['root_vg_name'] = root_dev.name
+                    storage_layout['root_vg_name'] = n.get_logicalname(root_dev.name)
 
                 if boot_block is not None:
                     storage_layout['boot_size'] = boot_block.size
