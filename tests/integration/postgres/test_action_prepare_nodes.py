@@ -20,7 +20,7 @@ from drydock_provisioner.orchestrator.actions.orchestrator import PrepareNodes
 
 class TestActionPrepareNodes(object):
     def test_preparenodes(self, input_files, deckhand_ingester, setup,
-                          drydock_state):
+                          drydock_state_mock):
         input_file = input_files.join("deckhand_fullsite.yaml")
 
         design_ref = "file://%s" % str(input_file)
@@ -34,17 +34,17 @@ class TestActionPrepareNodes(object):
 
         orchestrator = orch.Orchestrator(
             enabled_drivers=DummyConf(),
-            state_manager=drydock_state,
+            state_manager=drydock_state_mock,
             ingester=deckhand_ingester)
 
         task = orchestrator.create_task(
             design_ref=design_ref,
             action=hd_fields.OrchestratorAction.PrepareNodes)
 
-        action = PrepareNodes(task, orchestrator, drydock_state)
+        action = PrepareNodes(task, orchestrator, drydock_state_mock)
         action.start()
 
-        task = drydock_state.get_task(task.get_id())
+        task = drydock_state_mock.get_task(task.get_id())
 
         assert task.result.status == hd_fields.ActionResult.Success
 
@@ -53,5 +53,5 @@ class TestActionPrepareNodes(object):
         assert len(task.subtask_id_list) == 2
 
         for st_id in task.subtask_id_list:
-            st = drydock_state.get_task(st_id)
+            st = drydock_state_mock.get_task(st_id)
             assert st.action == hd_fields.OrchestratorAction.PrepareNodes

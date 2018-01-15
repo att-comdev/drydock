@@ -18,7 +18,7 @@ from drydock_provisioner.objects import fields as hd_fields
 
 class TestBootActionSignal(object):
     def test_bootaction_signal_disable(self, deckhand_orchestrator,
-                                       drydock_state, input_files):
+                                       drydock_state_mock, input_files):
         """Test that disabled signaling omits a status entry in the DB."""
         input_file = input_files.join("deckhand_fullsite.yaml")
         design_ref = "file://%s" % str(input_file)
@@ -32,7 +32,7 @@ class TestBootActionSignal(object):
         # bootactions - one with signaling enabled, one disabled.
         # Validate these counts
 
-        bootactions = drydock_state.get_boot_actions_for_node('compute01')
+        bootactions = drydock_state_mock.get_boot_actions_for_node('compute01')
 
         assert len(bootactions) == 1
 
