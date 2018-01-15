@@ -11,7 +11,6 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-
 import drydock_provisioner.objects.fields as hd_fields
 from drydock_provisioner.orchestrator.orchestrator import Orchestrator
 from drydock_provisioner.orchestrator.validations.validator import Validator
@@ -19,9 +18,8 @@ from drydock_provisioner.orchestrator.validations.validator import Validator
 
 class TestDesignValidator(object):
     def test_validate_design(self, deckhand_ingester, drydock_state,
-                             input_files):
+                             input_files, mock_get_build_data):
         """Test the basic validation engine."""
-
         input_file = input_files.join("deckhand_fullsite.yaml")
         design_ref = "file://%s" % str(input_file)
 
