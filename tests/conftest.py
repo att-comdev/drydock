@@ -13,6 +13,7 @@
 # limitations under the License.
 """Shared fixtures used by integration tests."""
 import logging
+import mock
 import os
 import shutil
 
@@ -123,3 +124,18 @@ def setup_logging():
     ch = logging.StreamHandler()
     ch.setFormatter(formatter)
     logger.addHandler(ch)
+
+@pytest.fixture(scope='module')
+def mock_get_build_data(drydock_state):
+    def side_effect(**kwargs):
+        build_data = objects.BuildData(
+            node_name="test",
+            task_id="tid",
+            generator="lshw",
+            data_format="text/plain",
+            data_element="<mocktest></mocktest>")
+        return [build_data]
+    drydock_state.get_build_data = mock.Mock(side_effect=side_effect)
+
+    yield
+    mock.patch.stopall()
