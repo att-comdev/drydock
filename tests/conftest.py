@@ -15,6 +15,8 @@
 import logging
 import os
 import shutil
+from unittest.mock import MagicMock
+from unittest.mock import DEFAULT
 
 import drydock_provisioner.config as config
 import drydock_provisioner.objects as objects
@@ -25,6 +27,8 @@ from drydock_provisioner.orchestrator.orchestrator import Orchestrator
 
 import pytest
 
+
+use_mocks = False
 
 @pytest.fixture()
 def deckhand_ingester():
@@ -50,6 +54,13 @@ def deckhand_orchestrator(drydock_state, deckhand_ingester):
 
 
 @pytest.fixture()
+def deckhand_orchestrator_mock(drydock_state_mock, deckhand_ingester):
+    orchestrator = Orchestrator(
+        state_manager=drydock_state_mock, ingester=deckhand_ingester)
+    return orchestrator
+
+
+@pytest.fixture()
 def yaml_orchestrator(drydock_state, yaml_ingester):
     orchestrator = Orchestrator(
         state_manager=drydock_state, ingester=yaml_ingester)
@@ -59,14 +70,37 @@ def yaml_orchestrator(drydock_state, yaml_ingester):
 @pytest.fixture()
 def blank_state(drydock_state):
     drydock_state.tabularasa()
+
     return drydock_state
 
 
 @pytest.fixture(scope='session')
-def drydock_state(setup):
+def drydock_state_setup(setup):
     state_mgr = DrydockState()
     state_mgr.connect_db()
+
     return state_mgr
+
+
+@pytest.fixture()
+def drydock_state(drydock_state_setup):
+
+    drydock_state_setup.get_build_data = MagicMock(return_value=DEFAULT)
+
+    return drydock_state_setup
+
+
+@pytest.fixture()
+def drydock_state_mock(drydock_state_setup):
+    build_data = objects.BuildData(
+        node_name="test",
+        task_id="tid",
+        generator="lshw",
+        data_format="text/plain",
+        data_element="<mocktest></mocktest>")
+    drydock_state_setup.get_build_data = MagicMock(return_value=[build_data])
+
+    return drydock_state_setup
 
 
 @pytest.fixture(scope='module')
