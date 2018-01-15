@@ -104,14 +104,14 @@ class TestValidationApi(object):
         assert result.status == falcon.HTTP_400
 
     @pytest.fixture()
-    def falcontest(self, drydock_state, deckhand_ingester,
-                   deckhand_orchestrator):
+    def falcontest(self, drydock_state_mock, deckhand_ingester,
+                   deckhand_orchestrator_mock):
         """Create a test harness for the the Falcon API framework."""
         policy.policy_engine = policy.DrydockPolicy()
         policy.policy_engine.register_policy()
 
         return testing.TestClient(
             start_api(
-                state_manager=drydock_state,
+                state_manager=drydock_state_mock,
                 ingester=deckhand_ingester,
-                orchestrator=deckhand_orchestrator))
+                orchestrator=deckhand_orchestrator_mock))
