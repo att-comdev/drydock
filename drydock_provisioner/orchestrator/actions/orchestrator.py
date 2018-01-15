@@ -18,6 +18,7 @@ import datetime
 import logging
 import concurrent.futures
 import uuid
+from defusedxml.ElementTree import fromstring
 
 import drydock_provisioner.config as config
 import drydock_provisioner.error as errors
@@ -789,6 +790,8 @@ class DeployNodes(BaseAction):
             self.task.save()
             return
 
+        self.step_addlogicalnames()
+
         node_networking_task = self.orchestrator.create_task(
             design_ref=self.task.design_ref,
             action=hd_fields.OrchestratorAction.ApplyNodeNetworking,
@@ -912,6 +915,45 @@ class DeployNodes(BaseAction):
         self.task.set_status(hd_fields.TaskStatus.Complete)
         self.task.save()
         return
+
+    def _get_logicalname(self, xml_root, alias_name, bus_type, address):
+        """Given xml_data, checks for a matching businfo and returns the logicalname
+
+        :param xml_root: Parsed ElementTree, it is searched for the logicalname.
+        :param alias_name: String value of the current device alias, it is returned if a logicalname is not found.
+        :param bus_type: String value that is used to find the logicalname.
+        :param address: String value that is used to find the logicalname.
+        :return: String value of the logicalname or the alias_name if logicalname is not found.
+        """
+        nodes = xml_root.findall(".//node[businfo='" + bus_type + "@" + address + "'].logicalname")
+        if len(nodes) >= 1:
+            logicalname = nodes[0].text.split("/")[-1]
+            if logicalname:
+                return logicalname
+        return alias_name
+
+    def step_addlogicalnames(self):
+        """Updates the hardware_profiles in the task with the logicalname for each profile.
+
+        :return: Saves the updated task.
+        """
+        target_nodes = self.orchestrator.get_target_nodes(self.task)
+        for n in target_nodes:
+            results = self.state_manager.get_build_data(node_name=self.task.node_filter.get(n.name), latest=True)
+            xml_data = None
+            for result in results:
+                if result.generator == "lshw":
+                    xml_data = result.data_element
+                    break
+
+            xml_root = fromstring(xml_data)
+            design_status, site_design = self.orchestrator.get_effective_site(
+                self.task.design_ref)
+            for hardware_profile in site_design.hardware_profiles:
+                for device in hardware_profile.devices:
+                    logicalname = self._get_logicalname(xml_root, device.alias, device.bus_type, device.address)
+
+        self.task.save()
 
 
 class BootactionReport(BaseAction):
