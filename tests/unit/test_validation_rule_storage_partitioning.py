@@ -56,13 +56,13 @@ class TestRationalNetworkTrunking(object):
         assert msg.get('error') is False
 
     def test_invalid_storage_partitioning(self, deckhand_ingester,
-                                          drydock_state, input_files):
+                                          drydock_state_mock, input_files):
         input_file = input_files.join("invalid_validation.yaml")
 
         design_ref = "file://%s" % str(input_file)
 
         orch = Orchestrator(
-            state_manager=drydock_state, ingester=deckhand_ingester)
+            state_manager=drydock_state_mock, ingester=deckhand_ingester)
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
