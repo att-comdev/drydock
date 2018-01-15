@@ -24,7 +24,8 @@ from drydock_provisioner.control.api import start_api
 
 
 class TestClass(object):
-    def test_bootaction_context(self, falcontest, seed_bootaction):
+    def test_bootaction_context(self, falcontest, seed_bootaction,
+                                mock_get_build_data_module):
         """Test that the API will return a boot action context"""
         url = "/api/v1.0/bootactions/nodes/%s/units" % seed_bootaction[
             'nodename']
@@ -46,7 +47,8 @@ class TestClass(object):
 
         assert result.status == falcon.HTTP_404
 
-    def test_bootaction_context_noauth(self, falcontest, seed_bootaction):
+    def test_bootaction_context_noauth(self, falcontest, seed_bootaction,
+                                       mock_get_build_data_module):
         """Test that the API will return a boot action context"""
         url = "/api/v1.0/bootactions/nodes/%s/units" % seed_bootaction[
             'nodename']
@@ -55,7 +57,8 @@ class TestClass(object):
 
         assert result.status == falcon.HTTP_401
 
-    def test_bootaction_context_badauth(self, falcontest, seed_bootaction):
+    def test_bootaction_context_badauth(self, falcontest, seed_bootaction,
+                                        mock_get_build_data_module):
         """Test that the API will return a boot action context"""
         url = "/api/v1.0/bootactions/nodes/%s/units" % seed_bootaction[
             'nodename']
