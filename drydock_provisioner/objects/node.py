@@ -17,11 +17,13 @@
 """Drydock model of a baremetal node."""
 
 from oslo_versionedobjects import fields as ovo_fields
+from defusedxml.ElementTree import fromstring
 
 import drydock_provisioner.objects as objects
 import drydock_provisioner.objects.hostprofile
 import drydock_provisioner.objects.base as base
 import drydock_provisioner.objects.fields as hd_fields
+import drydock_provisioner.error as errors
 
 
 @base.DrydockObjectRegistry.register
@@ -39,13 +41,15 @@ class BaremetalNode(drydock_provisioner.objects.hostprofile.HostProfile):
     # the same set of CIs
     def __init__(self, **kwargs):
         super(BaremetalNode, self).__init__(**kwargs)
+        self.logicalnames = {}
 
     # Compile the applied version of this model sourcing referenced
     # data from the passed site design
-    def compile_applied_model(self, site_design):
+    def compile_applied_model(self, site_design, state_manager):
         self.apply_host_profile(site_design)
         self.apply_hardware_profile(site_design)
         self.source = hd_fields.ModelSource.Compiled
+        self.apply_logicalnames(site_design, state_manager)
         return
 
     def apply_host_profile(self, site_design):
@@ -112,6 +116,51 @@ class BaremetalNode(drydock_provisioner.objects.hostprofile.HostProfile):
                             return (sd, p)
         return (None, None)
 
+    def _apply_logicalname(self, xml_root, alias_name, bus_type, address):
+        """Given xml_data, checks for a matching businfo and returns the logicalname
+
+        :param xml_root: Parsed ElementTree, it is searched for the logicalname.
+        :param alias_name: String value of the current device alias, it is returned
+                            if a logicalname is not found.
+        :param bus_type: String value that is used to find the logicalname.
+        :param address: String value that is used to find the logicalname.
+        :return: String value of the logicalname or the alias_name if logicalname is not found.
+        """
+        nodes = xml_root.findall(".//node[businfo='" + bus_type + "@" + address + "'].logicalname")
+        if len(nodes) >= 1:
+            # TODO (as1452): log.info() when more than one result after the logger refactor.
+            logicalname = nodes[0].text.split("/")[-1]
+            if logicalname:
+                return logicalname
+        return alias_name
+
+    def apply_logicalnames(self, site_design, state_manager):
+        """Gets the logicalnames for devices from lshw.
+
+        :param site_design: SiteDesign object.
+        :param state_manager: DrydockState object.
+        :return: Returns sets a dictionary of aliases that map to logicalnames in self.logicalnames.
+        """
+        logicalnames = {}
+
+        results = state_manager.get_build_data(node_name=self.get_name(), latest=True)
+        xml_data = None
+        for result in results:
+            if result.generator == "lshw":
+                xml_data = result.data_element
+                break
+
+        if xml_data:
+            xml_root = fromstring(xml_data)
+            for hardware_profile in site_design.hardware_profiles:
+                for device in hardware_profile.devices:
+                    logicalname = self._apply_logicalname(xml_root, device.alias, device.bus_type,
+                                                          device.address)
+                    logicalnames[device.alias] = logicalname
+        else:
+            raise errors.BuildDataError("No Build Data found for node_name %s" % (self.get_name()))
+
+        self.logicalnames = logicalnames
 
 @base.DrydockObjectRegistry.register
 class BaremetalNodeList(base.DrydockObjectListBase, base.DrydockObject):
