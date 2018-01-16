@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "343f7393_24c4d984",
+        "filename": "drydock_provisioner/objects/hwprofile.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-16T15:24:40Z",
+      "side": 1,
+      "message": "I don\u0027t think the logical name will live in the HardwareProfile, but instead be specific to a node.",
+      "revId": "37ef37c28a80033d05b0a484e5b892eece98269b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "773e173b_7b7f2a3b",
+        "filename": "drydock_provisioner/orchestrator/actions/orchestrator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-16T15:24:40Z",
+      "side": 1,
+      "message": "The node_filter structure is probably not clearly documented anywhere, but there is no \u0027nodename\u0027 field in it. The commented lines above would using get_target_nodes() would yield the best representation for the list of nodes in scope for the executing task.",
+      "revId": "37ef37c28a80033d05b0a484e5b892eece98269b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e9dc7bba_904f1907",
+        "filename": "drydock_provisioner/orchestrator/actions/orchestrator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-16T15:24:40Z",
+      "side": 1,
+      "message": "I think the path on this is that for each node in scope, you would source the HardwareProfile defined for that node. Then using the build data for the node and device aliases in the hardware profile for that node, resolve all the device aliases in the node definition.\n\nI think we initially defined the locations those aliases would live in the node definition to be the `slaves` list in an interface definition and the `physical_devices` mapping for storage.\n\nWhat is here assumes that a device alias will resolve to the same logical name on all nodes which is possible, but not guaranteed. The logical name would be specific to the node, not the hardware profile.",
+      "revId": "37ef37c28a80033d05b0a484e5b892eece98269b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
