@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bd9143a_673c39ee",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/models/boot_resource.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-19T19:38:13Z",
+      "side": 1,
+      "message": "Why does this return None if os isn\u0027t \u0027ubuntu\u0027? ``get_available_kernels`` will return all other kernels for any other os.",
+      "range": {
+        "startLine": 51,
+        "startChar": 19,
+        "endLine": 51,
+        "endChar": 23
+      },
+      "revId": "a7ac1de8f2dfc7333c591dd3dcb57354cb4ac32b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "718bbbba_1081001f",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/models/boot_resource.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-19T19:38:13Z",
+      "side": 1,
+      "message": "The convention to throw away stuff is: _\n\nSo: \n\n    _, kernel \u003d self.architecture.split(\u0027/\u0027)",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 13
+      },
+      "revId": "a7ac1de8f2dfc7333c591dd3dcb57354cb4ac32b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97b2f235_90eafdfd",
+        "filename": "drydock_provisioner/orchestrator/validations/validator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-19T19:38:13Z",
+      "side": 1,
+      "message": "repository",
+      "range": {
+        "startLine": 67,
+        "startChar": 61,
+        "endLine": 67,
+        "endChar": 71
+      },
+      "revId": "a7ac1de8f2dfc7333c591dd3dcb57354cb4ac32b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ccfac38_6c41fac4",
+        "filename": "tests/unit/test_validation_rule_valid_platform.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-19T19:38:13Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 30
+      },
+      "revId": "a7ac1de8f2dfc7333c591dd3dcb57354cb4ac32b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
