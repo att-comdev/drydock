@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30d4bc6b_7392c5ed",
+        "filename": "drydock_provisioner/drydock_client/session.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-21T15:22:30Z",
+      "side": 1,
+      "message": "Since we are opening the door to passing the Keystone environment, we should support the scenario that the user doesn\u0027t pass a token. So L36-L39 may need to be reworked to first check if the kwarg `token` is None before setting up the header. I think your retry logic will take care of getting a token when the user attempts the first request, so no particular need to prefetch a token in __init__().",
+      "revId": "6c425086c107718abfe8d107b8abb02ed9564b01",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c37672ef_b7a5551c",
+        "filename": "drydock_provisioner/drydock_client/session.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-21T15:22:30Z",
+      "side": 1,
+      "message": "Can mock self.__session.get to return a resp with a status_code of 401.",
+      "revId": "6c425086c107718abfe8d107b8abb02ed9564b01",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ca53187_63e19fa2",
+        "filename": "drydock_provisioner/drydock_client/session.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-21T15:22:30Z",
+      "side": 1,
+      "message": "Need to handle the case that you use all your retries and fall out of the loop. I would consider a `return resp` on L83 and then if you exit the loop, raise an exception for RetriesExceeded (would need to create a new exception class).",
+      "revId": "6c425086c107718abfe8d107b8abb02ed9564b01",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b263aa1_68406931",
+        "filename": "drydock_provisioner/drydock_client/session.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-21T15:22:30Z",
+      "side": 1,
+      "message": "Same as above for running out of retries.",
+      "revId": "6c425086c107718abfe8d107b8abb02ed9564b01",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a10305b_fc79d815",
+        "filename": "drydock_provisioner/drydock_client/session.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-21T15:22:30Z",
+      "side": 1,
+      "message": "this looks good, nice job.",
+      "revId": "6c425086c107718abfe8d107b8abb02ed9564b01",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bb510c2_105ab6e8",
+        "filename": "drydock_provisioner/drydock_client/session.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-21T15:22:30Z",
+      "side": 1,
+      "message": "Can mock this to return a valid token.",
+      "revId": "6c425086c107718abfe8d107b8abb02ed9564b01",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
