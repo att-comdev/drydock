@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4967fa36_7b2cfd88",
+        "filename": "drydock_provisioner/objects/node.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-21T15:40:44Z",
+      "side": 1,
+      "message": "I think logging doesn\u0027t work in the object models, but will when logging is refactored. Could you add a TODO line here because a log.info should be used here when there is more than 1 result.",
+      "revId": "e2c3ee7e96f100fc8f5892ade7e5e53e9abc8fb8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0cb763de_9d481862",
+        "filename": "drydock_provisioner/objects/node.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-21T15:40:44Z",
+      "side": 1,
+      "message": "Let\u0027s raise an exception here if no build_data is available.",
+      "revId": "e2c3ee7e96f100fc8f5892ade7e5e53e9abc8fb8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcc3ba93_db433a3d",
+        "filename": "tests/conftest.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-21T15:40:44Z",
+      "side": 1,
+      "message": "We have the pytest-mock plugin installed. Instead of this pattern, you can add a fixture argument \u0027mocker\u0027 to a function below and gain access to the mock interface.",
+      "revId": "e2c3ee7e96f100fc8f5892ade7e5e53e9abc8fb8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94fbb5ac_043d0e5e",
+        "filename": "tests/integration/postgres/test_api_builddata.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-01-21T15:40:44Z",
+      "side": 1,
+      "message": "Again, pytest-mock is an option here.",
+      "revId": "e2c3ee7e96f100fc8f5892ade7e5e53e9abc8fb8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
