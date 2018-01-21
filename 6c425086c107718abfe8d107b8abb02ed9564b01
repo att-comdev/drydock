@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "96c9cba8_197502c8",
+        "filename": "drydock_provisioner/drydock_client/session.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1009347
+      },
+      "writtenOn": "2018-01-21T19:21:45Z",
+      "side": 1,
+      "message": "++, ksa.session does the auth retry for you",
+      "parentUuid": "7852c4e2_554acef5",
+      "range": {
+        "startLine": 35,
+        "startChar": 25,
+        "endLine": 35,
+        "endChar": 43
+      },
+      "revId": "6c425086c107718abfe8d107b8abb02ed9564b01",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30d4bc6b_7392c5ed",
         "filename": "drydock_provisioner/drydock_client/session.py",
         "patchSetId": 4
@@ -121,6 +145,29 @@
       "writtenOn": "2018-01-21T15:22:30Z",
       "side": 1,
       "message": "Can mock this to return a valid token.",
+      "revId": "6c425086c107718abfe8d107b8abb02ed9564b01",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "badf2f6a_127b4890",
+        "filename": "drydock_provisioner/drydock_client/session.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1009347
+      },
+      "writtenOn": "2018-01-21T19:21:45Z",
+      "side": 1,
+      "message": "Logging readable tokens is not secure",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 78
+      },
       "revId": "6c425086c107718abfe8d107b8abb02ed9564b01",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
