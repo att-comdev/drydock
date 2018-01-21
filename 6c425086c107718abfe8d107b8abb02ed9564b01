@@ -100,6 +100,29 @@
     },
     {
       "key": {
+        "uuid": "7a38f460_b86bced0",
+        "filename": "drydock_provisioner/drydock_client/session.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2018-01-21T19:44:40Z",
+      "side": 1,
+      "message": "After thinking about this, retrying 3x on a 401 doesn\u0027t buy us anything.  If keystone service fails, you are not going to get a 401.  The only time this retry will succeed on retry is the case of token expiry, in which case it should succeed on the first reauth. Is there a scenario you are anticipating where you can get a 401 two times in a row in succession, and the third time succeed?",
+      "range": {
+        "startLine": 109,
+        "startChar": 33,
+        "endLine": 109,
+        "endChar": 38
+      },
+      "revId": "6c425086c107718abfe8d107b8abb02ed9564b01",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b263aa1_68406931",
         "filename": "drydock_provisioner/drydock_client/session.py",
         "patchSetId": 4
@@ -162,6 +185,30 @@
       "writtenOn": "2018-01-21T19:21:45Z",
       "side": 1,
       "message": "Logging readable tokens is not secure",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 78
+      },
+      "revId": "6c425086c107718abfe8d107b8abb02ed9564b01",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb4bfc59_b3a170a1",
+        "filename": "drydock_provisioner/drydock_client/session.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2018-01-21T19:44:40Z",
+      "side": 1,
+      "message": "++",
+      "parentUuid": "badf2f6a_127b4890",
       "range": {
         "startLine": 119,
         "startChar": 8,
