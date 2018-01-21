@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7852c4e2_554acef5",
+        "filename": "drydock_provisioner/drydock_client/session.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1008770
+      },
+      "writtenOn": "2018-01-21T18:39:41Z",
+      "side": 1,
+      "message": "why not just extend keystoneauth1.session instead of managing another session - as keystoneauth1.session gives you 1 free retry on a 401 instead of needing to implement our own retry logic.  If keystone fails on more than 1 retry (in case of expiry), I think there are other issues.  \n\nNote, instead of writing your own retry logic, you can use tenacity: https://pypi.python.org/pypi/tenacity",
+      "range": {
+        "startLine": 35,
+        "startChar": 25,
+        "endLine": 35,
+        "endChar": 43
+      },
+      "revId": "6c425086c107718abfe8d107b8abb02ed9564b01",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30d4bc6b_7392c5ed",
         "filename": "drydock_provisioner/drydock_client/session.py",
         "patchSetId": 4
