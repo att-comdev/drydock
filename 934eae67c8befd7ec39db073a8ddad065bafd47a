@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78854160_f853ebce",
+        "filename": "drydock_provisioner/objects/node.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-24T22:49:47Z",
+      "side": 1,
+      "message": "nit: Should be sorted alphabetically",
+      "revId": "934eae67c8befd7ec39db073a8ddad065bafd47a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cec131fe_49ca3bed",
+        "filename": "drydock_provisioner/objects/node.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-24T22:49:47Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 124,
+        "startChar": 27,
+        "endLine": 124,
+        "endChar": 28
+      },
+      "revId": "934eae67c8befd7ec39db073a8ddad065bafd47a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62ffb12a_90de061f",
+        "filename": "drydock_provisioner/objects/node.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-24T22:49:47Z",
+      "side": 1,
+      "message": "[-1] can potentially raise an IndexError if the list is []",
+      "revId": "934eae67c8befd7ec39db073a8ddad065bafd47a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c76c6e2b_d70cee0e",
+        "filename": "tests/conftest.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-24T22:49:47Z",
+      "side": 1,
+      "message": "Rather than monkey patching can you just do:\n\n    drydock_state.real_get_build_data \u003d mock.Mock(side_effect\u003ddrydock_state.get_build_data)",
+      "range": {
+        "startLine": 138,
+        "startChar": 40,
+        "endLine": 138,
+        "endChar": 68
+      },
+      "revId": "934eae67c8befd7ec39db073a8ddad065bafd47a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a6196efe_e8b538f2",
+        "filename": "tests/conftest.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-24T22:49:47Z",
+      "side": 1,
+      "message": "Then down here you can do mock.patch.stopall() (assuming you `import mock` instead) more succinctly.",
+      "revId": "934eae67c8befd7ec39db073a8ddad065bafd47a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56d3bf56_7f55d05b",
+        "filename": "tests/unit/test_node_logicalnames.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-01-24T22:49:47Z",
+      "side": 1,
+      "message": "Does this pose a security risk? Not too familiar with the whole xml/defusedxml thing, but I thought the later was made to avoid xml vulnerability attacks.",
+      "range": {
+        "startLine": 137,
+        "startChar": 29,
+        "endLine": 137,
+        "endChar": 32
+      },
+      "revId": "934eae67c8befd7ec39db073a8ddad065bafd47a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
