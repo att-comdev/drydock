@@ -99,6 +99,24 @@
     },
     {
       "key": {
+        "uuid": "c5ebeedd_4c860d56",
+        "filename": "tests/conftest.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1013049
+      },
+      "writtenOn": "2018-01-25T15:07:46Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure that would work or not.  I guess the only draw back is when we need to mix and match mocks at some point in the future.  But until this using stopall is a lot cleaner.",
+      "parentUuid": "a6196efe_e8b538f2",
+      "revId": "934eae67c8befd7ec39db073a8ddad065bafd47a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56d3bf56_7f55d05b",
         "filename": "tests/unit/test_node_logicalnames.py",
         "patchSetId": 38
@@ -110,6 +128,30 @@
       "writtenOn": "2018-01-24T22:49:47Z",
       "side": 1,
       "message": "Does this pose a security risk? Not too familiar with the whole xml/defusedxml thing, but I thought the later was made to avoid xml vulnerability attacks.",
+      "range": {
+        "startLine": 137,
+        "startChar": 29,
+        "endLine": 137,
+        "endChar": 32
+      },
+      "revId": "934eae67c8befd7ec39db073a8ddad065bafd47a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cc3bcadc_3f0005ff",
+        "filename": "tests/unit/test_node_logicalnames.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1013049
+      },
+      "writtenOn": "2018-01-25T15:07:46Z",
+      "side": 1,
+      "message": "defusedxml is supposed to solve for any security risks.  Though either should be fine since the XML comes from MaaS via our DB.  The Jenkins job suggests defusedxml over xml (used in the node.py file).",
+      "parentUuid": "56d3bf56_7f55d05b",
       "range": {
         "startLine": 137,
         "startChar": 29,
