@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "69779be3_c1dbc15c",
+        "filename": "drydock_provisioner/objects/node.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1013049
+      },
+      "writtenOn": "2018-01-25T15:07:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4967fa36_7b2cfd88",
+      "revId": "e2c3ee7e96f100fc8f5892ade7e5e53e9abc8fb8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cb763de_9d481862",
         "filename": "drydock_provisioner/objects/node.py",
         "patchSetId": 17
@@ -30,6 +48,24 @@
       "writtenOn": "2018-01-21T15:40:44Z",
       "side": 1,
       "message": "Let\u0027s raise an exception here if no build_data is available.",
+      "revId": "e2c3ee7e96f100fc8f5892ade7e5e53e9abc8fb8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a961326_39ff5763",
+        "filename": "drydock_provisioner/objects/node.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1013049
+      },
+      "writtenOn": "2018-01-25T15:07:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cb763de_9d481862",
       "revId": "e2c3ee7e96f100fc8f5892ade7e5e53e9abc8fb8",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
