@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f99b6c6f_93fdd33d",
+        "filename": "drydock_provisioner/objects/node.py",
+        "patchSetId": 40
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1011940
+      },
+      "writtenOn": "2018-01-26T03:13:39Z",
+      "side": 1,
+      "message": "I think this can be:   \n\nif logicalnames:\n\nas python will regard empty list or None as false.\n\nSee also if len(nodes) \u003e\u003d 1 above.  Can be \u0027if nodes:\u0027",
+      "range": {
+        "startLine": 134,
+        "startChar": 15,
+        "endLine": 134,
+        "endChar": 37
+      },
+      "revId": "f3d2789fbd45f972de46b33b71e65a3dd16040f2",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad5fa1fd_fe01abfd",
+        "filename": "drydock_provisioner/objects/node.py",
+        "patchSetId": 40
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1011940
+      },
+      "writtenOn": "2018-01-26T03:13:39Z",
+      "side": 1,
+      "message": "could be just return logicalname or alias_name I think.",
+      "range": {
+        "startLine": 136,
+        "startChar": 7,
+        "endLine": 138,
+        "endChar": 25
+      },
+      "revId": "f3d2789fbd45f972de46b33b71e65a3dd16040f2",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
