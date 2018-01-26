@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "55016c4d_7cf5353d",
+        "filename": "drydock_provisioner/objects/node.py",
+        "patchSetId": 40
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1011672
+      },
+      "writtenOn": "2018-01-26T15:39:06Z",
+      "side": 1,
+      "message": "And split always returns an iterable, so you can just do:\n\nfor logical_name in reversed(nodes[0].text.split(\u0027/\u0027)):\n    return logical_name\n\nreturn alias_name\n\nThis is not really a big deal though.",
+      "parentUuid": "f99b6c6f_93fdd33d",
+      "range": {
+        "startLine": 134,
+        "startChar": 15,
+        "endLine": 134,
+        "endChar": 37
+      },
+      "revId": "f3d2789fbd45f972de46b33b71e65a3dd16040f2",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad5fa1fd_fe01abfd",
         "filename": "drydock_provisioner/objects/node.py",
         "patchSetId": 40
