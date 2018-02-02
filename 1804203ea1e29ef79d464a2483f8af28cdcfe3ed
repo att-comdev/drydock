@@ -46,6 +46,30 @@
       "revId": "1804203ea1e29ef79d464a2483f8af28cdcfe3ed",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a614f1d_98554852",
+        "filename": "charts/drydock/templates/job-drydock-db-init.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1011947
+      },
+      "writtenOn": "2018-02-02T18:02:11Z",
+      "side": 1,
+      "message": "I think it is because it falls under the same postgresql user. Hence we are grouping them together.\n\n\nThe ones below, i.e. DB_ADMIN_USER and PGPASSWORD belong to the admin user.",
+      "parentUuid": "7392d9da_187abbbb",
+      "range": {
+        "startLine": 68,
+        "startChar": 53,
+        "endLine": 68,
+        "endChar": 59
+      },
+      "revId": "1804203ea1e29ef79d464a2483f8af28cdcfe3ed",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
