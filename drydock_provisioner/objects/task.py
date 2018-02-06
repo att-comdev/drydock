@@ -295,9 +295,13 @@ class Task(object):
         :param action_filter: string action name to filter subtasks on
         :param reset_status: Whether to reset the result status of this task before aligning
         """
+        complete_subtasks = self.statemgr.get_complete_subtasks(self.task_id)
         if reset_status:
             self.result.status = hd_fields.ActionResult.Incomplete
-        for st in self.statemgr.get_complete_subtasks(self.task_id):
+            # Defaults the ActionResult to Complete if there are no tasks
+            if not complete_subtasks and not self.statemgr.get_all_subtasks(self.task_id):
+                self.result.status = hd_fields.ActionResult.Complete
+        for st in complete_subtasks:
             if action_filter is None or (action_filter is not None
                                          and st.action == action_filter):
                 self.logger.debug("Collecting result status from subtask %s." %
