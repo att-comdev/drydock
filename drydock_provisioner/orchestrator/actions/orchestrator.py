@@ -560,12 +560,10 @@ class PrepareNodes(BaseAction):
                 except errors.MaxRetriesReached:
                     self.task.failure()
                     break
-            return [node_commission_task.get_id()]
         else:
             self.logger.warning(
                 "No nodes successfully identified, skipping commissioning subtask"
             )
-            return list()
 
     def step_node_identify(self, node_driver, node_list):
         """Execute the IdentifyNode step of this action on a list of nodes.
