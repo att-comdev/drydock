@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a62bd398_22511e1e",
+        "filename": "drydock_provisioner/orchestrator/actions/orchestrator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-02-08T03:07:49Z",
+      "side": 1,
+      "message": "This docstring also needs to be updated",
+      "range": {
+        "startLine": 532,
+        "startChar": 9,
+        "endLine": 532,
+        "endChar": 76
+      },
+      "revId": "5640ca0ca948d3f796096d599acfe936564c5cfa",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88ad0054_76d08b3a",
+        "filename": "drydock_provisioner/orchestrator/actions/orchestrator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-02-08T03:07:49Z",
+      "side": 1,
+      "message": "This is the only place I see this getting called: https://github.com/att-comdev/drydock/blob/3d9724717c04ef7245edec0c675329a6cef274a0/drydock_provisioner/orchestrator/actions/orchestrator.py#L519\n\nSo I agree based on just that that this doesn\u0027t need a return type",
+      "revId": "5640ca0ca948d3f796096d599acfe936564c5cfa",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
