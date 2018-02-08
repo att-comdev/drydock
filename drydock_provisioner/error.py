@@ -15,14 +15,47 @@ import json
 
 
 class DesignError(Exception):
+    """
+    An error exist within the site design.
+
+    **Message:** *Invalid Network model*.
+
+    **Troubleshoot:**
+
+    **Message:** *Network <network_key> not found in design state*.
+
+    **Troubleshoot:**
+
+    **Message:** *Design <design_id> not found*.
+
+    **Troubleshoot:**
+    """
     pass
 
 
 class IngesterError(DesignError):
+    """
+    An error occurred while attempting to ingest the data.
+
+    **Message:** *Error parsing YAML <various>*.
+
+    **Troubleshoot:**
+    """
     pass
 
 
 class InvalidDesignReference(DesignError):
+    """
+    There is an error in the design reference.
+
+    **Message:** *Invalid reference scheme <design_url.scheme>: no handler*.
+
+    **Troubleshoot:**
+
+    **Message:** *Cannot resolve design reference <design_ref>: unable to parse as valid URI*.
+
+    **Troubleshoot:**
+    """
     pass
 
 
@@ -35,10 +68,42 @@ class TaskNotFoundError(StateError):
 
 
 class OrchestratorError(Exception):
+    """
+    **Message:** *Could find task <task_id>*.
+
+    **Troubleshoot:**
+
+    **Message:** *Unable to render effective site design.*
+
+    **Troubleshoot:**
+
+    **Message:** *Cannot specify both failures and successes*.
+
+    **Troubleshoot:**
+
+    **Message:** *Unknow filter set type*.
+
+    **Troubleshoot:**
+
+    **Message:** *Error processing node filter*.
+
+    **Troubleshoot:**
+
+    **Message:** *Orchestrator requires instantiated state manager and ingester*.
+
+    **Troubleshoot:**
+    """
     pass
 
 
 class MaxRetriesReached(OrchestratorError):
+    """
+    Retries reached max attempts.
+
+    **Message:** *Retries reached max attempts*.
+
+    **Troubleshoot:**
+    """
     pass
 
 
@@ -59,22 +124,63 @@ class BootactionError(Exception):
 
 
 class UnknownPipelineSegment(BootactionError):
+    """
+    There is an unknow portion og the pipeline segment.
+
+    **Message:** *Bootaction pipeline segment <various> unknown*.
+
+    **Troubleshoot:**
+    """
     pass
 
 
 class PipelineFailure(BootactionError):
+    """
+    *Error when running bootaction pipeline segment.
+
+    **Message:** *Error when running bootaction pipeline segment <various>*.
+
+    **Troubleshoot:**
+    """
     pass
 
 
 class InvalidAssetLocation(BootactionError):
+    """
+    Unable to resolve asset reference.
+
+    **Message:** *Unable to resolve asset reference <various>*.
+
+    **Troubleshoot:**
+    """
     pass
 
 
 class BuildDataError(Exception):
+    """
+    **Message:** *Error saving build data - data_element type <data_element> could
+    not be cast to string.
+
+    **Troubleshoot:**
+
+    **Message:** *Error selecting build data*.
+
+    **Troubleshoot:**
+    """
     pass
 
 
 class DriverError(Exception):
+    """
+    **Message:** *Invalid task <task_id>*.
+
+    **Troubleshoot:**
+
+    **Message:** *Driver <driver_desc> doesn't support task action <action>
+
+    **Message:** *Fabric not found in MaaS for fabric_id <fabric_id>,
+    fabric_name <fabric_name>
+    """
     pass
 
 
