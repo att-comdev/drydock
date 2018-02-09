@@ -240,6 +240,8 @@ conf:
     threads: 1
     workers: 1
   drydock:
+    DEFAULT:
+      profiler: false
     logging:
       log_level: 'DEBUG'
       global_logger_name: 'drydock'
@@ -251,7 +253,7 @@ conf:
       maas_api_url: 'override_this'
     plugins:
       ingester:
-        - 'drydock_provisioner.ingester.plugins.yaml.YamlIngester'
+        - 'drydock_provisioner.ingester.plugins.deckhand.DeckhandIngester'
       oob_driver:
         - 'drydock_provisioner.drivers.oob.pyghmi_driver.driver.PyghmiDriver'
         - 'drydock_provisioner.drivers.oob.manual_driver.driver.ManualDriver'
@@ -264,8 +266,6 @@ conf:
       apply_node_networking: 5
       apply_node_platform: 5
       deploy_node: 45
-    bootdata:
-      prom_init: '/etc/drydock/bootdata/join.sh'
     keystone_authtoken:
       delay_auth_decision: true
       auth_type: password
@@ -276,11 +276,11 @@ conf:
 
 # configs for api-paste.ini
   paste:
-    override:
-    append:
+    override: null
+    append: null
 # end api-paste.ini
 # configs for policy.yaml
   policy:
-    override:
-    append:
+    override: null
+    append: null
 # end policy.yaml
