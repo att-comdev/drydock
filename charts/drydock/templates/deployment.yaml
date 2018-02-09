@@ -61,6 +61,8 @@ spec:
           volumeMounts:
             - name: etc-drydock
               mountPath: /etc/drydock
+            - name: profiles
+              mountPath: /tmp/profiles
             - name: drydock-etc
               subPath: drydock.conf
               mountPath: /etc/drydock/drydock.conf
@@ -74,6 +76,8 @@ spec:
               mountPath: /etc/drydock/policy.yaml
               readOnly: true
       volumes:
+        - name: profiles
+          emptyDir: {}
         - name: etc-drydock
           emptyDir: {}
         - name: drydock-etc
