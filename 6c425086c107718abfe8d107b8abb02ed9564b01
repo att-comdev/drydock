@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ee8bc938_d2b83400",
+        "filename": "drydock_provisioner/drydock_client/session.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-02-09T02:05:14Z",
+      "side": 1,
+      "message": "Picked this up after Jason left. Goal is to decouple Drydock code from Keystone, so moving to a agnostic header generation function that can be called to refresh the credentials.",
+      "parentUuid": "96c9cba8_197502c8",
+      "range": {
+        "startLine": 35,
+        "startChar": 25,
+        "endLine": 35,
+        "endChar": 43
+      },
+      "revId": "6c425086c107718abfe8d107b8abb02ed9564b01",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30d4bc6b_7392c5ed",
         "filename": "drydock_provisioner/drydock_client/session.py",
         "patchSetId": 4
@@ -111,6 +135,30 @@
       "writtenOn": "2018-01-21T19:44:40Z",
       "side": 1,
       "message": "After thinking about this, retrying 3x on a 401 doesn\u0027t buy us anything.  If keystone service fails, you are not going to get a 401.  The only time this retry will succeed on retry is the case of token expiry, in which case it should succeed on the first reauth. Is there a scenario you are anticipating where you can get a 401 two times in a row in succession, and the third time succeed?",
+      "range": {
+        "startLine": 109,
+        "startChar": 33,
+        "endLine": 109,
+        "endChar": 38
+      },
+      "revId": "6c425086c107718abfe8d107b8abb02ed9564b01",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d3f6187_c0611fd8",
+        "filename": "drydock_provisioner/drydock_client/session.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-02-09T02:05:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a38f460_b86bced0",
       "range": {
         "startLine": 109,
         "startChar": 33,
@@ -209,6 +257,30 @@
       "side": 1,
       "message": "++",
       "parentUuid": "badf2f6a_127b4890",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 78
+      },
+      "revId": "6c425086c107718abfe8d107b8abb02ed9564b01",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f143146_22e717c0",
+        "filename": "drydock_provisioner/drydock_client/session.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-02-09T02:05:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb4bfc59_b3a170a1",
       "range": {
         "startLine": 119,
         "startChar": 8,
