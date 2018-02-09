@@ -15,7 +15,15 @@
 paste.app_factory = drydock_provisioner.drydock:paste_start_drydock
 
 [pipeline:main]
+{{ if .Values.conf.uwsgi.profiler -}}
+pipeline = profile authtoken drydock-api
+{{ else -}}
 pipeline = authtoken drydock-api
+{{ end }}
 
 [filter:authtoken]
 paste.filter_factory = keystonemiddleware.auth_token:filter_factory
+
+[filter:profile]
+use = egg:Dozer#profile
+profile_path = /tmp/profiles

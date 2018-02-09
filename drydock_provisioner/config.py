@@ -62,6 +62,14 @@ class DrydockConfig(object):
             help=
             'How often will an instance attempt to claim leadership, in seconds'
         ),
+        cfg.BoolOpt(
+            'profiler',
+            default=False,
+            help='Enable profiler output.'),
+        cfg.BoolOpt(
+            'enable_design_cache',
+            default=True,
+            help='Use in-memory cache for design data.'),
     ]
 
     # Logging options

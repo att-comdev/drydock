@@ -75,7 +75,9 @@ class DrydockState(object):
         conn.close()
 
     def get_design_documents(self, design_ref):
-        return ReferenceResolver.resolve_reference(design_ref)
+        cache = config.config_mgr.conf.enable_design_cache
+        return ReferenceResolver.resolve_reference(design_ref,
+                                                   use_cache=cache)
 
     def get_tasks(self):
         """Get all tasks in the database."""
