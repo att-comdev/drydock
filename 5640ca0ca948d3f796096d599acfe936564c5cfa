@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a5c13839_6448fff1",
+        "filename": "drydock_provisioner/objects/task.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-02-09T01:42:22Z",
+      "side": 1,
+      "message": "Do you need both clauses here since get_all_subtasks would seemingly include complete subtasks as well? Also does it make sense to make this an if/else to avoid duplicate assignments?",
+      "revId": "5640ca0ca948d3f796096d599acfe936564c5cfa",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a62bd398_22511e1e",
         "filename": "drydock_provisioner/orchestrator/actions/orchestrator.py",
         "patchSetId": 4
@@ -36,6 +53,23 @@
       "writtenOn": "2018-02-08T03:07:49Z",
       "side": 1,
       "message": "This is the only place I see this getting called: https://github.com/att-comdev/drydock/blob/3d9724717c04ef7245edec0c675329a6cef274a0/drydock_provisioner/orchestrator/actions/orchestrator.py#L519\n\nSo I agree based on just that that this doesn\u0027t need a return type",
+      "revId": "5640ca0ca948d3f796096d599acfe936564c5cfa",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2b57c3f_b20b4373",
+        "filename": "drydock_provisioner/statemgmt/state.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-02-09T01:42:22Z",
+      "side": 1,
+      "message": "Since you are working on this code, see L549 for a better pattern using a with context to ensure database connections aren\u0027t leaked. Needs to be a wholesale change across all the queries at some point.",
       "revId": "5640ca0ca948d3f796096d599acfe936564c5cfa",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
