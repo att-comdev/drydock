@@ -17,6 +17,7 @@ import os
 import threading
 
 from oslo_config import cfg
+from werkzeug.contrib.profiler import ProfilerMiddleware
 
 from drydock_provisioner import policy
 from drydock_provisioner.statemgmt.state import DrydockState
@@ -106,7 +107,10 @@ def start_drydock(enable_keystone=True):
         logging.getLogger(config.config_mgr.conf.logging.global_logger_name),
         logging.DEBUG)
 
-    return wsgi_callable
+    if config.config_mgr.conf.profiler:
+        return ProfilerMiddleware(wsgi_callable, profile_dir='/tmp/profiles')
+    else:
+        return wsgi_callable
 
 
 # Initialization compatible with PasteDeploy

@@ -94,7 +94,7 @@ pod:
         limits:
           memory: "128Mi"
           cpu: "100m"
-        requests:
+       requests:
           memory: "128Mi"
           cpu: "100m"
       drydock_db_init:
@@ -240,6 +240,8 @@ conf:
     threads: 1
     workers: 1
   drydock:
+    DEFAULT:
+      profiler: false
     logging:
       log_level: 'DEBUG'
       global_logger_name: 'drydock'
