@@ -9,8 +9,14 @@ DRYDOCK_API_WORKERS=${DRYDOCK_API_WORKERS:-"1"}
 DRYDOCK_API_THREADS=${DRYDOCK_API_THREADS:-"4"}
 # HTTP timeout
 HTTP_TIMEOUT=${HTTP_TIMEOUT:-"600"}
+ENABLE_PROFILER=${ENABLE_PROFILER:-"false"}
 
 if [ "$1" = 'server' ]; then
+  ADDL_ARGS=()
+  if [[ ${ENABLE_PROFILER} == "true" ]]
+  then
+    ADDL_ARGS+=(--profiler pycall)
+  fi
 # Run Drydock under uWSGI
 #   --http - Port to listen for requests on
 #   --paste - Use DeployPaste for handling requests and use the specified config INI file
@@ -20,7 +26,15 @@ if [ "$1" = 'server' ]; then
 #   --threads - Number of threads each uWSGI worker should use for handling requests
 #   --workers - Number of uWSGI workers/processes for handling requests
 #   --http-timeout - How long uWSGI will proxy the python code processing before disconnecting a client
-    exec uwsgi --http :${PORT} --paste config:/etc/drydock/api-paste.ini --enable-threads -L --pyargv "--config-file /etc/drydock/drydock.conf" --threads $DRYDOCK_API_THREADS --workers $DRYDOCK_API_WORKERS --http-timeout $HTTP_TIMEOUT
+    exec uwsgi --http :${PORT} \
+               --paste config:/etc/drydock/api-paste.ini \
+               --enable-threads \
+               -L \
+               --pyargv "--config-file /etc/drydock/drydock.conf" \
+               --threads $DRYDOCK_API_THREADS \
+               --workers $DRYDOCK_API_WORKERS \
+               --http-timeout $HTTP_TIMEOUT \
+               ${ADDL_ARGS[@]}
 fi
 
 exec ${CMD} $@

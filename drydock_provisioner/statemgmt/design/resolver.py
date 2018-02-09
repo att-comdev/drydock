@@ -17,6 +17,8 @@ import urllib.parse
 import re
 import logging
 
+from threading import Lock
+
 import requests
 
 from drydock_provisioner import error as errors
@@ -26,15 +28,22 @@ from drydock_provisioner.util import KeystoneUtils
 class ReferenceResolver(object):
     """Class for handling different data references to resolve them data."""
 
+    cache_lock = Lock()
+    cache = dict()
+
     @classmethod
-    def resolve_reference(cls, design_ref):
+    def resolve_reference(cls, design_ref, use_cache=False):
         """Resolve a reference to a design document.
 
         Locate a schema handler based on the URI scheme of the data reference
         and use that handler to get the data referenced.
 
         :param design_ref: A URI-formatted reference to a data entity
+        :param use_cache: Source data from cache when available
         """
+        if design_ref in ReferenceResolver.cache and use_cache:
+            return ReferenceResolver.cache.get(design_ref)
+
         try:
             design_uri = urllib.parse.urlparse(design_ref)
 
@@ -46,7 +55,11 @@ class ReferenceResolver(object):
                     design_uri.scheme)
             else:
                 # Have to do a little magic to call the classmethod as a pointer
-                return handler.__get__(None, cls)(design_uri)
+                data = handler.__get__(None, cls)(design_uri)
+                if use_cache:
+                    with ReferenceResolver.cache_lock:
+                        ReferenceResolver.cache[design_ref] = data
+                return data
         except ValueError:
             raise errors.InvalidDesignReference(
                 "Cannot resolve design reference %s: unable to parse as valid URI."
