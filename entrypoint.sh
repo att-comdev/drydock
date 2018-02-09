@@ -20,7 +20,14 @@ if [ "$1" = 'server' ]; then
 #   --threads - Number of threads each uWSGI worker should use for handling requests
 #   --workers - Number of uWSGI workers/processes for handling requests
 #   --http-timeout - How long uWSGI will proxy the python code processing before disconnecting a client
-    exec uwsgi --http :${PORT} --paste config:/etc/drydock/api-paste.ini --enable-threads -L --pyargv "--config-file /etc/drydock/drydock.conf" --threads $DRYDOCK_API_THREADS --workers $DRYDOCK_API_WORKERS --http-timeout $HTTP_TIMEOUT
+    exec uwsgi --http :${PORT} \
+               --paste config:/etc/drydock/api-paste.ini \
+               --enable-threads \
+               -L \
+               --pyargv "--config-file /etc/drydock/drydock.conf" \
+               --threads $DRYDOCK_API_THREADS \
+               --workers $DRYDOCK_API_WORKERS \
+               --http-timeout $HTTP_TIMEOUT \
 fi
 
 exec ${CMD} $@
