@@ -62,6 +62,10 @@ class DrydockConfig(object):
             help=
             'How often will an instance attempt to claim leadership, in seconds'
         ),
+        cfg.BoolOpt(
+            'enable_design_cache',
+            default=True,
+            help='Use in-memory cache for design data.'),
     ]
 
     # Logging options
