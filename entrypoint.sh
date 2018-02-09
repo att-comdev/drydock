@@ -7,8 +7,14 @@ PORT=${PORT:-9000}
 DRYDOCK_API_WORKERS=${DRYDOCK_API_WORKERS:-"1"}
 # Threads per worker
 DRYDOCK_API_THREADS=${DRYDOCK_API_THREADS:-"4"}
+ENABLE_PROFILER=${ENABLE_PROFILER:-"false"}
 
 if [ "$1" = 'server' ]; then
+  ADDL_ARGS=()
+  if [[ "x${ENABLE_PROFILER}" == "true" ]]
+  then
+    ADDL_ARGS+=(--profiler pycall)
+  fi
 # Run Drydock under uWSGI
 #   --http - Port to listen for requests on
 #   --paste - Use DeployPaste for handling requests and use the specified config INI file
@@ -17,7 +23,7 @@ if [ "$1" = 'server' ]; then
 #   --pyargs - Provide some command line arguments to the Python executable
 #   --threads - Number of threads each uWSGI worker should use for handling requests
 #   --workers - Number of uWSGI workers/processes for handling requests
-    exec uwsgi --http :${PORT} --paste config:/etc/drydock/api-paste.ini --enable-threads -L --pyargv "--config-file /etc/drydock/drydock.conf" --threads $DRYDOCK_API_THREADS --workers $DRYDOCK_API_WORKERS
+    exec uwsgi --http :${PORT} --paste config:/etc/drydock/api-paste.ini --enable-threads -L --pyargv "--config-file /etc/drydock/drydock.conf" --threads $DRYDOCK_API_THREADS --workers $DRYDOCK_API_WORKERS ${ADDL_ARGS[@]}
 fi
 
 exec ${CMD} $@

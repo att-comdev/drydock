@@ -238,6 +238,7 @@ conf:
   uwsgi:
     threads: 1
     workers: 1
+    profiler: false
   drydock:
     logging:
       log_level: 'DEBUG'

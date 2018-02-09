@@ -52,6 +52,8 @@ spec:
               value: {{ .Values.conf.uwsgi.workers | default 1 | quote }}
             - name: 'DRYDOCK_API_THREADS'
               value: {{ .Values.conf.uwsgi.threads | default 1 | quote }}
+            - name: 'ENABLE_PROFILER'
+              value: {{ .Values.conf.uwsgi.profiler | quote }}
           image: {{ .Values.images.tags.drydock }}
           imagePullPolicy: {{ .Values.images.pull_policy }}
 {{ tuple $envAll $envAll.Values.pod.resources.api | include "helm-toolkit.snippets.kubernetes_resources" | indent 10 }}
