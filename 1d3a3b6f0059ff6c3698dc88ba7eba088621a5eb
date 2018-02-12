@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3623cf8f_192fecbf",
+        "filename": "docs/source/exceptions/api_error.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2018-02-12T14:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69e16797_2646aece",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "1d3a3b6f0059ff6c3698dc88ba7eba088621a5eb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94bd64ea_67ac1573",
         "filename": "docs/source/exceptions/bootaction_error.inc",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-09T23:20:47Z",
       "side": 1,
       "message": "Extra chars, need to remove as when we add warning-is-error to tox -e docs this\u0027ll fail.",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "1d3a3b6f0059ff6c3698dc88ba7eba088621a5eb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "747d4f48_d81ae8b5",
+        "filename": "docs/source/exceptions/bootaction_error.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2018-02-12T14:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94bd64ea_67ac1573",
       "range": {
         "startLine": 19,
         "startChar": 17,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a76ab84e_47f25807",
+        "filename": "docs/source/exceptions/bootaction_error.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2018-02-12T14:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa9e64eb_89c19366",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "1d3a3b6f0059ff6c3698dc88ba7eba088621a5eb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91c90402_330143be",
         "filename": "drydock_provisioner/error.py",
         "patchSetId": 5
@@ -82,6 +154,24 @@
       "writtenOn": "2018-02-09T23:20:47Z",
       "side": 1,
       "message": "Hmm, this is really excellent and shows that you really spent a lot of time finding all these messages. I think a more generalized message would be fine too.\n\nAnd the only reason why I say that is because, again, if Drydock\u0027s internal behavior changes then some of these messages may no longer be relevant.",
+      "revId": "1d3a3b6f0059ff6c3698dc88ba7eba088621a5eb",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7bf1532_17b18dbd",
+        "filename": "drydock_provisioner/error.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1012247
+      },
+      "writtenOn": "2018-02-12T14:59:20Z",
+      "side": 1,
+      "message": "For some of the exceptions the messages are very different, so I am not sure how helpful a generalized message would be for someone attempting to debug Drydock.\n\nI think with the way the exceptions are used in Drydock, it would be the responsibility of the person changing the exception to update the documentation.",
+      "parentUuid": "91c90402_330143be",
       "revId": "1d3a3b6f0059ff6c3698dc88ba7eba088621a5eb",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
