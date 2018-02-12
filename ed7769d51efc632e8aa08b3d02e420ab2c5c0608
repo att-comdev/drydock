@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0b4acfdc_cc13913b",
+        "filename": "drydock_provisioner/orchestrator/actions/orchestrator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1013049
+      },
+      "writtenOn": "2018-02-12T15:08:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a895d0ed_4658b546",
+      "range": {
+        "startLine": 563,
+        "startChar": 12,
+        "endLine": 563,
+        "endChar": 52
+      },
+      "revId": "ed7769d51efc632e8aa08b3d02e420ab2c5c0608",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdf24df9_8a61dcc0",
         "filename": "drydock_provisioner/orchestrator/actions/orchestrator.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-07T19:52:39Z",
       "side": 1,
       "message": "This should be cleaned up",
+      "range": {
+        "startLine": 568,
+        "startChar": 12,
+        "endLine": 568,
+        "endChar": 27
+      },
+      "revId": "ed7769d51efc632e8aa08b3d02e420ab2c5c0608",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81009e16_7944508a",
+        "filename": "drydock_provisioner/orchestrator/actions/orchestrator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1013049
+      },
+      "writtenOn": "2018-02-12T15:08:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdf24df9_8a61dcc0",
       "range": {
         "startLine": 568,
         "startChar": 12,
