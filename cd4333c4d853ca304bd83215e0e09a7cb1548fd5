@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66306306_b64c6348",
+        "filename": "drydock_provisioner/statemgmt/state.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-02-19T19:51:43Z",
+      "side": 1,
+      "message": "++ Adding a helper and using contextmanager to handle closing connection automatically.",
+      "range": {
+        "startLine": 141,
+        "startChar": 8,
+        "endLine": 141,
+        "endChar": 23
+      },
+      "revId": "cd4333c4d853ca304bd83215e0e09a7cb1548fd5",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
