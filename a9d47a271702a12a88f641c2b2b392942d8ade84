@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "e8e480f9_abeddeb3",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/actions/node.py",
+        "patchSetId": 49
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-02-21T17:40:50Z",
+      "side": 1,
+      "message": "This is a list of devices that need to be translated to logical names.",
+      "range": {
+        "startLine": 993,
+        "startChar": 53,
+        "endLine": 993,
+        "endChar": 66
+      },
+      "revId": "a9d47a271702a12a88f641c2b2b392942d8ade84",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97e97ba6_8c792c57",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/actions/node.py",
+        "patchSetId": 49
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-02-21T17:40:50Z",
+      "side": 1,
+      "message": "Will need to delete this I think to prevent false positives for success.",
+      "revId": "a9d47a271702a12a88f641c2b2b392942d8ade84",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4dba4cb3_d1e08c6f",
         "filename": "drydock_provisioner/objects/node.py",
         "patchSetId": 49
