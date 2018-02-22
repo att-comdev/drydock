@@ -1,7 +1,7 @@
 #!/bin/bash
 set -x
 
-DRYDOCK_IMAGE="${IMAGE_PREFIX}/${DRYDOCK_IMAGE_NAME}:${IMAGE_TAG}"
+DRYDOCK_IMAGE="${DOCKER_REGISTRY}/${IMAGE_PREFIX}/${IMAGE_NAME}:${IMAGE_TAG}"
 
 function start_db {
     if [[ ! -z $(docker ps | grep 'psql_integration') ]]
