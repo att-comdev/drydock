@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6463dd8_6b286f01",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-02-23T18:19:43Z",
+      "side": 1,
+      "message": "1) This default doesn\u0027t seem particularly useful as it has no value. Shouldn\u0027t this just be false or something and then have the Makefil check if it is non-default before it addes the label argument to the build command?\n\n2) Docker indicates a best practice is to namespace labels, so should this be something like com.att.clcp.git-commit-id?",
+      "range": {
+        "startLine": 23,
+        "startChar": 30,
+        "endLine": 23,
+        "endChar": 39
+      },
+      "revId": "bb40e4e9efd106d4b06987791ee90aed3f09f1b6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
