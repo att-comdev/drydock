@@ -16,7 +16,7 @@
 import re
 
 from drydock_provisioner.orchestrator.orchestrator import Orchestrator
-from drydock_provisioner.orchestrator.validations.validator import Validator
+from drydock_provisioner.orchestrator.validations.rational_network_bond import RationalNetworkBond
 
 
 class TestRationalNetworkLinkBond(object):
@@ -30,7 +30,7 @@ class TestRationalNetworkLinkBond(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.rational_network_bond(site_design)
+        message_list = RationalNetworkBond.execute(site_design)
         msg = message_list[0].to_dict()
 
         assert msg.get('message') == 'Network Link Bonding'
@@ -48,7 +48,7 @@ class TestRationalNetworkLinkBond(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.rational_network_bond(site_design)
+        message_list = RationalNetworkBond.execute(site_design)
 
         regex = re.compile(
             'Network Link Bonding Error: Down delay is less than mon rate on BaremetalNode .+'

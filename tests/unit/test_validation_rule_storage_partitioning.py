@@ -16,7 +16,7 @@
 import re
 
 from drydock_provisioner.orchestrator.orchestrator import Orchestrator
-from drydock_provisioner.orchestrator.validations.validator import Validator
+from drydock_provisioner.orchestrator.validations.storage_partititioning import StoragePartitioning
 
 
 class TestRationalNetworkTrunking(object):
@@ -30,7 +30,7 @@ class TestRationalNetworkTrunking(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.storage_partitioning(site_design)
+        message_list = StoragePartitioning.execute(site_design)
         msg = message_list[0].to_dict()
 
         assert len(message_list) == 1
@@ -48,7 +48,7 @@ class TestRationalNetworkTrunking(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.storage_partitioning(site_design)
+        message_list = StoragePartitioning.execute(site_design)
         msg = message_list[0].to_dict()
 
         assert len(message_list) == 1
@@ -66,7 +66,7 @@ class TestRationalNetworkTrunking(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.storage_partitioning(site_design)
+        message_list = StoragePartitioning.execute(site_design)
 
         regex = re.compile(
             'Storage Partitioning Error: A volume group must be assigned to a storage device or '

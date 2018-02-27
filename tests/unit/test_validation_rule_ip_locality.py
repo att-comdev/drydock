@@ -14,7 +14,7 @@
 
 import re
 
-from drydock_provisioner.orchestrator.validations.validator import Validator
+from drydock_provisioner.orchestrator.validations.ip_locality_check import IpLocalityCheck
 from drydock_provisioner.orchestrator.orchestrator import Orchestrator
 
 
@@ -28,7 +28,7 @@ class TestIPLocality(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.ip_locality_check(site_design)
+        message_list = IpLocalityCheck.execute(site_design)
         msg = message_list[0].to_dict()
 
         assert msg.get('message') == 'IP Locality Success'
@@ -44,7 +44,7 @@ class TestIPLocality(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.ip_locality_check(site_design)
+        message_list = IpLocalityCheck.execute(site_design)
         msg = message_list[0].to_dict()
 
         assert msg.get('message') == 'No networks found.'
@@ -60,7 +60,7 @@ class TestIPLocality(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.ip_locality_check(site_design)
+        message_list = IpLocalityCheck.execute(site_design)
         msg = message_list[0].to_dict()
 
         assert 'No gateway found' in msg.get('message')
@@ -76,7 +76,7 @@ class TestIPLocality(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.ip_locality_check(site_design)
+        message_list = IpLocalityCheck.execute(site_design)
         msg = message_list[0].to_dict()
 
         assert msg.get('message') == 'No baremetal_nodes found.'
@@ -92,7 +92,7 @@ class TestIPLocality(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.ip_locality_check(site_design)
+        message_list = IpLocalityCheck.execute(site_design)
 
         regex = re.compile(
             'IP Locality Error: The gateway IP Address .+ is not within the defined CIDR: .+ of .+'

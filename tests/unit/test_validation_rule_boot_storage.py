@@ -16,7 +16,7 @@
 import re
 
 from drydock_provisioner.orchestrator.orchestrator import Orchestrator
-from drydock_provisioner.orchestrator.validations.validator import Validator
+from drydock_provisioner.orchestrator.validations.boot_storage_rational import BootStorageRational
 
 
 class TestRationalBootStorage(object):
@@ -31,7 +31,7 @@ class TestRationalBootStorage(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.boot_storage_rational(site_design)
+        message_list = BootStorageRational.execute(site_design)
         msg = message_list[0].to_dict()
 
         assert msg.get('message') == 'Boot Storage'
@@ -49,7 +49,7 @@ class TestRationalBootStorage(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.boot_storage_rational(site_design)
+        message_list = BootStorageRational.execute(site_design)
 
         regex = re.compile(
             'Boot Storage Error: .+ volume must be > .+GB on BaremetalNode .+')
@@ -72,7 +72,7 @@ class TestRationalBootStorage(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.boot_storage_rational(site_design)
+        message_list = BootStorageRational.execute(site_design)
 
         regex = re.compile(
             'Boot Storage Error: Root volume has to be set and must be > 20GB on BaremetalNode .+'

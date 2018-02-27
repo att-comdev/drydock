@@ -16,7 +16,7 @@
 import drydock_provisioner.config as config
 
 from drydock_provisioner.orchestrator.orchestrator import Orchestrator
-from drydock_provisioner.orchestrator.validations.validator import Validator
+from drydock_provisioner.orchestrator.validations.platform_selection import PlatformSelection
 
 
 class TestValidPlatform(object):
@@ -41,7 +41,7 @@ class TestValidPlatform(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.valid_platform_selection(
+        message_list = PlatformSelection.execute(
             site_design, orchestrator=orch)
         for m in message_list:
             print(m.to_dict())
@@ -73,7 +73,7 @@ class TestValidPlatform(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.valid_platform_selection(
+        message_list = PlatformSelection.execute(
             site_design, orchestrator=orch)
 
         for m in message_list:

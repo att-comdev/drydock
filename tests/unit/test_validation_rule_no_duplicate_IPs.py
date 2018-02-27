@@ -14,7 +14,7 @@
 
 import re
 
-from drydock_provisioner.orchestrator.validations.validator import Validator
+from drydock_provisioner.orchestrator.validations.no_duplicate_ips_check import NoDuplicateIpsCheck
 from drydock_provisioner.orchestrator.orchestrator import Orchestrator
 
 
@@ -29,7 +29,7 @@ class TestDuplicateIPs(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.no_duplicate_IPs_check(site_design)
+        message_list = NoDuplicateIpsCheck.execute(site_design)
         msg = message_list[0].to_dict()
 
         assert msg.get('message') == 'No Duplicate IP Addresses.'
@@ -45,7 +45,7 @@ class TestDuplicateIPs(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.no_duplicate_IPs_check(site_design)
+        message_list = NoDuplicateIpsCheck.execute(site_design)
         msg = message_list[0].to_dict()
 
         assert msg.get('message') == 'No BaremetalNodes Found.'
@@ -61,7 +61,7 @@ class TestDuplicateIPs(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.no_duplicate_IPs_check(site_design)
+        message_list = NoDuplicateIpsCheck.execute(site_design)
         msg = message_list[0].to_dict()
 
         assert msg.get('message') == 'No BaremetalNodes Found.'
@@ -77,7 +77,7 @@ class TestDuplicateIPs(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.no_duplicate_IPs_check(site_design)
+        message_list = NoDuplicateIpsCheck.execute(site_design)
 
         regex = re.compile(
             'Error! Duplicate IP Address Found: .+ is in use by both .+ and .+.'

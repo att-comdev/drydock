@@ -16,7 +16,7 @@
 import re
 
 from drydock_provisioner.orchestrator.orchestrator import Orchestrator
-from drydock_provisioner.orchestrator.validations.validator import Validator
+from drydock_provisioner.orchestrator.validations.mtu_rational import MtuRational
 
 
 class TestMtu(object):
@@ -30,7 +30,7 @@ class TestMtu(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.mtu_rational(site_design)
+        message_list = MtuRational.execute(site_design)
         msg = message_list[0].to_dict()
 
         assert msg.get('message') == 'Mtu'
@@ -48,7 +48,7 @@ class TestMtu(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.mtu_rational(site_design)
+        message_list = MtuRational.execute(site_design)
 
         regex = re.compile(
             'Mtu Error: Mtu must be between 1400 and 64000; on Network .+')
