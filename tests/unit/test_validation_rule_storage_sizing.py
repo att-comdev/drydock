@@ -16,7 +16,7 @@
 import re
 
 from drydock_provisioner.orchestrator.orchestrator import Orchestrator
-from drydock_provisioner.orchestrator.validations.validator import Validator
+from drydock_provisioner.orchestrator.validations.storage_sizing import StorageSizing
 
 
 class TestStorageSizing(object):
@@ -31,7 +31,8 @@ class TestStorageSizing(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.storage_sizing(site_design)
+        validator = StorageSizing()
+        message_list = validator.execute(site_design)
         msg = message_list[0].to_dict()
 
         assert len(message_list) == 1
@@ -49,7 +50,8 @@ class TestStorageSizing(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.storage_sizing(site_design)
+        validator = StorageSizing()
+        message_list = validator.execute(site_design)
 
         regex = re.compile(
             'Storage Sizing Error: Storage .+ size is < 0 on Baremetal Node .+'

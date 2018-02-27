@@ -16,7 +16,7 @@
 import re
 
 from drydock_provisioner.orchestrator.orchestrator import Orchestrator
-from drydock_provisioner.orchestrator.validations.validator import Validator
+from drydock_provisioner.orchestrator.validations.network_trunking_rational import NetworkTrunkingRational
 
 
 class TestRationalNetworkTrunking(object):
@@ -30,7 +30,8 @@ class TestRationalNetworkTrunking(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.network_trunking_rational(site_design)
+        validator = NetworkTrunkingRational()
+        message_list = validator.execute(site_design)
         msg = message_list[0].to_dict()
 
         assert msg.get('message') == 'Rational Network Trunking'
@@ -46,7 +47,8 @@ class TestRationalNetworkTrunking(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.network_trunking_rational(site_design)
+        validator = NetworkTrunkingRational()
+        message_list = validator.execute(site_design)
 
         regex = re.compile(
             'Rational Network Trunking Error: Trunking mode is disabled, a trunking'

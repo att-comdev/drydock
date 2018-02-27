@@ -16,7 +16,7 @@
 import re
 
 from drydock_provisioner.orchestrator.orchestrator import Orchestrator
-from drydock_provisioner.orchestrator.validations.validator import Validator
+from drydock_provisioner.orchestrator.validations.unique_network_check import UniqueNetworkCheck
 
 
 class TestUniqueNetwork(object):
@@ -31,7 +31,8 @@ class TestUniqueNetwork(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.unique_network_check(site_design)
+        validator = UniqueNetworkCheck()
+        message_list = validator.execute(site_design)
         msg = message_list[0].to_dict()
 
         assert msg.get('message') == 'Unique Network'
@@ -49,7 +50,8 @@ class TestUniqueNetwork(object):
 
         status, site_design = Orchestrator.get_effective_site(orch, design_ref)
 
-        message_list = Validator.unique_network_check(site_design)
+        validator = UniqueNetworkCheck()
+        message_list = validator.execute(site_design)
 
         regex = re.compile(
             'Unique Network Error: Allowed network .+ duplicated on NetworkLink .+ and NetworkLink .+'
