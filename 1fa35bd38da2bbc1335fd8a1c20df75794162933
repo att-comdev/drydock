@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "766ba399_4248f825",
+        "filename": "tests/unit/test_cli_task.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-02-27T11:11:11Z",
+      "side": 1,
+      "message": "Would also be good to test the converse, what if the filters, node_names, rack_names, etc. are specified",
+      "revId": "1fa35bd38da2bbc1335fd8a1c20df75794162933",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
