@@ -29,7 +29,11 @@ class DrydockSession(object):
     :param string marker: (optional) external context marker
     """
 
-    def __init__(self, host, port=None, scheme='http', auth_gen=None,
+    def __init__(self,
+                 host,
+                 port=None,
+                 scheme='http',
+                 auth_gen=None,
                  marker=None):
         self.logger = logging.getLogger(__name__)
         self.__session = requests.Session()
@@ -38,9 +42,7 @@ class DrydockSession(object):
         self.set_auth()
 
         self.marker = marker
-        self.__session.headers.update({
-            'X-Context-Marker': marker
-        })
+        self.__session.headers.update({'X-Context-Marker': marker})
 
         self.host = host
         self.scheme = scheme
@@ -98,13 +100,21 @@ class DrydockSession(object):
         while True:
             self.logger.debug("Sending POST with drydock_client session")
             if body is not None:
-                self.logger.debug("Sending POST with explicit body: \n%s" % body)
+                self.logger.debug(
+                    "Sending POST with explicit body: \n%s" % body)
                 resp = self.__session.post(
-                    self.base_url + endpoint, params=query, data=body, timeout=10)
+                    self.base_url + endpoint,
+                    params=query,
+                    data=body,
+                    timeout=10)
             else:
-                self.logger.debug("Sending POST with JSON body: \n%s" % str(data))
+                self.logger.debug(
+                    "Sending POST with JSON body: \n%s" % str(data))
                 resp = self.__session.post(
-                    self.base_url + endpoint, params=query, json=data, timeout=10)
+                    self.base_url + endpoint,
+                    params=query,
+                    json=data,
+                    timeout=10)
 
             if resp.status_code == 401 and not auth_refresh:
                 self.set_auth()
