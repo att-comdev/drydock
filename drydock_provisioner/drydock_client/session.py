@@ -131,6 +131,7 @@ class DrydockSession(object):
                     params=query,
                     json=data,
                     timeout=self._timeout(timeout))
+
             if resp.status_code == 401 and not auth_refresh:
                 self.set_auth()
                 auth_refresh = True
