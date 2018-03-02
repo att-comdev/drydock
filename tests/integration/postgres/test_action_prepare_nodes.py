@@ -24,8 +24,9 @@ class TestActionPrepareNodes(object):
         mock_images = mocker.patch("drydock_provisioner.drivers.node.driver.NodeDriver"
                                    ".get_available_images")
         mock_images.return_value = ['xenial']
-        mock_kernels = mocker.patch("drydock_provisioner.drivers.node.driver.NodeDriver"
-                                    ".get_available_kernels")
+        mock_kernels = mocker.patch(
+            "drydock_provisioner.drivers.node.driver.NodeDriver"
+            ".get_available_kernels")
         mock_kernels.return_value = ['ga-16.04', 'hwe-16.04']
 
         input_file = input_files.join("deckhand_fullsite.yaml")
