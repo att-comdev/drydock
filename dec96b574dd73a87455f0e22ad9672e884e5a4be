@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad79722a_884d2117",
+        "filename": "drydock_provisioner/orchestrator/orchestrator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1013049
+      },
+      "writtenOn": "2018-03-05T16:07:10Z",
+      "side": 1,
+      "message": "If we are just eating this exception now, should we change the code that raises it to just log instead?",
+      "range": {
+        "startLine": 253,
+        "startChar": 16,
+        "endLine": 256,
+        "endChar": 81
+      },
+      "revId": "dec96b574dd73a87455f0e22ad9672e884e5a4be",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
