@@ -535,6 +535,12 @@ class DeckhandIngester(IngesterPlugin):
             for n in networks:
                 int_model.networks.append(n)
 
+            if 'sriov' in v:
+                int_model.sriov = True
+                int_model.vf_count = v.get('sriov', {}).get('vf_count', 0)
+                int_model.trustedmode = v.get('sriov', {}).get(
+                    'trustedmode', False)
+
             model.interfaces.append(int_model)
 
         platform = data.get('platform', {})
