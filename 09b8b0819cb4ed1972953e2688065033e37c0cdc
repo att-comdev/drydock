@@ -197,6 +197,30 @@
     },
     {
       "key": {
+        "uuid": "5915c150_b54d469d",
+        "filename": "tests/unit/test_validation_rule_boot_storage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-03-10T21:26:26Z",
+      "side": 1,
+      "message": "Because it doesn\u0027t get printed unless the test fails anyway.",
+      "parentUuid": "13b62b5a_126fef6a",
+      "range": {
+        "startLine": 59,
+        "startChar": 16,
+        "endLine": 59,
+        "endChar": 21
+      },
+      "revId": "09b8b0819cb4ed1972953e2688065033e37c0cdc",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f97b95f1_4f33caf7",
         "filename": "tests/unit/test_validation_rule_boot_storage.py",
         "patchSetId": 1
