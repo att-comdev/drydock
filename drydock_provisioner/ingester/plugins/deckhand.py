@@ -372,6 +372,15 @@ class DeckhandIngester(IngesterPlugin):
             dev_model.address = v.get('address', None)
             model.devices.append(dev_model)
 
+        model.cpu_sets = data.get('cpu_sets', None) or dict()
+
+        model.hugepages_confs = objects.HugepagesConfList()
+
+        for c, d in data.get('hugepages', {}).items():
+            conf = objects.HugepagesConf(
+                name=c, size=d.get('size'), count=d.get('count'))
+            model.hugepages_confs.append(conf)
+
         return model
 
     def process_drydock_hostprofile(self, name, data):
