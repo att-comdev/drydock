@@ -16,15 +16,12 @@
 import ulid2
 
 from drydock_provisioner.statemgmt.state import DrydockState
-import drydock_provisioner.objects as objects
 
 
-class TestClass(object):
+class TestBootactionRenderAction(object):
     def test_bootaction_render_nodename(self, input_files, deckhand_ingester,
                                         setup):
         """Test the bootaction render routine provides expected output."""
-        objects.register_all()
-
         input_file = input_files.join("deckhand_fullsite.yaml")
 
         design_state = DrydockState()
@@ -43,8 +40,6 @@ class TestClass(object):
     def test_bootaction_render_design_ref(self, input_files, deckhand_ingester,
                                           setup):
         """Test the bootaction render routine provides expected output."""
-        objects.register_all()
-
         input_file = input_files.join("deckhand_fullsite.yaml")
 
         design_state = DrydockState()
