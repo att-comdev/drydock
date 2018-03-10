@@ -1130,7 +1130,8 @@ class ApplyNodeNetworking(BaseMaasAction):
                                             link_iface = machine.interfaces.create_vlan(
                                                 **vlan_options)
                                         except errors.DriverError as ex:
-                                            msg = "Error creating interface: %s" % str(ex)
+                                            msg = "Error creating interface: %s" % str(
+                                                ex)
                                             self.logger.info(msg)
                                             self.task.add_status_msg(
                                                 msg=msg,
