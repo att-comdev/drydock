@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "98a51225_9b6ed0e3",
+        "filename": "drydock_provisioner/orchestrator/validations/ip_locality_check.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-03-10T20:18:29Z",
+      "side": 1,
+      "message": "gateway",
+      "range": {
+        "startLine": 56,
+        "startChar": 56,
+        "endLine": 56,
+        "endChar": 62
+      },
+      "revId": "09b8b0819cb4ed1972953e2688065033e37c0cdc",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af616fc0_c37d25e4",
         "filename": "drydock_provisioner/orchestrator/validations/mtu_rational.py",
         "patchSetId": 1
@@ -13,6 +36,184 @@
       "writtenOn": "2018-03-10T16:42:21Z",
       "side": 1,
       "message": "I thought 9000 was standard jumbo frame mtu?",
+      "revId": "09b8b0819cb4ed1972953e2688065033e37c0cdc",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4736cda0_45816cd3",
+        "filename": "drydock_provisioner/orchestrator/validations/mtu_rational.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-03-10T20:18:29Z",
+      "side": 1,
+      "message": "s/Stanard/Standard",
+      "range": {
+        "startLine": 40,
+        "startChar": 41,
+        "endLine": 40,
+        "endChar": 48
+      },
+      "revId": "09b8b0819cb4ed1972953e2688065033e37c0cdc",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95a65051_7dc6034e",
+        "filename": "drydock_provisioner/orchestrator/validations/mtu_rational.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-03-10T20:18:29Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 54,
+        "startChar": 41,
+        "endLine": 54,
+        "endChar": 48
+      },
+      "revId": "09b8b0819cb4ed1972953e2688065033e37c0cdc",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "382ffbc3_d2c8ebb1",
+        "filename": "drydock_provisioner/orchestrator/validations/no_duplicate_ips_check.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-03-10T20:18:29Z",
+      "side": 1,
+      "message": "design",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "09b8b0819cb4ed1972953e2688065033e37c0cdc",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cc9aeea_aa6fd93f",
+        "filename": "drydock_provisioner/orchestrator/validations/platform_selection.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-03-10T20:18:29Z",
+      "side": 1,
+      "message": "accessing",
+      "range": {
+        "startLine": 35,
+        "startChar": 60,
+        "endLine": 35,
+        "endChar": 69
+      },
+      "revId": "09b8b0819cb4ed1972953e2688065033e37c0cdc",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48ce7a1e_865a726b",
+        "filename": "drydock_provisioner/orchestrator/validations/validators.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-03-10T20:18:29Z",
+      "side": 1,
+      "message": "This is good work and should be adopted by other services too. Will look into adding to DH/Armada",
+      "revId": "09b8b0819cb4ed1972953e2688065033e37c0cdc",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91510deb_7e7cfe5f",
+        "filename": "tests/unit/test_validation_rule_boot_storage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-03-10T20:18:29Z",
+      "side": 1,
+      "message": "Unintended change, reverse",
+      "range": {
+        "startLine": 1,
+        "startChar": 72,
+        "endLine": 1,
+        "endChar": 75
+      },
+      "revId": "09b8b0819cb4ed1972953e2688065033e37c0cdc",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13b62b5a_126fef6a",
+        "filename": "tests/unit/test_validation_rule_boot_storage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-03-10T20:18:29Z",
+      "side": 1,
+      "message": "Why error level? This should be debug as error should be reserved for test failure.",
+      "range": {
+        "startLine": 59,
+        "startChar": 16,
+        "endLine": 59,
+        "endChar": 21
+      },
+      "revId": "09b8b0819cb4ed1972953e2688065033e37c0cdc",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f97b95f1_4f33caf7",
+        "filename": "tests/unit/test_validation_rule_boot_storage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-03-10T20:18:29Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 83,
+        "startChar": 16,
+        "endLine": 83,
+        "endChar": 21
+      },
       "revId": "09b8b0819cb4ed1972953e2688065033e37c0cdc",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
