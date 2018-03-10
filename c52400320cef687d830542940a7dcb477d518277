@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4fed2a08_544572c0",
+        "filename": "drydock_provisioner/orchestrator/validations/validators.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-03-10T09:50:03Z",
+      "side": 1,
+      "message": "nit: If casting it to a dict it should also be one.",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "revId": "c52400320cef687d830542940a7dcb477d518277",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
