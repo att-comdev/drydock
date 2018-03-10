@@ -66,7 +66,9 @@ class TestUniqueNetwork(object):
             msg = msg.to_dict()
             LOG.error(msg)
             assert msg.get('error')
-            assert any([regex.search(msg.get('message')),
-                        regex_1.search(msg.get('message'))])
+            assert any([
+                regex.search(msg.get('message')),
+                regex_1.search(msg.get('message'))
+            ])
 
         assert len(message_list) == 2
