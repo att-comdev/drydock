@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af616fc0_c37d25e4",
+        "filename": "drydock_provisioner/orchestrator/validations/mtu_rational.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1011940
+      },
+      "writtenOn": "2018-03-10T16:42:21Z",
+      "side": 1,
+      "message": "I thought 9000 was standard jumbo frame mtu?",
+      "revId": "09b8b0819cb4ed1972953e2688065033e37c0cdc",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
