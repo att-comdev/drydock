@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4567862d_44a7de16",
+        "filename": "tox.ini",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-03-13T02:28:32Z",
+      "side": 1,
+      "message": "This was a change that seems to have been undone in rebase. Intentional?",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 60
+      },
+      "revId": "f39ac66d8c2530c050357184791c672bbeed7534",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
