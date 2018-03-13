@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5b7c5dfe_eb7a5f80",
+        "filename": "tests/unit/test_validation_rule_ip_locality.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-03-13T15:15:31Z",
+      "side": 1,
+      "message": "Done - for all like comments.",
+      "parentUuid": "f49f5dbe_832d2b84",
+      "range": {
+        "startLine": 115,
+        "startChar": 16,
+        "endLine": 115,
+        "endChar": 21
+      },
+      "revId": "638c36384c3d629f8afaca7dca2b750b455eba1f",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa06299a_2df59ab5",
         "filename": "tests/unit/test_validation_rule_mtu_rational.py",
         "patchSetId": 2
