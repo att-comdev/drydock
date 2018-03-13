@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46deae67_6cc6252d",
+        "filename": "drydock_provisioner/orchestrator/validations/ip_locality_check.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1011940
+      },
+      "writtenOn": "2018-03-13T14:29:28Z",
+      "side": 1,
+      "message": "This is capitalized above (for the same message)",
+      "range": {
+        "startLine": 71,
+        "startChar": 17,
+        "endLine": 71,
+        "endChar": 18
+      },
+      "revId": "218af44b710a353261a8959514123528a1d38615",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
