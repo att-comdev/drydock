@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "964a2949_964a8c10",
+        "filename": "drydock_provisioner/orchestrator/validations/ip_locality_check.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-03-13T15:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98a51225_9b6ed0e3",
+      "range": {
+        "startLine": 56,
+        "startChar": 56,
+        "endLine": 56,
+        "endChar": 62
+      },
+      "revId": "09b8b0819cb4ed1972953e2688065033e37c0cdc",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af616fc0_c37d25e4",
         "filename": "drydock_provisioner/orchestrator/validations/mtu_rational.py",
         "patchSetId": 1
@@ -53,6 +77,30 @@
       "writtenOn": "2018-03-10T20:18:29Z",
       "side": 1,
       "message": "s/Stanard/Standard",
+      "range": {
+        "startLine": 40,
+        "startChar": 41,
+        "endLine": 40,
+        "endChar": 48
+      },
+      "revId": "09b8b0819cb4ed1972953e2688065033e37c0cdc",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26110b18_24cddc51",
+        "filename": "drydock_provisioner/orchestrator/validations/mtu_rational.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-03-13T15:14:44Z",
+      "side": 1,
+      "message": "Done and 9100 is generally used to allow for some overhead at the link layer and IP layer",
+      "parentUuid": "4736cda0_45816cd3",
       "range": {
         "startLine": 40,
         "startChar": 41,
@@ -111,6 +159,30 @@
     },
     {
       "key": {
+        "uuid": "3d8fd645_f3461fcf",
+        "filename": "drydock_provisioner/orchestrator/validations/no_duplicate_ips_check.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-03-13T15:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "382ffbc3_d2c8ebb1",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "09b8b0819cb4ed1972953e2688065033e37c0cdc",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cc9aeea_aa6fd93f",
         "filename": "drydock_provisioner/orchestrator/validations/platform_selection.py",
         "patchSetId": 1
@@ -122,6 +194,30 @@
       "writtenOn": "2018-03-10T20:18:29Z",
       "side": 1,
       "message": "accessing",
+      "range": {
+        "startLine": 35,
+        "startChar": 60,
+        "endLine": 35,
+        "endChar": 69
+      },
+      "revId": "09b8b0819cb4ed1972953e2688065033e37c0cdc",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc524823_99661520",
+        "filename": "drydock_provisioner/orchestrator/validations/platform_selection.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-03-13T15:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cc9aeea_aa6fd93f",
       "range": {
         "startLine": 35,
         "startChar": 60,
@@ -162,6 +258,30 @@
       "writtenOn": "2018-03-10T20:18:29Z",
       "side": 1,
       "message": "Unintended change, reverse",
+      "range": {
+        "startLine": 1,
+        "startChar": 72,
+        "endLine": 1,
+        "endChar": 75
+      },
+      "revId": "09b8b0819cb4ed1972953e2688065033e37c0cdc",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26e9f8d5_5df00089",
+        "filename": "tests/unit/test_validation_rule_boot_storage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-03-13T15:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91510deb_7e7cfe5f",
       "range": {
         "startLine": 1,
         "startChar": 72,
