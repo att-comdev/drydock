@@ -22,6 +22,30 @@
       "revId": "f39ac66d8c2530c050357184791c672bbeed7534",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "199ba183_d92a1ab0",
+        "filename": "tox.ini",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-03-13T17:23:57Z",
+      "side": 1,
+      "message": "I think you\u0027re correct, however it is probably safer at this point as I\u0027m not sure all the PS in this chain are YAPF formatted.",
+      "parentUuid": "4567862d_44a7de16",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 60
+      },
+      "revId": "f39ac66d8c2530c050357184791c672bbeed7534",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
