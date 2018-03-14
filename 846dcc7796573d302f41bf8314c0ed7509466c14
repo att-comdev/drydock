@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eadc5107_52fefd34",
+        "filename": "drydock_provisioner/orchestrator/validations/storage_sizing.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1010324
+      },
+      "writtenOn": "2018-03-14T15:39:18Z",
+      "side": 1,
+      "message": "why not 100?",
+      "range": {
+        "startLine": 78,
+        "startChar": 73,
+        "endLine": 78,
+        "endChar": 76
+      },
+      "revId": "846dcc7796573d302f41bf8314c0ed7509466c14",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
