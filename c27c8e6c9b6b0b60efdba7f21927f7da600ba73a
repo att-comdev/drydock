@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a291dd47_c354ceb4",
+        "filename": "drydock_provisioner/orchestrator/validations/storage_sizing.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1010324
+      },
+      "writtenOn": "2018-03-14T23:02:04Z",
+      "side": 1,
+      "message": "this contradicts the message below.",
+      "range": {
+        "startLine": 49,
+        "startChar": 39,
+        "endLine": 49,
+        "endChar": 41
+      },
+      "revId": "c27c8e6c9b6b0b60efdba7f21927f7da600ba73a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdf6f9e0_6abf02e7",
+        "filename": "drydock_provisioner/orchestrator/validations/storage_sizing.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1010324
+      },
+      "writtenOn": "2018-03-14T23:02:04Z",
+      "side": 1,
+      "message": "this contradicts the message below - surely we want to be able to allocate 100% of the storage on a device - and make roundings as appropriate on the number of blocks in a partition",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 39
+      },
+      "revId": "c27c8e6c9b6b0b60efdba7f21927f7da600ba73a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
