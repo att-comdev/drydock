@@ -45,6 +45,30 @@
       "revId": "c27c8e6c9b6b0b60efdba7f21927f7da600ba73a",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb3443ca_619b5517",
+        "filename": "drydock_provisioner/orchestrator/validations/storage_sizing.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-03-15T14:45:02Z",
+      "side": 1,
+      "message": "At this point I\u0027m capping it at 99% to avoid failures based on overhead. In the future, if that 1% becomes an issue the logic can be enhanced. And this doesn\u0027t contradict the message. The messages the sizes must sum to less than 100%. Anything great than 99 is not less than 100 in whole percentages.",
+      "parentUuid": "fdf6f9e0_6abf02e7",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 39
+      },
+      "revId": "c27c8e6c9b6b0b60efdba7f21927f7da600ba73a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
