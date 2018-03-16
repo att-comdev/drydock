@@ -958,19 +958,27 @@ class ApplyNodeNetworking(BaseMaasAction):
 
                 if machine is not None:
                     if machine.status_name.startswith('Failed Dep'):
-                        msg = ("Node %s has failed deployment, releasing to try again." % n.name)
+                        msg = (
+                            "Node %s has failed deployment, releasing to try again."
+                            % n.name)
                         self.logger.debug(msg)
                         try:
                             machine.release()
                             machine.refresh()
                         except errors.DriverError as ex:
-                            msg = ("Node %s could not be released, skipping deployment." % n.name)
+                            msg = (
+                                "Node %s could not be released, skipping deployment."
+                                % n.name)
                             self.logger.info(msg)
                             self.task.add_status_msg(
-                                msg=msg, error=True, ctx=n.name, ctx_type='node')
+                                msg=msg,
+                                error=True,
+                                ctx=n.name,
+                                ctx_type='node')
                             self.task.failure(focus=n.name)
                             continue
-                        msg = ("Released failed node %s to retry deployment." % n.name)
+                        msg = ("Released failed node %s to retry deployment." %
+                               n.name)
                         self.logger.info(msg)
                         self.task.add_status_msg(
                             msg=msg, error=False, ctx=n.name, ctx_type='node')
