@@ -14,6 +14,7 @@
 from drydock_provisioner.orchestrator.validations.validators import Validators
 
 
+
 class MtuRational(Validators):
     MIN_MTU_SIZE = 1280
     MAX_MTU_SIZE = 65536

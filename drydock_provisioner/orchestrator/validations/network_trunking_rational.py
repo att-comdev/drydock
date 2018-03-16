@@ -16,6 +16,7 @@ from drydock_provisioner.orchestrator.validations.validators import Validators
 import drydock_provisioner.objects.fields as hd_fields
 
 
+
 class NetworkTrunkingRational(Validators):
     def __init__(self):
         super().__init__('Network Trunking Rationalty', "DD2004")

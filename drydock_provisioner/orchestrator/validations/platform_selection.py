@@ -14,6 +14,7 @@
 from drydock_provisioner.orchestrator.validations.validators import Validators
 
 
+
 class PlatformSelection(Validators):
     def __init__(self):
         super().__init__('Platform Selection', 'DD3001')
