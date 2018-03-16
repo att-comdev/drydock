@@ -16,6 +16,7 @@ from drydock_provisioner.orchestrator.validations.validators import Validators
 import drydock_provisioner.objects.fields as hd_fields
 from drydock_provisioner.objects.task import TaskStatusMessage
 
+
 class NetworkTrunkingRational(Validators):
     def __init__(self):
         super().__init__('Network Trunking Rational', 1004)

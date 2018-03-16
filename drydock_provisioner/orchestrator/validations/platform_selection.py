@@ -15,6 +15,7 @@ from drydock_provisioner.orchestrator.validations.validators import Validators
 
 from drydock_provisioner.objects.task import TaskStatusMessage
 
+
 class PlatformSelection(Validators):
     def __init__(self):
         super().__init__('Platform Selection', 1006)

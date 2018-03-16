@@ -13,6 +13,7 @@
 # limitations under the License.
 """Business Logic Validation"""
 
+
 class Validators:
     def __init__(self, name, code):
         self.name = name
@@ -25,13 +26,20 @@ class Validators:
             rd = result.to_dict()
             if isinstance(rd, dict) and rd['error']:
                 item = {
-                    "message": rd['message'],
-                    "error": True,
-                    "name": self.name,
+                    "message":
+                    rd['message'],
+                    "error":
+                    True,
+                    "name":
+                    self.name,
                     "documents": [],
-                    "level": "Error",
-                    "diagnostic": "Context Type = %s, Context = %s" % (rd['context_type'], rd['context']),
-                    "kind": "ValidationMessage"
+                    "level":
+                    "Error",
+                    "diagnostic":
+                    "Context Type = %s, Context = %s" % (rd['context_type'],
+                                                         rd['context']),
+                    "kind":
+                    "ValidationMessage"
                 }
                 message_list.append(item)
         return results, message_list

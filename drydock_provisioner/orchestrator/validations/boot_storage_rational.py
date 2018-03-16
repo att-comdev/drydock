@@ -17,6 +17,7 @@ import drydock_provisioner.error as errors
 from drydock_provisioner.orchestrator.util import SimpleBytes
 from drydock_provisioner.objects.task import TaskStatusMessage
 
+
 class BootStorageRational(Validators):
     def __init__(self):
         super().__init__('Boot Storage Rational', 1001)

@@ -17,6 +17,7 @@ from netaddr import IPNetwork, IPAddress
 
 from drydock_provisioner.objects.task import TaskStatusMessage
 
+
 class IpLocalityCheck(Validators):
     def __init__(self):
         super().__init__('IP Locality Check', 1002)

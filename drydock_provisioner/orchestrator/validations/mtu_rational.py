@@ -15,6 +15,7 @@ from drydock_provisioner.orchestrator.validations.validators import Validators
 
 from drydock_provisioner.objects.task import TaskStatusMessage
 
+
 class MtuRational(Validators):
     def __init__(self):
         super().__init__('MTU Rational', 1003)

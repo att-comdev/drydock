@@ -60,7 +60,7 @@ class TestStorageSizing(object):
             'Storage Sizing Error: Storage .+ size is greater than 99 on Baremetal Node .+'
         )
 
-        assert len(results) == 6
+        assert len(results) == 8
         for msg in results:
             msg = msg.to_dict()
             assert regex.match(

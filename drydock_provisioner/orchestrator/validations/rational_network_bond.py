@@ -15,6 +15,7 @@ from drydock_provisioner.orchestrator.validations.validators import Validators
 
 from drydock_provisioner.objects.task import TaskStatusMessage
 
+
 class RationalNetworkBond(Validators):
     def __init__(self):
         super().__init__('Rational Network Bond', 1007)

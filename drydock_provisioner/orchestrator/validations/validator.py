@@ -28,6 +28,7 @@ from drydock_provisioner.orchestrator.validations.storage_partititioning import 
 from drydock_provisioner.orchestrator.validations.storage_sizing import StorageSizing
 from drydock_provisioner.orchestrator.validations.unique_network_check import UniqueNetworkCheck
 
+
 class Validator():
     def __init__(self, orchestrator):
         """Create a validator with a reference to the orchestrator.
@@ -36,7 +37,10 @@ class Validator():
         """
         self.orchestrator = orchestrator
 
-    def validate_design(self, site_design, result_status=None, include_output=False):
+    def validate_design(self,
+                        site_design,
+                        result_status=None,
+                        include_output=False):
         """Validate the design in site_design passes all validation rules.
 
         Apply all validation rules to the design in site_design. If result_status is
@@ -52,7 +56,8 @@ class Validator():
         validation_error = False
         message_lists = []
         for rule in rule_set:
-            results, message_list = rule.execute(site_design=site_design, orchestrator=self.orchestrator)
+            results, message_list = rule.execute(
+                site_design=site_design, orchestrator=self.orchestrator)
             for item in message_list:
                 message_lists.append(item)
             result_status.message_list.extend(results)
