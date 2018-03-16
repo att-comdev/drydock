@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ab538ebb_54e31fee",
+        "filename": "drydock_provisioner/orchestrator/validations/storage_partititioning.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-03-16T19:07:53Z",
+      "side": 1,
+      "message": "This is formatted weirdly, should align like on L61-62",
+      "range": {
+        "startLine": 78,
+        "startChar": 22,
+        "endLine": 79,
+        "endChar": 74
+      },
+      "revId": "c27c8e6c9b6b0b60efdba7f21927f7da600ba73a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a291dd47_c354ceb4",
         "filename": "drydock_provisioner/orchestrator/validations/storage_sizing.py",
         "patchSetId": 10
@@ -19,6 +42,23 @@
         "endLine": 49,
         "endChar": 41
       },
+      "revId": "c27c8e6c9b6b0b60efdba7f21927f7da600ba73a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06c8b619_26fdb3bd",
+        "filename": "drydock_provisioner/orchestrator/validations/storage_sizing.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-03-16T19:07:53Z",
+      "side": 1,
+      "message": "This is also weirdly formatted thanks to yapf",
       "revId": "c27c8e6c9b6b0b60efdba7f21927f7da600ba73a",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
@@ -60,6 +100,30 @@
       "side": 1,
       "message": "At this point I\u0027m capping it at 99% to avoid failures based on overhead. In the future, if that 1% becomes an issue the logic can be enhanced. And this doesn\u0027t contradict the message. The messages the sizes must sum to less than 100%. Anything great than 99 is not less than 100 in whole percentages.",
       "parentUuid": "fdf6f9e0_6abf02e7",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 39
+      },
+      "revId": "c27c8e6c9b6b0b60efdba7f21927f7da600ba73a",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0483868_52ecff85",
+        "filename": "drydock_provisioner/orchestrator/validations/storage_sizing.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-03-16T19:07:53Z",
+      "side": 1,
+      "message": "This concern isn\u0027t relevant to PS in question which is just dedicated to refactoring. Semantics-related bugs/issues should be addressed separately.",
+      "parentUuid": "fb3443ca_619b5517",
       "range": {
         "startLine": 73,
         "startChar": 0,
