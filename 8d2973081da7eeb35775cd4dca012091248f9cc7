@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5372c623_49ffa630",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/actions/node.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-03-19T14:08:28Z",
+      "side": 1,
+      "message": "I honestly don\u0027t remember if MaaS used \u0027Failed Deployment\u0027 or \u0027Failed Deploy\u0027 and they don\u0027t document this stuff.",
+      "parentUuid": "c1149a2f_43a8c03d",
+      "range": {
+        "startLine": 960,
+        "startChar": 55,
+        "endLine": 960,
+        "endChar": 64
+      },
+      "revId": "8d2973081da7eeb35775cd4dca012091248f9cc7",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc1de46e_887d3507",
         "filename": "drydock_provisioner/drivers/node/maasdriver/actions/node.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-16T17:41:06Z",
       "side": 1,
       "message": "Looks like this can be removed",
+      "range": {
+        "startLine": 973,
+        "startChar": 41,
+        "endLine": 973,
+        "endChar": 47
+      },
+      "revId": "8d2973081da7eeb35775cd4dca012091248f9cc7",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9398e9b7_f7c7e788",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/actions/node.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-03-19T14:08:28Z",
+      "side": 1,
+      "message": "I can do that in a future PS.",
+      "parentUuid": "fc1de46e_887d3507",
       "range": {
         "startLine": 973,
         "startChar": 41,
