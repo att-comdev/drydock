@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa348c04_f743acb4",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-03-19T18:27:45Z",
+      "side": 1,
+      "message": "Shorter:\n\n    data.get(\u0027cpu_sets\u0027, dict())",
+      "range": {
+        "startLine": 375,
+        "startChar": 46,
+        "endLine": 375,
+        "endChar": 61
+      },
+      "revId": "b628a1bfce2ed987355ce67099928b18e2b86d0d",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dcb0adee_db56e08f",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-03-19T18:27:45Z",
+      "side": 1,
+      "message": "Is this intentionally placed after L544-545?",
+      "range": {
+        "startLine": 547,
+        "startChar": 0,
+        "endLine": 551,
+        "endChar": 41
+      },
+      "revId": "b628a1bfce2ed987355ce67099928b18e2b86d0d",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d7b5534_1946464e",
+        "filename": "drydock_provisioner/schemas/hostProfile.yaml",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-03-19T18:27:45Z",
+      "side": 1,
+      "message": "Could also give this a constraint of non-negative",
+      "revId": "b628a1bfce2ed987355ce67099928b18e2b86d0d",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
