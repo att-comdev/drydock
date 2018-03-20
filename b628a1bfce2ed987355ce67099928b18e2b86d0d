@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "881fd92c_79297b21",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-03-20T12:57:41Z",
+      "side": 1,
+      "message": "Is this true even if data[\u0027cpu_sets\u0027] \u003d None?",
+      "parentUuid": "aa348c04_f743acb4",
+      "range": {
+        "startLine": 375,
+        "startChar": 46,
+        "endLine": 375,
+        "endChar": 61
+      },
+      "revId": "b628a1bfce2ed987355ce67099928b18e2b86d0d",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcb0adee_db56e08f",
         "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3bb437a7_51f99ef7",
+        "filename": "drydock_provisioner/ingester/plugins/deckhand.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-03-20T12:57:41Z",
+      "side": 1,
+      "message": "I don\u0027t think so.",
+      "parentUuid": "dcb0adee_db56e08f",
+      "range": {
+        "startLine": 547,
+        "startChar": 0,
+        "endLine": 551,
+        "endChar": 41
+      },
+      "revId": "b628a1bfce2ed987355ce67099928b18e2b86d0d",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d7b5534_1946464e",
         "filename": "drydock_provisioner/schemas/hostProfile.yaml",
         "patchSetId": 11
@@ -59,6 +107,24 @@
       "writtenOn": "2018-03-19T18:27:45Z",
       "side": 1,
       "message": "Could also give this a constraint of non-negative",
+      "revId": "b628a1bfce2ed987355ce67099928b18e2b86d0d",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cef59d27_8c570917",
+        "filename": "drydock_provisioner/schemas/hostProfile.yaml",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-03-20T12:57:41Z",
+      "side": 1,
+      "message": "I\u0027ll look at this in a future PS.",
+      "parentUuid": "2d7b5534_1946464e",
       "revId": "b628a1bfce2ed987355ce67099928b18e2b86d0d",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
