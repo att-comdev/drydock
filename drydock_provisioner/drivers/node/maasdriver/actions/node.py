@@ -228,7 +228,7 @@ class CreateNetworkTemplate(BaseMaasAction):
         # Try to true up MaaS definitions of fabrics/vlans/subnets
         # with the networks defined in Drydock
         design_networks = list()
-        design_links = site_design.network_links
+        design_links = site_design.network_links or []
 
         fabrics = maas_fabric.Fabrics(self.maas_client)
         fabrics.refresh()
