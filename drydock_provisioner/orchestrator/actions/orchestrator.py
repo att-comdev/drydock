@@ -378,6 +378,16 @@ class VerifyNodes(BaseAction):
         target_nodes = self.orchestrator.process_node_filter(
             node_filter, site_design)
 
+        if not target_nodes:
+            self.task.add_status_msg(
+                msg="No nodes in scope, no work to to do.",
+                error=False,
+                ctx='NA',
+                ctx_type='NA')
+            self.task.success()
+            self.task.set_status(hd_fields.TaskStatus.Complete)
+            return
+
         for n in target_nodes:
             if n.oob_type not in oob_type_partition.keys():
                 oob_type_partition[n.oob_type] = []
@@ -426,7 +436,7 @@ class VerifyNodes(BaseAction):
             self.logger.warning(str(ex))
 
         self.task.set_status(hd_fields.TaskStatus.Complete)
-
+        self.task.save()
         return
 
 
@@ -457,6 +467,17 @@ class PrepareNodes(BaseAction):
             self.task.design_ref)
 
         target_nodes = self.orchestrator.get_target_nodes(self.task)
+
+        if not target_nodes:
+            self.task.add_status_msg(
+                msg="No nodes in scope, no work to to do.",
+                error=False,
+                ctx='NA',
+                ctx_type='NA')
+            self.task.success()
+            self.task.set_status(hd_fields.TaskStatus.Complete)
+            self.task.save()
+            return
 
         # Parallelize this task so that node progression is
         # not interlinked
@@ -783,6 +804,19 @@ class DeployNodes(BaseAction):
             self.task.result.set_message("No NodeDriver enabled.")
             self.task.result.set_reason("Bad Configuration.")
             self.task.failure()
+            self.task.save()
+            return
+
+        target_nodes = self.orchestrator.get_target_nodes(self.task)
+
+        if not target_nodes:
+            self.task.add_status_msg(
+                msg="No nodes in scope, no work to to do.",
+                error=False,
+                ctx='NA',
+                ctx_type='NA')
+            self.task.success()
+            self.task.set_status(hd_fields.TaskStatus.Complete)
             self.task.save()
             return
 

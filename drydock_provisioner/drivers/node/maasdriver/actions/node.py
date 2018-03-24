@@ -225,10 +225,23 @@ class CreateNetworkTemplate(BaseMaasAction):
             self.task.save()
             return
 
+        if not site_design.network_links:
+            msg = ("Site design has no network links, no work to do.")
+            self.logger.debug(msg)
+            self.task.add_status_msg(
+                msg=msg,
+                error=False,
+                ctx='NA',
+                ctx_type='NA')
+            self.task.success()
+            self.task.set_status(hd_fields.TaskStatus.Complete)
+            self.task.save()
+            return
+
         # Try to true up MaaS definitions of fabrics/vlans/subnets
         # with the networks defined in Drydock
         design_networks = list()
-        design_links = site_design.network_links
+        design_links = site_design.network_links or []
 
         fabrics = maas_fabric.Fabrics(self.maas_client)
         fabrics.refresh()
@@ -645,7 +658,19 @@ class ConfigureUserCredentials(BaseMaasAction):
 
         site_model = site_design.get_site()
 
-        for k in getattr(site_model, 'authorized_keys', []):
+        key_list = getattr(site_model, 'authorized_keys', None) or []
+
+        if not key_list:
+            msg = ("No keys to add, no work to do.")
+            self.logger.debug(msg)
+            self.task.success()
+            self.add_status_msg(
+                msg=msg,
+                error=False,
+                ctx='NA',
+                ctx_type='NA')
+
+        for k in key_list:
             try:
                 if len(key_list.query({'key': k.replace("\n", "")})) == 0:
                     new_key = maas_keys.SshKey(self.maas_client, key=k)
