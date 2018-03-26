@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "960005fe_25de96db",
+        "filename": "drydock_provisioner/orchestrator/actions/orchestrator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1013049
+      },
+      "writtenOn": "2018-03-26T20:03:05Z",
+      "side": 1,
+      "message": "Should this block have a self.task.save() like the other two?\n\nAlso, should these three blocks be moved to a method?",
+      "range": {
+        "startLine": 381,
+        "startChar": 8,
+        "endLine": 389,
+        "endChar": 18
+      },
+      "revId": "6998b7fd91eeff6b232790f2d52915f04b8abbdd",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
