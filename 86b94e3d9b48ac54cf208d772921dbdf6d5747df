@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e9e2d94_0f38c3a9",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/actions/node.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-03-27T06:27:07Z",
+      "side": 1,
+      "message": "Putting this near L697 will  make this more readable given \n\n        self.task.set_status(hd_fields.TaskStatus.Complete)\n        self.task.save()\n        return\n\non L698+",
+      "range": {
+        "startLine": 663,
+        "startChar": 0,
+        "endLine": 671,
+        "endChar": 30
+      },
+      "revId": "86b94e3d9b48ac54cf208d772921dbdf6d5747df",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "671acd02_2b2bdb2c",
+        "filename": "drydock_provisioner/orchestrator/actions/orchestrator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-03-27T06:27:07Z",
+      "side": 1,
+      "message": "Looks like you forgot to call self.task.save() (it\u0027s on L439 but you return prematurely here)",
+      "revId": "86b94e3d9b48ac54cf208d772921dbdf6d5747df",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
