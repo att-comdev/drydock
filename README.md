@@ -3,7 +3,7 @@
 A python REST orchestrator to translate a YAML host topology to a provisioned
 set of hosts and provide a set of post-provisioning instructions.
 
-See full documentation in [docs/source/index.rst](docs/source/index.rst).
+See [full documentation](http://att-comdev-drydock.readthedocs.io/).
 
 ## Required
 
