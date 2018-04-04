@@ -20,6 +20,9 @@ ENV LC_ALL C.UTF-8
 ENV LANG C.UTF-8
 
 # Copy direct dependency requirements only to build a dependency layer
+RUN apt update && \
+    apt install -y libvirt-dev --no-install-recommends
+
 COPY ./requirements-lock.txt /tmp/drydock/
 RUN pip3 install \
     --no-cache-dir \
