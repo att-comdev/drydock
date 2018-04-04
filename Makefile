@@ -34,17 +34,32 @@ run_images: run_drydock
 
 # Run tests
 .PHONY: tests
-tests: coverage_test
+tests: external_dep pep8 security docs unit_tests
+
+# Intall external (not managed by tox/pip) dependencies
+.PHONY: external_dep
+external_dep:
+	sudo ./hostdeps.sh
 
 # Run unit and Postgres integration tests in coverage mode
 .PHONY: coverage_test
-coverage_test: build_drydock
-	tox -e coverage
+coverage_test: build_drydock external_dep
+	tox -re coverage
+
+# Run just unit tests
+.PHONY: unit_tests
+unit_tests:
+	tox -re unit
 
 # Run the drydock container and exercise simple tests
 .PHONY: run_drydock
 run_drydock: build_drydock
 	tools/drydock_image_run.sh
+
+# It seems CICD expects the target 'drydock' to
+# build the chart
+.PHONY: drydock
+drydock: charts
 
 # Create tgz of the chart
 .PHONY: charts
@@ -67,9 +82,9 @@ dry-run: clean
 .PHONY: build_drydock
 build_drydock:
 ifeq ($(USE_PROXY), true)
-	docker build -t $(IMAGE) --label $(LABEL) -f images/drydock/Dockerfile . --build-arg http_proxy=$(PROXY) --build-arg https_proxy=$(PROXY)
+	docker build --network host -t $(IMAGE) --label $(LABEL) -f images/drydock/Dockerfile . --build-arg http_proxy=$(PROXY) --build-arg https_proxy=$(PROXY)
 else
-	docker build -t $(IMAGE) --label $(LABEL) -f images/drydock/Dockerfile .
+	docker build --network host -t $(IMAGE) --label $(LABEL) -f images/drydock/Dockerfile .
 endif
 ifeq ($(PUSH_IMAGE), true)
 	docker push $(IMAGE)
@@ -77,6 +92,10 @@ endif
 
 .PHONY: docs
 docs: clean drydock_docs
+
+.PHONY: security
+security:
+	tox -e bandit
 
 .PHONY: drydock_docs
 drydock_docs:
