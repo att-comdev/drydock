@@ -20,6 +20,7 @@ jsonschema==2.6.0
 keystoneauth1==2.13.0
 keystonemiddleware==4.9.1
 kombu==4.1.0
+libvirt-python==3.10.0
 Mako==1.0.7
 MarkupSafe==1.0
 monotonic==1.4
@@ -42,7 +43,7 @@ oslo.versionedobjects==1.23.0
 Paste==2.0.3
 PasteDeploy==1.5.2
 pbr==4.0.2
-pip==10.0.0
+pip==10.0.1
 positional==1.2.1
 prettytable==0.7.2
 psycopg2==2.7.3.1
@@ -55,7 +56,7 @@ pymongo==3.6.1
 pyparsing==2.2.0
 python-dateutil==2.7.2
 python-editor==1.0.3
-python-keystoneclient==3.15.0
+python-keystoneclient==3.16.0
 python-mimeparse==1.6.0
 pytz==2018.4
 PyYAML==3.12
