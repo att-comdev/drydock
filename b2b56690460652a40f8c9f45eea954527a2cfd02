@@ -45,6 +45,29 @@
       "revId": "b2b56690460652a40f8c9f45eea954527a2cfd02",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87833de0_6e7b9f49",
+        "filename": "tests/integration/postgres/test_bootaction_context.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-04-12T20:53:00Z",
+      "side": 1,
+      "message": "Might want to wrap this in a try/finally:\n\n    t \u003d None\n    try:\n        fileobj \u003d io.BytesIO(result.content)\n        t \u003d tarfile.open(mode\u003d\u0027r:gz\u0027, fileobj\u003dfileobj)\n    finally:\n        if t:\n            t.close()",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "b2b56690460652a40f8c9f45eea954527a2cfd02",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
