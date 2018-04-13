@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe19f9a1_6e750838",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/actions/node.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-04-13T20:15:09Z",
+      "side": 1,
+      "message": "This is already on L1403 above",
+      "range": {
+        "startLine": 1409,
+        "startChar": 16,
+        "endLine": 1409,
+        "endChar": 51
+      },
+      "revId": "6aa6da8c97e42c8b2c4ee2432259510163872f9c",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3be42f66_447178ef",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/actions/node.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-04-13T20:15:09Z",
+      "side": 1,
+      "message": "This is already on L1453 above",
+      "range": {
+        "startLine": 1458,
+        "startChar": 16,
+        "endLine": 1458,
+        "endChar": 51
+      },
+      "revId": "6aa6da8c97e42c8b2c4ee2432259510163872f9c",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
