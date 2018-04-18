@@ -24,6 +24,7 @@ from bson import BSON
 
 LOG = logging.getLogger(__name__)
 
+
 class Machine(model_base.ResourceBase):
 
     resource_url = 'machines/{resource_id}/'
@@ -316,6 +317,29 @@ class Machine(model_base.ResourceBase):
                 "Error setting node metadata, received HTTP %s from MaaS" %
                 resp.status_code)
 
+    def set_power_parameters(self, **kwargs):
+        """Set power parameters for this node.
+
+        Only available after the node has been added to MAAS.
+
+        :param kwargs: Each kwargs key will be prepended with 'power_' and
+                       added to the list of updates for the node.
+        """
+        url = self.interpolate_url()
+
+        power_params = dict()
+        for k, v in kwargs.items():
+            power_params['power_' + k] = v
+
+        resp = self.api_client.put(url, files=power_params)
+
+        if resp.status_code == 200:
+            return True
+
+        raise errors.DriverError(
+            "Failed updating power parameters MAAS url %s - return code %s\n%s"
+            % (url, resp.status_code.resp.text))
+
     def to_dict(self):
         """Serialize this resource instance into a dict.
 
@@ -461,6 +485,13 @@ class Machines(model_base.ResourceCollectionBase):
         if maas_node.hostname != node_model.name and update_name:
             maas_node.hostname = node_model.name
             maas_node.update()
+            if node_model.oob_type == 'libvirt':
+                self.logger.debug(
+                    "Updating node %s MaaS power parameters for libvirt." %
+                    (node_model.name))
+                oob_params = node_model.oob_parameters
+                maas_node.set_power_parameters(
+                    address=oob_params.get('libvirt_uri', id=node_model.name))
             self.logger.debug("Updated MaaS resource %s hostname to %s" %
                               (maas_node.resource_id, node_model.name))
 
