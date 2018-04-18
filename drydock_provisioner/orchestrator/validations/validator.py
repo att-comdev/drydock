@@ -27,6 +27,8 @@ from drydock_provisioner.orchestrator.validations.rational_network_bond import R
 from drydock_provisioner.orchestrator.validations.storage_partititioning import StoragePartitioning
 from drydock_provisioner.orchestrator.validations.storage_sizing import StorageSizing
 from drydock_provisioner.orchestrator.validations.unique_network_check import UniqueNetworkCheck
+from drydock_provisioner.orchestrator.validations.oob_valid_ipmi import IpmiValidity
+from drydock_provisioner.orchestrator.validations.oob_valid_libvirt import LibvirtValidity
 
 
 class Validator():
@@ -86,4 +88,6 @@ rule_set = [
     StoragePartitioning(),
     StorageSizing(),
     UniqueNetworkCheck(),
+    IpmiValidity(),
+    LibvirtValidity()
 ]
