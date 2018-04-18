@@ -660,7 +660,9 @@ class ConfigureUserCredentials(BaseMaasAction):
         if key_list:
             for k in key_list:
                 try:
-                    if len(current_keys.query({'key': k.replace("\n", "")})) == 0:
+                    if len(current_keys.query({
+                            'key': k.replace("\n", "")
+                    })) == 0:
                         new_key = maas_keys.SshKey(self.maas_client, key=k)
                         new_key = current_keys.add(new_key)
                         msg = "Added SSH key %s to MaaS user profile. Will be installed on all deployed nodes." % (
@@ -1802,7 +1804,8 @@ class ApplyNodeStorage(BaseMaasAction):
             raise errors.NotEnoughStorage()
 
         if match.group(1) == '>':
-            computed_size = int(context.available_size) - ApplyNodeStorage.PART_TABLE_RESERVATION
+            computed_size = int(context.available_size
+                                ) - ApplyNodeStorage.PART_TABLE_RESERVATION
 
         return computed_size
 
