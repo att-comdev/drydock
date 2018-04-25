@@ -20,12 +20,17 @@ from drydock_provisioner import config
 from drydock_provisioner.drivers.node.maasdriver.api_client import MaasRequestFactory
 from drydock_provisioner.drivers.node.maasdriver.models.machine import Machines
 
-from .base import BaseResource, StatefulResource
+from .base import StatefulResource
 
 
-class NodesResource(BaseResource):
-    def __init__(self):
-        super().__init__()
+class NodesResource(StatefulResource):
+    def __init__(self, orchestrator=None, **kwargs):
+        """Object initializer.
+
+        :param orchestrator: instance of orchestrator.Orchestrator
+        """
+        super().__init__(**kwargs)
+        self.orchestrator = orchestrator
 
     @policy.ApiEnforcer('physical_provisioner:read_data')
     def on_get(self, req, resp):
@@ -52,6 +57,19 @@ class NodesResource(BaseResource):
                         boot_ip=m.boot_ip))
 
             resp.body = json.dumps(node_view)
+            resp.status = falcon.HTTP_200
+        except Exception as ex:
+            self.error(req.context, "Unknown error: %s" % str(ex), exc_info=ex)
+            self.return_error(
+                resp, falcon.HTTP_500, message="Unknown error", retry=False)
+
+    @policy.ApiEnforcer('physical_provisioner:read_data')
+    def on_post(self, req, resp):
+        try:
+            json_data = self.req_json(req)
+            nodes = self.orchestrator.process_node_filter(node_filter=json_data.get('node_filter', None),
+                                                          site_design=json_data.get('site_design', None))
+            resp.body = json.dumps(nodes)
             resp.status = falcon.HTTP_200
         except Exception as ex:
             self.error(req.context, "Unknown error: %s" % str(ex), exc_info=ex)

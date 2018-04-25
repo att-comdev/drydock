@@ -295,12 +295,10 @@ class TaskResource(StatefulResource):
         super().__init__(**kwargs)
         self.orchestrator = orchestrator
 
-    @policy.ApiEnforcer('physical_provisioner:read_task')
-    def on_get(self, req, resp, task_id):
-        """Handler for GET method."""
+    def get_task(self, req, resp, task_id, is_first, builddata):
         try:
             task = self.state_manager.get_task(uuid.UUID(task_id))
-            if task is None:
+            if task is None and is_first is True:
                 self.info(req.context, "Task %s does not exist" % task_id)
                 self.return_error(
                     resp,
@@ -308,14 +306,51 @@ class TaskResource(StatefulResource):
                     message="Task %s does not exist" % task_id,
                     retry=False)
                 return
+            elif task is None:
+                return {'task_id': task_id}
 
-            resp_data = task.to_dict()
-            builddata = req.params.get('builddata', 'false').upper()
+            task_dict = task.to_dict()
 
             if builddata == "TRUE":
                 task_bd = self.state_manager.get_build_data(
                     task_id=task.get_id())
-                resp_data['build_data'] = [bd.to_dict() for bd in task_bd]
+                task_dict['build_data'] = [bd.to_dict() for bd in task_bd]
+
+            return task_dict
+        except Exception as ex:
+            self.error(req.context, "Unknown error: %s" % (str(ex)))
+            self.return_error(
+                resp, falcon.HTTP_500, message="Unknown error", retry=False)
+
+    @policy.ApiEnforcer('physical_provisioner:read_task')
+    def on_get(self, req, resp, task_id):
+        """Handler for GET method."""
+        try:
+            builddata = req.params.get('builddata', 'false').upper()
+            try:
+                layers = int(req.params.get('layers', '0'))
+            except Exception as ex:
+                layers = 0
+
+            first_task = self.get_task(req, resp, task_id, True, builddata)
+
+            if layers:
+                resp_data = {}
+                resp_data['init_task_id'] = task_id
+                resp_data[first_task['task_id']] = first_task
+                queued_ids = first_task['subtask_id_list']
+                current_layer = 1
+                while queued_ids or (current_layer <= layers and layers != -1):
+                    current_layer = current_layer + 1
+                    processing_ids = list(queued_ids)
+                    queued_ids = []
+                    for id in processing_ids:
+                        task = self.get_task(req, resp, id, False, builddata)
+                        resp_data[task['task_id']] = task
+                        for subtask_id in task['subtask_id_list']:
+                            queued_ids.append(subtask_id)
+            else:
+                resp_data = first_task
 
             resp.body = json.dumps(resp_data)
             resp.status = falcon.HTTP_200
