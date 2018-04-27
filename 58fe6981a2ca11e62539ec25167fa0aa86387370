@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34e1eab7_a4566e42",
+        "filename": "drydock_provisioner/control/nodes.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-04-27T21:32:18Z",
+      "side": 1,
+      "message": "read_data implies GET, this should be write_data or whatever is the appropriate convention in drydock\n\nThen will need to run `tox -e genconfig` to add the new policy to sample policy file.",
+      "range": {
+        "startLine": 66,
+        "startChar": 46,
+        "endLine": 66,
+        "endChar": 55
+      },
+      "revId": "58fe6981a2ca11e62539ec25167fa0aa86387370",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f2cb380_9544ff2d",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-04-27T21:32:18Z",
+      "side": 1,
+      "message": "What if first_task is None (L334) what should this API return? 404?",
+      "range": {
+        "startLine": 310,
+        "startChar": 15,
+        "endLine": 310,
+        "endChar": 25
+      },
+      "revId": "58fe6981a2ca11e62539ec25167fa0aa86387370",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
