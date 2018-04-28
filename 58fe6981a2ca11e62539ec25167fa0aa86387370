@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3817edd6_9a40fd90",
+        "filename": "drydock_provisioner/control/nodes.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-04-28T22:11:37Z",
+      "side": 1,
+      "message": "This is using a POST because it needs a body, it isn\u0027t writing anything. It is appropriate as is.",
+      "parentUuid": "34e1eab7_a4566e42",
+      "range": {
+        "startLine": 66,
+        "startChar": 46,
+        "endLine": 66,
+        "endChar": 55
+      },
+      "revId": "58fe6981a2ca11e62539ec25167fa0aa86387370",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f2cb380_9544ff2d",
         "filename": "drydock_provisioner/control/tasks.py",
         "patchSetId": 3
@@ -42,6 +66,23 @@
         "endLine": 310,
         "endChar": 25
       },
+      "revId": "58fe6981a2ca11e62539ec25167fa0aa86387370",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd1ec0a3_fbb1523f",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1011939
+      },
+      "writtenOn": "2018-04-28T22:11:37Z",
+      "side": 1,
+      "message": "Can also use extend here to forego a inner loop\n\nqueued_ids.extend(task.get(\u0027subtask_id_list\u0027, []))",
       "revId": "58fe6981a2ca11e62539ec25167fa0aa86387370",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
