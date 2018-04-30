@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d94bbc31_002ecfdd",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1013049
+      },
+      "writtenOn": "2018-04-30T14:01:00Z",
+      "side": 1,
+      "message": "Yes.  I\u0027ve refactored the code to be easier to read.",
+      "parentUuid": "6f2cb380_9544ff2d",
+      "range": {
+        "startLine": 310,
+        "startChar": 15,
+        "endLine": 310,
+        "endChar": 25
+      },
+      "revId": "58fe6981a2ca11e62539ec25167fa0aa86387370",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd1ec0a3_fbb1523f",
         "filename": "drydock_provisioner/control/tasks.py",
         "patchSetId": 3
@@ -83,6 +107,24 @@
       "writtenOn": "2018-04-28T22:11:37Z",
       "side": 1,
       "message": "Can also use extend here to forego a inner loop\n\nqueued_ids.extend(task.get(\u0027subtask_id_list\u0027, []))",
+      "revId": "58fe6981a2ca11e62539ec25167fa0aa86387370",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44ebfb18_337e61c1",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1013049
+      },
+      "writtenOn": "2018-04-30T14:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd1ec0a3_fbb1523f",
       "revId": "58fe6981a2ca11e62539ec25167fa0aa86387370",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
