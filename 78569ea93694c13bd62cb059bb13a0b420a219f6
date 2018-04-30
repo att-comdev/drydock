@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e017e72_17f4febc",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-04-30T22:32:22Z",
+      "side": 1,
+      "message": "1) You can else use a falcon helper here to convert this to bool for you but this works just fine\n\n2) This new query param should be documented too if not already in Drydock API docs",
+      "range": {
+        "startLine": 303,
+        "startChar": 28,
+        "endLine": 303,
+        "endChar": 43
+      },
+      "revId": "78569ea93694c13bd62cb059bb13a0b420a219f6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "636b9612_b238b2ea",
+        "filename": "drydock_provisioner/control/tasks.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-04-30T22:32:22Z",
+      "side": 1,
+      "message": "Just underscore _ is convention to throw away variables, so:\n\n    _, errors \u003d ...",
+      "range": {
+        "startLine": 330,
+        "startChar": 24,
+        "endLine": 330,
+        "endChar": 35
+      },
+      "revId": "78569ea93694c13bd62cb059bb13a0b420a219f6",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
