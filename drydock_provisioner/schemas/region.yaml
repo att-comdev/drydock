@@ -28,4 +28,34 @@ data:
       type: 'array'
       items:
         type: 'string'
+    repositories:
+      # top level is class (e.g. apt, rpm)
+      type: 'object'
+      properties:
+        remove_unlisted:
+          type: 'boolean'
+      additionalProperties:
+        # this is a repo name
+        type: 'object'
+        additionalProperties:
+          # And finally the repo definition
+          type: 'object'
+          properties:
+            url:
+              type: 'string'
+            distributions:
+              type: 'array'
+              items:
+                type: 'string'
+            components:
+              type: 'array'
+              items:
+                type: 'string'
+            gpgkey:
+              type: 'string'
+            options:
+              type: 'object'
+              additionalProperties:
+                type: 'string'
+          additionalProperties: false
   additionalProperties: false
