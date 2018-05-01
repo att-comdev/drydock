@@ -19,6 +19,9 @@ ENV PORT 9000
 ENV LC_ALL C.UTF-8
 ENV LANG C.UTF-8
 
+# Some python library needs a valid /etc/protocols
+COPY ./images/drydock/protocols /etc/
+
 # Copy direct dependency requirements only to build a dependency layer
 COPY ./requirements-lock.txt /tmp/drydock/
 RUN pip3 install \
