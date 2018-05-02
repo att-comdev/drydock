@@ -85,9 +85,12 @@ class NodesResource(StatefulResource):
             nodes = self.orchestrator.process_node_filter(node_filter=node_filter,
                                                           site_design=site_design)
             # Guarantees an empty list is returned if there are no nodes
-            if not nodes:
-                nodes = []
-            resp.body = json.dumps(nodes)
+            resp_list = []
+            if nodes:
+                for n in nodes:
+                    resp_list.append(n.name)
+
+            resp.body = json.dumps(resp_list)
             resp.status = falcon.HTTP_200
         except Exception as ex:
             self.error(req.context, "Unknown error: %s" % str(ex), exc_info=ex)
