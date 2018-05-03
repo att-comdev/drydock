@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e0725f5_efa45259",
+        "filename": "drydock_provisioner/control/nodes.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-05-03T14:57:37Z",
+      "side": 1,
+      "message": "nit: needs another newline",
+      "revId": "9ddbeecbe865b2089a21c37d816752fdf410d974",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
