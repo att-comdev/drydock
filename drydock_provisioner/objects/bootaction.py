@@ -15,6 +15,7 @@
 import base64
 from jinja2 import Template
 import ulid2
+import yaml
 
 import oslo_versionedobjects.fields as ovo_fields
 
@@ -107,6 +108,7 @@ class BootActionAsset(base.DrydockObject):
         'path': ovo_fields.StringField(nullable=True),
         'location': ovo_fields.StringField(nullable=True),
         'data': ovo_fields.StringField(nullable=True),
+        'package_list': ovo_fields.DictOfNullableStringsField(nullable=True),
         'location_pipeline': ovo_fields.ListOfStringsField(nullable=True),
         'data_pipeline': ovo_fields.ListOfStringsField(nullable=True),
         'permissions': ovo_fields.IntegerField(nullable=True),
@@ -141,15 +143,35 @@ class BootActionAsset(base.DrydockObject):
             rendered_location = self.execute_pipeline(
                 self.location, self.location_pipeline, tpl_ctx=tpl_ctx)
             data_block = self.resolve_asset_location(rendered_location)
-        else:
+        elif self.type != 'pkg_list':
             data_block = self.data.encode('utf-8')
 
-        value = self.execute_pipeline(
-            data_block, self.data_pipeline, tpl_ctx=tpl_ctx)
+        if self.type == 'pkg_list':
+            self._parse_package_list(data_block)
+        else:
+            value = self.execute_pipeline(
+                data_block, self.data_pipeline, tpl_ctx=tpl_ctx)
 
-        if isinstance(value, str):
-            value = value.encode('utf-8')
-        self.rendered_bytes = value
+            if isinstance(value, str):
+                value = value.encode('utf-8')
+            self.rendered_bytes = value
+
+    def _parse_package_list(self, data):
+        """Parse data expecting a list of packages to install.
+
+        Expect data to be a bytearray reprsenting a JSON or YAML
+        document.
+
+        :param data: A bytearray of data to parse
+        """
+        try:
+            data_string = data.decode('utf-8')
+
+            parsed_data = yaml.safe_load(data_string)
+
+            if instanceof(parsed_data, dict):
+            if not self.package_list:
+                self.package_list = dict()
 
     def _get_template_context(self, nodename, site_design, action_id,
                               design_ref):
