@@ -75,15 +75,17 @@ class NodesResource(StatefulResource):
                     not_provided.append('node_filter')
                 if site_design is None:
                     not_provided.append('site_design')
-                self.info(req.context, 'Missing required input value(s) %s' % not_provided)
+                self.info(req.context,
+                          'Missing required input value(s) %s' % not_provided)
                 self.return_error(
                     resp,
                     falcon.HTTP_400,
-                    message='Missing input required value(s) %s' % not_provided,
+                    message='Missing input required value(s) %s' %
+                    not_provided,
                     retry=False)
                 return
-            nodes = self.orchestrator.process_node_filter(node_filter=node_filter,
-                                                          site_design=site_design)
+            nodes = self.orchestrator.process_node_filter(
+                node_filter=node_filter, site_design=site_design)
             # Guarantees an empty list is returned if there are no nodes
             if not nodes:
                 nodes = []

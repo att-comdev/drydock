@@ -31,7 +31,11 @@ data:
               - 'file'
               - 'pkg_list'
           data:
-            type: 'string'
+            oneOf:
+              - type: 'string'
+              - type: 'object'
+                additionalProperties:
+                  type: 'string'
           location_pipeline:
             type: 'array'
             items:
