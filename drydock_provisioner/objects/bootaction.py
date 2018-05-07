@@ -50,6 +50,8 @@ class BootAction(base.DrydockPersistentObject, base.DrydockObject):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        if not self.target_nodes:
+            self.target_nodes = []
 
     # NetworkLink keyed by name
     def get_id(self):
