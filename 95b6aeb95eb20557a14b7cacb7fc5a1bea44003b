@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a15c5991_67a426b1",
+        "filename": "drydock_provisioner/schemas/region.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-05-07T21:55:37Z",
+      "side": 1,
+      "message": "If this is required then https://review.gerrithub.io/#/c/att-comdev/drydock/+/409575/9/drydock_provisioner/objects/site.py@103 shouldn\u0027t be nullable",
+      "revId": "95b6aeb95eb20557a14b7cacb7fc5a1bea44003b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
