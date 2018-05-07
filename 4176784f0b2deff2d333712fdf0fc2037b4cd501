@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ca0befb_0b7b6250",
+        "filename": "drydock_provisioner/drydock_client/client.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1011940
+      },
+      "writtenOn": "2018-05-07T18:30:23Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be design_ref as per L106 below. Also would it make more sense that this parameter is not optional? Since None will always fail?",
+      "range": {
+        "startLine": 42,
+        "startChar": 53,
+        "endLine": 42,
+        "endChar": 64
+      },
+      "revId": "4176784f0b2deff2d333712fdf0fc2037b4cd501",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
