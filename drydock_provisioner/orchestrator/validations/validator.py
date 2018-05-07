@@ -28,6 +28,8 @@ from drydock_provisioner.orchestrator.validations.storage_partititioning import 
 from drydock_provisioner.orchestrator.validations.storage_sizing import StorageSizing
 from drydock_provisioner.orchestrator.validations.unique_network_check import UniqueNetworkCheck
 from drydock_provisioner.orchestrator.validations.hostname_validity import HostnameValidity
+from drydock_provisioner.orchestrator.validations.bootaction_validity import BootactionDefined
+from drydock_provisioner.orchestrator.validations.bootaction_validity import BootactionPackageListValid
 
 
 class Validator():
@@ -88,4 +90,6 @@ rule_set = [
     StorageSizing(),
     UniqueNetworkCheck(),
     HostnameValidity(),
+    BootactionDefined(),
+    BootactionPackageListValid(),
 ]
