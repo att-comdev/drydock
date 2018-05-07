@@ -37,7 +37,6 @@ Drydock Configuration Guide
    policy-enforcement
    exceptions/index
 
-
 API Documentation
 -----------------
 .. toctree::
@@ -63,3 +62,4 @@ Topology Documentation
    :maxdepth: 1
 
    topology
+   troubleshooting/index
