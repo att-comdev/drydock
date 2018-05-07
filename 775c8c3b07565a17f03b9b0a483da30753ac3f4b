@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "386298c2_ba54cbd2",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/actions/node.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-05-07T22:04:35Z",
+      "side": 1,
+      "message": "Should this be repositories?",
+      "range": {
+        "startLine": 650,
+        "startChar": 42,
+        "endLine": 650,
+        "endChar": 49
+      },
+      "revId": "775c8c3b07565a17f03b9b0a483da30753ac3f4b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70b03a5a_df6763cd",
+        "filename": "tests/integration/postgres/test_action_config_node_prov.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-05-07T22:04:35Z",
+      "side": 1,
+      "message": "Could also check the same for components, check arches is None, check the other properties too.",
+      "revId": "775c8c3b07565a17f03b9b0a483da30753ac3f4b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
