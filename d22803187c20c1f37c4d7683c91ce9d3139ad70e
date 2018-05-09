@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ae0d009_e925867f",
+        "filename": "drydock_provisioner/drivers/node/maasdriver/actions/node.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1013049
+      },
+      "writtenOn": "2018-05-09T14:41:20Z",
+      "side": 1,
+      "message": "These three lines and L680-682 can be moved outside of the if/else to reduce code duplication since Python doesn\u0027t scope msg inside the if/else block.",
+      "range": {
+        "startLine": 673,
+        "startChar": 24,
+        "endLine": 676,
+        "endChar": 43
+      },
+      "revId": "d22803187c20c1f37c4d7683c91ce9d3139ad70e",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
