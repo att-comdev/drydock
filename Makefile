@@ -39,7 +39,7 @@ tests: coverage_test
 # Run unit and Postgres integration tests in coverage mode
 .PHONY: coverage_test
 coverage_test: build_drydock
-	tox -e coverage
+	tox -re coverage
 
 # Freeze full set of Python requirements
 .PHONY: req_freeze
