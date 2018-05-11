@@ -22,6 +22,30 @@
       "revId": "c1b7cd46ebf484e47ab921681f8a1b0becd77ac2",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b62f6cdc_b5b78734",
+        "filename": "tox.ini",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1013049
+      },
+      "writtenOn": "2018-05-11T15:10:32Z",
+      "side": 1,
+      "message": "Good catch.",
+      "parentUuid": "f4260da9_67e8f5af",
+      "range": {
+        "startLine": 17,
+        "startChar": 68,
+        "endLine": 17,
+        "endChar": 74
+      },
+      "revId": "c1b7cd46ebf484e47ab921681f8a1b0becd77ac2",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
