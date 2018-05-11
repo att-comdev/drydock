@@ -22,6 +22,30 @@
       "revId": "8274d56c7183d81f4eb6bf50a65ec4055112ac87",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74c6af98_8d67e35f",
+        "filename": "drydock_provisioner/orchestrator/orchestrator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1013049
+      },
+      "writtenOn": "2018-05-11T16:06:10Z",
+      "side": 1,
+      "message": "Yes, Bryan ran into that error when passing in a JSON string that gets converted into a site_design object.",
+      "parentUuid": "d657d446_8d7c3e12",
+      "range": {
+        "startLine": 386,
+        "startChar": 27,
+        "endLine": 386,
+        "endChar": 54
+      },
+      "revId": "8274d56c7183d81f4eb6bf50a65ec4055112ac87",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
     }
   ]
 }
