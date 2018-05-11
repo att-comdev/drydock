@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d657d446_8d7c3e12",
+        "filename": "drydock_provisioner/orchestrator/orchestrator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-05-11T16:04:05Z",
+      "side": 1,
+      "message": "I\u0027m assuming this can raise an AttributeError?",
+      "range": {
+        "startLine": 386,
+        "startChar": 27,
+        "endLine": 386,
+        "endChar": 54
+      },
+      "revId": "8274d56c7183d81f4eb6bf50a65ec4055112ac87",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
