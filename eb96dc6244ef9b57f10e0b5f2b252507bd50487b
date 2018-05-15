@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "438a9c35_b3a917d0",
+        "filename": "docs/source/troubleshooting/validations.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1011942
+      },
+      "writtenOn": "2018-05-15T22:10:57Z",
+      "side": 1,
+      "message": "Missing more \u003d\u003d\u003d",
+      "range": {
+        "startLine": 37,
+        "startChar": 28,
+        "endLine": 37,
+        "endChar": 29
+      },
+      "revId": "eb96dc6244ef9b57f10e0b5f2b252507bd50487b",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735",
+      "unresolved": false
+    }
+  ]
+}
